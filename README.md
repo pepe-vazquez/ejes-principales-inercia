@@ -2,7 +2,7 @@
 
 Aplicación web interactiva para estudiar los momentos de inercia, el producto de inercia y los ejes principales de secciones planas. Se preparó para el alumnado del grupo A de la asignatura **Fundamentos Físicos para Arquitectura 1** de la Escuela Técnica Superior de Arquitectura de A Coruña (Universidade da Coruña).
 
-**Abrir la aplicación:** https://TU-USUARIO.github.io/ejes-principales-inercia/
+**Abrir la aplicación:** https://pepe-vazquez.github.io/ejes-principales-inercia/
 
 Es un único archivo HTML. No necesita instalación ni conexión a ningún servidor propio y funciona en cualquier navegador actual, en ordenador, tableta o móvil.
 
@@ -58,3 +58,4 @@ Los logotipos institucionales que aparecen en la aplicación pertenecen a sus re
 - Departamento de Construcciones y Estructuras Arquitectónicas, Civiles y Aeronáuticas
 - Escuela Técnica Superior de Arquitectura
 - Universidade da Coruña
+- Fab Academy
