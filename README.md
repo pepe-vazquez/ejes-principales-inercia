@@ -58,4 +58,3 @@ Los logotipos institucionales que aparecen en la aplicación pertenecen a sus re
 - Departamento de Construcciones y Estructuras Arquitectónicas, Civiles y Aeronáuticas
 - Escuela Técnica Superior de Arquitectura
 - Universidade da Coruña
-- Fab Academy
