@@ -52,6 +52,10 @@ GitHub Pages actualiza la página publicada en uno o dos minutos.
 | v.02 | Diciembre 2026 | Constructor de secciones por piezas, huecos y solapes, tablas de cálculo, guardar e importar secciones en JSON y SVG, y selección múltiple |
 | v.03 | Diciembre 2026 | Todo se construye con piezas; ejemplos agrupados en simétricas, asimétricas y con huecos; nuevos ejemplos asimétricos; botones Exportar e Importar; copia con Alt; encuadre con la rueda del ratón; licencia en el pie; textos de teoría revisados y nuevo apartado de esfuerzos y tipos de flexión; botones de giro de ±5°; mejoras de uso en el móvil, incluido el zoom con dos dedos; imán más preciso al encajar piezas; logotipos con fondo transparente y nuevo logotipo de la UDC; botón para cambiar entre modo claro y oscuro; tabla de momentos respecto a O; origen O en cualquiera de las cuatro esquinas; selector de ejes x-y / principales y ángulo editable; imán en aristas inclinadas; apartado de cálculo de los momentos de inercia principales; triángulo equilátero; círculo de Mohr reducido a un punto cuando I máx = I mín |
 
+## Desarrollo
+
+La aplicación se desarrolló en diciembre de 2026, con unas 10 horas de trabajo repartidas en dos días y medio, iterando con Claude a partir de las pruebas con el propio material de clase.
+
 ## Autoría y créditos
 
 - **Autor:** Pepe Vázquez-Rodríguez, doctor arquitecto, integrado en el Grupo de innovación educativa Diseño de Estructuras Arquitectónicas. Profesor titular del área de Estructuras Arquitectónicas de la Escuela Técnica Superior de Arquitectura, Universidade da Coruña.
