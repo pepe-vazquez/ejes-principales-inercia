@@ -14,14 +14,17 @@ Es un único archivo HTML. No necesita instalación ni conexión a ningún servi
   - Admiten selección múltiple. Con **Alt** al arrastrar se copia la pieza o el grupo, como en Rhino.
   - Los solapes se cuentan una sola vez, y la opción «Reconstruir sin solapes» los elimina.
 - **Ejemplos agrupados** en el menú «Cargar sección»: simétricas, asimétricas y con huecos.
-- **Ejes u-v:** se giran con una deslizadera, con el origen en el centro de gravedad G o en la esquina inferior izquierda O.
+- **Ejes u-v:** se giran con una deslizadera o con los botones −5° y +5°, con el origen en el centro de gravedad G o en la esquina inferior izquierda O.
 - **Círculo de Mohr de inercias,** con el ángulo θp de los ejes principales y los momentos de inercia máximo y mínimo.
 - **Tablas de cálculo** de la sección compuesta, paso a paso: centro de gravedad y teorema de Steiner.
+- **La teoría en una página:** giro de ejes, ejes principales, teorema de Steiner, reglas rápidas, esfuerzos que soporta la sección y tipos de flexión.
 - **Guardar, exportar e importar:**
   - «Guardar» deja la sección en «Mis secciones» de este navegador.
   - «Exportar» descarga la sección actual en SVG (en milímetros, con las capas PIEZAS, HUECOS, CONTORNO y CDG) o en JSON, o una copia de seguridad de todas las secciones guardadas.
   - «Importar» abre cualquiera de esos archivos.
   - También se pueden importar secciones dibujadas en otros programas en SVG.
+
+- **Modo claro y oscuro:** un botón en el pie permite cambiar de modo; la elección se recuerda en el navegador.
 
 Los resultados deben revisarse con la documentación de la materia disponible en el campus virtual y en el equipo de Teams.
 
@@ -47,7 +50,7 @@ GitHub Pages actualiza la página publicada en uno o dos minutos.
 |---|---|---|
 | v.01 | Diciembre 2026 | Secciones predefinidas y personalizadas, giro de ejes, círculo de Mohr y teoría |
 | v.02 | Diciembre 2026 | Constructor de secciones por piezas, huecos y solapes, tablas de cálculo, guardar e importar secciones en JSON y SVG, y selección múltiple |
-| v.03 | Diciembre 2026 | Todo se construye con piezas; ejemplos agrupados en simétricas, asimétricas y con huecos; nuevos ejemplos asimétricos; botones Exportar e Importar; copia con Alt; encuadre con la rueda del ratón; licencia en el pie |
+| v.03 | Diciembre 2026 | Todo se construye con piezas; ejemplos agrupados en simétricas, asimétricas y con huecos; nuevos ejemplos asimétricos; botones Exportar e Importar; copia con Alt; encuadre con la rueda del ratón; licencia en el pie; textos de teoría revisados y nuevo apartado de esfuerzos y tipos de flexión; botones de giro de ±5°; mejoras de uso en el móvil, incluido el zoom con dos dedos; imán más preciso al encajar piezas; logotipos con fondo transparente y nuevo logotipo de la UDC; botón para cambiar entre modo claro y oscuro |
 
 ## Autoría y créditos
 
