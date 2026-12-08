@@ -1,6 +1,6 @@
 # Ejes principales de inercia de una sección plana
 
-Aplicación web interactiva para estudiar los momentos de inercia, el producto de inercia y los ejes principales de secciones planas. Se preparó para el alumnado del grupo A de la asignatura **Fundamentos Físicos para Arquitectura 1** de la Escuela Técnica Superior de Arquitectura de A Coruña (Universidade da Coruña).
+Aplicación web interactiva para estudiar los momentos de inercia, el producto de inercia y los ejes principales de secciones planas. Se ha preparado como herramienta de aprendizaje para el estudiantado de la materia **Fundamentos Físicos para la Arquitectura 1** de la Escuela Técnica Superior de Arquitectura de A Coruña (Universidade da Coruña).
 
 **Abrir la aplicación:** https://pepe-vazquez.github.io/ejes-principales-inercia/
 
@@ -8,18 +8,22 @@ Es un único archivo HTML. No necesita instalación ni conexión a ningún servi
 
 ## Qué permite hacer
 
-- **Secciones predefinidas:** rectángulo, doble T, T, U, L de alas iguales y desiguales, y Z. También admite una sección personalizada definida por las coordenadas de los vértices de su contorno.
-- **Construir con piezas:** cualquier sección se compone a partir de cuadrados, rectángulos, círculos, semicírculos, cuartos de círculo y triángulos (rectángulo, isósceles y libre).
+- **Construir cualquier sección con piezas:** cuadrados, rectángulos, círculos, semicírculos, cuartos de círculo y triángulos (rectángulo, isósceles y libre).
   - Las piezas pueden ser positivas o negativas (huecos).
   - Al moverlas se imantan a vértices y aristas, y se pueden girar y acotar.
-  - Admiten selección múltiple, para mover y girar varias a la vez.
-  - Los solapes se cuentan una sola vez, y la opción de reconstruir sin solapes los elimina.
+  - Admiten selección múltiple. Con **Alt** al arrastrar se copia la pieza o el grupo, como en Rhino.
+  - Los solapes se cuentan una sola vez, y la opción «Reconstruir sin solapes» los elimina.
+- **Ejemplos agrupados** en el menú «Cargar sección»: simétricas, asimétricas y con huecos.
 - **Ejes u-v:** se giran con una deslizadera, con el origen en el centro de gravedad G o en la esquina inferior izquierda O.
 - **Círculo de Mohr de inercias,** con el ángulo θp de los ejes principales y los momentos de inercia máximo y mínimo.
 - **Tablas de cálculo** de la sección compuesta, paso a paso: centro de gravedad y teorema de Steiner.
-- **Guardar e intercambiar secciones:** se guardan en el navegador y se exportan e importan en JSON. La sección también se exporta e importa en SVG, con las capas PIEZAS, HUECOS, CONTORNO y CDG, en milímetros.
+- **Guardar, exportar e importar:**
+  - «Guardar» deja la sección en «Mis secciones» de este navegador.
+  - «Exportar» descarga la sección actual en SVG (en milímetros, con las capas PIEZAS, HUECOS, CONTORNO y CDG) o en JSON, o una copia de seguridad de todas las secciones guardadas.
+  - «Importar» abre cualquiera de esos archivos.
+  - También se pueden importar secciones dibujadas en otros programas en SVG.
 
-Los resultados deben revisarse con la documentación de la asignatura disponible en el campus virtual y en el equipo de Teams de la materia.
+Los resultados deben revisarse con la documentación de la materia disponible en el campus virtual y en el equipo de Teams.
 
 ## Estructura del repositorio
 
@@ -32,8 +36,8 @@ Los resultados deben revisarse con la documentación de la asignatura disponible
 ## Publicar una versión nueva
 
 1. Sustituye `index.html` por la versión nueva con **Add file → Upload files**.
-2. En el mensaje del cambio, indica la versión y las novedades. Por ejemplo: `v.03 – selección múltiple`.
-3. Opcionalmente, crea un **Release** con la etiqueta de la versión (`v.03`).
+2. En el mensaje del cambio, indica la versión y las novedades. Por ejemplo: `v.04 – …`.
+3. Opcionalmente, crea un **Release** con la etiqueta de la versión.
 
 GitHub Pages actualiza la página publicada en uno o dos minutos.
 
@@ -43,11 +47,12 @@ GitHub Pages actualiza la página publicada en uno o dos minutos.
 |---|---|---|
 | v.01 | Diciembre 2026 | Secciones predefinidas y personalizadas, giro de ejes, círculo de Mohr y teoría |
 | v.02 | Diciembre 2026 | Constructor de secciones por piezas, huecos y solapes, tablas de cálculo, guardar e importar secciones en JSON y SVG, y selección múltiple |
+| v.03 | Diciembre 2026 | Todo se construye con piezas; ejemplos agrupados en simétricas, asimétricas y con huecos; nuevos ejemplos asimétricos; botones Exportar e Importar; copia con Alt; encuadre con la rueda del ratón; licencia en el pie |
 
 ## Autoría y créditos
 
 - **Autor:** Pepe Vázquez-Rodríguez, del Grupo de innovación educativa Diseño de Estructuras Arquitectónicas, Escuela Técnica Superior de Arquitectura, Universidade da Coruña.
-- El código se ha desarrollado con la ayuda de Claude (Anthropic).
+- La aplicación se ha desarrollado con la ayuda de Claude (Anthropic) como herramienta de aprendizaje.
 
 ## Licencia
 
