@@ -54,7 +54,7 @@ GitHub Pages actualiza la página publicada en uno o dos minutos.
 
 ## Autoría y créditos
 
-- **Autor:** Pepe Vázquez-Rodríguez, doctor arquitecto, integrado en el Grupo de innovación educativa Diseño de Estructuras Arquitectónicas. Profesor titular del áre de Estructuras Arquitectónicas de la Escuela Técnica Superior de Arquitectura, Universidade da Coruña.
+- **Autor:** Pepe Vázquez-Rodríguez, doctor arquitecto, integrado en el Grupo de innovación educativa Diseño de Estructuras Arquitectónicas. Profesor titular del área de Estructuras Arquitectónicas de la Escuela Técnica Superior de Arquitectura, Universidade da Coruña.
 - La aplicación se ha desarrollado con la ayuda de Claude (Anthropic) como herramienta de aprendizaje.
 
 ## Licencia
