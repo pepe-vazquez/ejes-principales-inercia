@@ -69,11 +69,11 @@ button,select,input,textarea{font:inherit;color:inherit}
 .ctl label.t{font-size:14px;color:var(--mut)}
 select,textarea{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;font-size:16px}
 select{min-height:44px;max-width:100%}
-.rad{display:flex;gap:6px;flex-wrap:wrap}.rad label{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;cursor:pointer;background:var(--bg);font-size:15px}
+.rad{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.cpick{display:inline-grid;grid-template-columns:repeat(2,26px);grid-template-rows:repeat(2,21px);gap:2px}.cpick button{all:unset;box-sizing:border-box;display:grid;place-items:center;border:1px solid var(--line);border-radius:5px;cursor:pointer;background:var(--bg);color:var(--mut)}.cpick button svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.4}.cpick button svg circle{fill:currentColor;stroke:none}.cpick button:hover{color:var(--ink);border-color:var(--mut)}.cpick button.on{color:var(--p);border-color:var(--p);background:var(--selbg)}.cpick button:focus-visible{outline:2px solid var(--p);outline-offset:1px}.rad label{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;cursor:pointer;background:var(--bg);font-size:15px}
 .rad input{accent-color:var(--p);width:18px;height:18px}
 .rad label:has(input:checked){border-color:var(--p);color:var(--p)}
 .sl{display:flex;align-items:center;gap:12px;flex:1 1 320px}.sl .st5{flex:none;min-width:52px;padding:0 10px;font-variant-numeric:tabular-nums}.sl #th{flex:1 1 120px;min-width:100px}@media(max-width:600px){.sl{flex-wrap:wrap;gap:8px 10px}.sl label.t{flex-basis:100%}}.sl input{flex:1;accent-color:var(--u);height:44px}
-.sl output{font-size:17px;font-weight:500;min-width:62px;text-align:right}
+.sl .tho{font-size:17px;font-weight:500;width:96px;flex:none;text-align:right;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}.sl .tho:focus{outline:2px solid var(--p);outline-offset:1px}.axs{display:inline-flex;flex:none;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--bg)}.axs button{all:unset;box-sizing:border-box;min-height:44px;padding:0 14px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px;color:var(--mut);min-width:0}.axs button{border-left:1px solid var(--line)}.axw{display:inline-flex;align-items:center;gap:10px;flex:none}.axl{font-size:14px;color:var(--mut)}.axs button:first-child{border-left:0}.axs button:hover{color:var(--ink)}.axs button[aria-pressed=true]{background:var(--selbg);color:var(--p);text-shadow:0 0 .01px currentColor,.35px 0 0 currentColor}.axs button[data-ax=xy]{width:4.2em}.axs button[data-ax=p]{width:7.8em}.axs button:disabled{cursor:default;opacity:.5}.axs button:focus-visible{outline:2px solid var(--p);outline-offset:-2px}
 .btn{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer;font-size:15px}
 .btn:hover{border-color:var(--secs)}.btn.pri{border-color:var(--p);color:var(--p)}
 .tag{font-size:13px;padding:4px 10px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
@@ -261,11 +261,10 @@ svg text{font:12.5px Archivo,sans-serif;fill:var(--mut);paint-order:stroke;strok
 <div class="ctl">
 <div class="rad" role="radiogroup" aria-label="Cruce de ejes">
 <label><input type="radio" name="org" value="G" checked> Origen en G</label>
-<label><input type="radio" name="org" value="O"> Esquina inferior izquierda O</label>
+<label hidden style="display:none"><input type="radio" name="org" value="O"> Esquina O</label><span class="cpick" role="group" aria-label="Origen en una esquina O" title="Origen en una esquina O"><button type="button" data-cn="TL" title="Esquina superior izquierda" aria-label="O en la esquina superior izquierda"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="4" width="12" height="12" rx="1"/><circle cx="4" cy="4" r="3.2"/></svg></button><button type="button" data-cn="TR" title="Esquina superior derecha" aria-label="O en la esquina superior derecha"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="4" width="12" height="12" rx="1"/><circle cx="16" cy="4" r="3.2"/></svg></button><button type="button" data-cn="BL" title="Esquina inferior izquierda" aria-label="O en la esquina inferior izquierda"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="4" width="12" height="12" rx="1"/><circle cx="4" cy="16" r="3.2"/></svg></button><button type="button" data-cn="BR" title="Esquina inferior derecha" aria-label="O en la esquina inferior derecha"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="4" width="12" height="12" rx="1"/><circle cx="16" cy="16" r="3.2"/></svg></button></span>
 </div>
-<div class="sl"><label class="t" for="th">Giro θ de los ejes u-v</label><button class="btn st5" data-st="-5" title="Girar los ejes −5° (sentido horario)" aria-label="Girar −5 grados">−5°</button><input type="range" id="th" min="-90" max="90" step="0.01" value="0"><button class="btn st5" data-st="5" title="Girar los ejes +5° (sentido antihorario)" aria-label="Girar +5 grados">+5°</button><output id="tho" class="num">0°</output></div>
-<button class="btn pri" id="bp">Ir al eje principal</button>
-<button class="btn" id="bx">Volver a x-y</button>
+<div class="sl"><label class="t" for="th">Giro θ ejes u-v</label><button class="btn st5" data-st="-5" title="Girar los ejes −5° (sentido horario)" aria-label="Girar −5 grados">−5°</button><input type="range" id="th" min="-90" max="90" step="0.01" value="0"><button class="btn st5" data-st="5" title="Girar los ejes +5° (sentido antihorario)" aria-label="Girar +5 grados">+5°</button><input id="tho" class="num tho" type="text" inputmode="decimal" value="0,00°" aria-label="Ángulo θ en grados (escribe un valor y pulsa Intro)" title="Escribe un ángulo entre −90° y 90° y pulsa Intro"></div>
+<span class="axw"><span class="axl" id="axl">Ejes</span><span class="axs" id="bp" role="group" aria-labelledby="axl"><button type="button" data-ax="xy" aria-pressed="true" aria-label="Ejes x-y">x-y</button><button type="button" data-ax="p" aria-pressed="false" aria-label="Ejes principales">principales</button></span></span>
 </div>
 <p class="hint2">Gira los ejes, modifica la sección o cambia el origen. Observa cómo varían los momentos de inercia y localiza los ejes principales.</p>
 </div></section>
@@ -289,10 +288,10 @@ svg text{font:12.5px Archivo,sans-serif;fill:var(--mut);paint-order:stroke;strok
 </div>
 <div class="fig"><h3>Círculo de Mohr de inercias</h3>
 <svg viewBox="0 0 320 300" role="img" aria-label="Círculo de Mohr: momento de inercia en horizontal y producto de inercia en vertical">
-<line x1="10" y1="150" x2="314" y2="150" stroke="var(--secs)"/><line x1="22" y1="14" x2="22" y2="290" stroke="var(--secs)"/>
+<path id="maxh" d="M10 150H314" stroke="var(--secs)" fill="none"/><line x1="22" y1="14" x2="22" y2="290" stroke="var(--secs)"/>
 <text x="313" y="168" text-anchor="end" style="font-size:14px">I</text>
 <text x="28" y="22">Producto de inercia I<tspan baseline-shift="sub" font-size="10">uv</tspan></text>
-<path id="brk" d="M27 157 L33 143 M33 157 L39 143" stroke="var(--secs)" stroke-width="1.5" fill="none"/><text id="brkt" x="26" y="172" style="font-size:11px">eje I cortado</text>
+<path id="brk" d="M27 157 L33 143 M33 157 L39 143" stroke="var(--secs)" stroke-width="1.5" fill="none"/><text id="brkt" x="26" y="172" style="font-size:11px;display:none"></text>
 <circle id="mg" fill="none" stroke="var(--secs)" stroke-dasharray="4 4"/><text id="mgt" text-anchor="middle">círculo en G</text>
 <circle id="mc" fill="none" stroke="var(--ink)" stroke-width="1.3"/>
 <line id="mrx" stroke="var(--p)"/><line id="mr1" stroke="var(--p)"/>
@@ -354,11 +353,14 @@ footer{color:var(--mut);font-size:13px}
 </style>
 <section class="band" id="tabsec" style="display:none;padding-block:12px"><div class="wrap">
 <h2>Tabla de cálculo de la sección compuesta.</h2>
-<p class="tnote">Coordenadas medidas desde O, la esquina inferior izquierda de la figura. Las piezas negativas (huecos) entran con área e inercias negativas. Si dejas piezas solapadas (sin usar «Reconstruir sin solapes»), la zona común aparece como una fila «Solape» que se descuenta, para que cuente una sola vez. Las filas «Hueco ∩ pieza» muestran la parte de cada hueco que cae sobre material, que es lo único que se resta. «Propio» significa respecto a ejes paralelos a x-y que pasan por el centro de gravedad de la pieza, con su giro ya aplicado.</p>
+<p class="tnote">En las tablas 1 y 2, las coordenadas se miden desde la esquina inferior izquierda de la figura. Las piezas negativas (huecos) entran con área e inercias negativas. Si dejas piezas solapadas (sin usar «Reconstruir sin solapes»), la zona común aparece como una fila «Solape» que se descuenta, para que cuente una sola vez. Las filas «Hueco ∩ pieza» muestran la parte de cada hueco que cae sobre material, que es lo único que se resta. «Propio» significa respecto a ejes paralelos a x-y que pasan por el centro de gravedad de la pieza, con su giro ya aplicado.</p>
 <h3>1. Centro de gravedad G.</h3>
 <div class="scroll"><table class="tc" id="t1"></table></div><div class="tres" id="t1r"></div>
 <h3>2. Momentos y producto de inercia respecto a G (Steiner).</h3>
 <div class="scroll"><table class="tc" id="t2"></table></div><div class="tres" id="t2r"></div>
+<h3 id="t3h">3. Momentos y producto de inercia respecto a O, la esquina inferior izquierda.</h3>
+<p class="tnote" style="margin-bottom:10px">Se pueden obtener de dos formas equivalentes: sumando las piezas con sus distancias a O, o trasladando los valores de G con el teorema de Steiner aplicado a la sección completa.</p>
+<div class="scroll"><table class="tc" id="t3"></table></div><div class="tres" id="t3r"></div>
 <details class="fdet"><summary>Propiedades de las piezas simples (sin girar, respecto a su propio centro de gravedad)</summary><ul>
 <li>Rectángulo b×h: A = bh · Iₓ = bh³/12 · I<sub>y</sub> = hb³/12 · I<sub>xy</sub> = 0. Cuadrado: b = h = a.</li>
 <li>Círculo de radio r: A = πr² · Iₓ = I<sub>y</sub> = πr⁴/4 · I<sub>xy</sub> = 0.</li>
@@ -394,7 +396,7 @@ footer{color:var(--mut);font-size:13px}
 <li>Flexión esviada: los ejes principales permiten estudiar la flexión en dos direcciones sin acoplamiento.</li>
 <li>Pandeo: el eje de menor inercia es el eje débil frente a la flexión; si nada lo impide, la barra pandea flexionando respecto a él.</li></ul></div>
 <div><h3>Para practicar.</h3><ul>
-<li>Predice: estima la orientación de los ejes principales antes de pulsar «Ir al eje principal».</li>
+<li>Predice: estima la orientación de los ejes principales antes de pulsar «Ejes principales».</li>
 <li>Compara: observa los momentos de inercia de las secciones en L y Z.</li>
 <li>Experimenta: cambia el origen de G a O en el rectángulo. ¿Qué ocurre con los momentos y el producto de inercia?</li></ul></div>
 </div>
@@ -439,7 +441,7 @@ const A=(el,o)=>{for(const k in o)el.setAttribute(k,o[k])};
 const mk=(Ix,Iy,Ixy)=>{const C=(Ix+Iy)/2,d=(Ix-Iy)/2,R=Math.hypot(d,Ixy);let t=0.5*Math.atan2(-2*Ixy,Ix-Iy)/RAD;if(t>90)t-=180;if(t<=-90)t+=180;return{Ix,Iy,Ixy,C,d,R,thp:t}};
 const lab=(id,x0,y0,a,dist,dx,dy)=>{const c=Math.cos(a*RAD),sn=Math.sin(a*RAD),ok=(x,y)=>x>10&&x<304&&y>18&&y<290;let x=x0+c*dist,y=y0-sn*dist;if(!ok(x,y)){const x2=x0-c*dist,y2=y0+sn*dist;if(ok(x2,y2)){x=x2;y=y2}else{for(let k=dist;k>20;k-=8){x=x0+c*k;y=y0-sn*k;if(ok(x,y))break;x=x0-c*k;y=y0+sn*k;if(ok(x,y))break}}}A($(id),{x:Math.max(8,Math.min(306,x+dx)),y:Math.max(16,Math.min(292,y+dy))})};
 const arcPath=(x0,y0,r,a0,a1)=>{const p=a=>[x0+r*Math.cos(a*RAD),y0-r*Math.sin(a*RAD)];const[s1,s2]=p(a0),[e1,e2]=p(a1);return'M'+s1+' '+s2+' A'+r+' '+r+' 0 '+(Math.abs(a1-a0)>180?1:0)+' '+(a1>a0?0:1)+' '+e1+' '+e2};
-let key='B',org='G',D=null,P=null,mx,my,ms,cx,cy,gx,gy,ox,oy;
+let key='B',org='G',corner='BL',D=null,P=null,mx,my,ms,cx,cy,gx,gy,ox,oy;
 const MC=150;
 
 function parseCustom(){
@@ -884,11 +886,12 @@ let mnx=1e9,mny=1e9;world(p).poly.forEach(([x,y])=>{mnx=Math.min(mnx,x);mny=Math
 BP.push(p);bsel=p.id;const w=world(p);if(w.poly.some(([x,y])=>bpx(x)<0||bpx(x)>720||bpy(y)<0||bpy(y)>380))fitView();renderPanel();bUpdate()}
 function delPiece(p){commit();BP=BP.filter(q=>q!==p);bsel=null;renderPanel();bUpdate()}
 function loadEx(k){commit();BP=EX[k].map(o=>({id:bid++,t:o.t,neg:!!o.neg,x:o.x,y:o.y,rot:o.rot||0,d:{...o.d}}));bsel=null;normB();fitView();renderPanel();bUpdate()}
-function renderTables(pr){const X0=pr.X0,Y0=pr.Y0,xg=pr.xc-X0,yg=pr.yc-Y0;
+function renderTables(pr){const X0=pr.X0,Y0=pr.Y0,xg=pr.xc-X0,yg=pr.yc-Y0,oX=(corner[1]==='R'?pr.X1:X0)-X0,oY=(corner[0]==='T'?pr.Y1:Y0)-Y0,xgO=xg-oX,ygO=yg-oY;
+$('t3h').textContent='3. Momentos y producto de inercia respecto a O, la esquina '+({TL:'superior izquierda',TR:'superior derecha',BL:'inferior izquierda',BR:'inferior derecha'})[corner]+'.';
 const pn=i=>(i+1)+' · '+BT[BP[i].t],L=a=>a.map(i=>i+1).join(' ∩ ');
 const R=pr.terms.filter(t=>t.m.A>1e-9).map(t=>({t,k:(!t.S.length&&t.T.length===1)?t.T[0]:t.inside?t.S[0]:1e6+t.T.length+t.S.length})).sort((a,b)=>a.k-b.k).map(({t})=>{const sg=t.s,w=t.m,cx=w.X/w.A,cy=w.Y/w.A,A=sg*w.A,x=cx-X0,y=cy-Y0,dx=x-xg,dy=y-yg;
 const lab=!t.S.length?(t.T.length===1?pn(t.T[0]):'Solape '+L(t.T)+(sg<0?' (se descuenta)':' (se vuelve a sumar)')):(t.inside?pn(t.S[0])+' (hueco)':'Hueco '+L(t.S)+' ∩ pieza '+L(t.T)+(sg<0?'':' (se vuelve a sumar)'));
-return{lab,n:sg<0,A,x,y,Ax:A*x,Ay:A*y,Ix:sg*(w.YY-w.A*cy*cy),Iy:sg*(w.XX-w.A*cx*cx),Ixy:sg*(w.XY-w.A*cx*cy),dx,dy,Sx:A*dy*dy,Sy:A*dx*dx,Sxy:A*dx*dy}});
+return{lab,n:sg<0,A,x,y,Ax:A*x,Ay:A*y,Ix:sg*(w.YY-w.A*cy*cy),Iy:sg*(w.XX-w.A*cx*cx),Ixy:sg*(w.XY-w.A*cx*cy),dx,dy,Sx:A*dy*dy,Sy:A*dx*dx,Sxy:A*dx*dy,xo:x-oX,yo:y-oY,Ox:A*(y-oY)*(y-oY),Oy:A*(x-oX)*(x-oX),Oxy:A*(x-oX)*(y-oY)}});
 const S=k=>R.reduce((s,r)=>s+r[k],0),nm=r=>r.lab;
 $('t1').innerHTML='<thead><tr><th>Pieza</th><th>A<sub>i</sub> (mm²)</th><th>x̄<sub>i</sub> (mm)</th><th>ȳ<sub>i</sub> (mm)</th><th>A<sub>i</sub>·x̄<sub>i</sub> (mm³)</th><th>A<sub>i</sub>·ȳ<sub>i</sub> (mm³)</th></tr></thead><tbody>'
 +R.map(r=>'<tr'+(r.n?' class="n"':'')+'><td>'+nm(r)+'</td><td>'+nf1(r.A)+'</td><td>'+nf1(r.x)+'</td><td>'+nf1(r.y)+'</td><td>'+nf0(r.Ax)+'</td><td>'+nf0(r.Ay)+'</td></tr>').join('')
@@ -899,7 +902,14 @@ $('t2').innerHTML='<thead><tr><th>Pieza</th><th>dx = x̄<sub>i</sub> − x̄</th
 +R.map(r=>'<tr'+(r.n?' class="n"':'')+'><td>'+nm(r)+'</td><td>'+nf1(r.dx)+'</td><td>'+nf1(r.dy)+'</td><td>'+nf0(r.Ix)+'</td><td>'+nf0(r.Sx)+'</td><td>'+nf0(r.Iy)+'</td><td>'+nf0(r.Sy)+'</td><td>'+nf0(r.Ixy)+'</td><td>'+nf0(r.Sxy)+'</td></tr>').join('')
 +'</tbody><tfoot><tr><td>Suma</td><td></td><td></td><td>'+nf0(S('Ix'))+'</td><td>'+nf0(S('Sx'))+'</td><td>'+nf0(S('Iy'))+'</td><td>'+nf0(S('Sy'))+'</td><td>'+nf0(S('Ixy'))+'</td><td>'+nf0(S('Sxy'))+'</td></tr></tfoot>';
 const Ix=S('Ix')+S('Sx'),Iy=S('Iy')+S('Sy'),Ixy=S('Ixy')+S('Sxy');
-$('t2r').innerHTML=rr('Σ(Iₓ,ᵢ + Aᵢ·dy²)','Iₓ',nf0(Ix),'mm⁴','= '+f(Ix/1e6)+'·10⁶ mm⁴')+rr('Σ(I_y,ᵢ + Aᵢ·dx²)','I<sub>y</sub>',nf0(Iy),'mm⁴','= '+f(Iy/1e6)+'·10⁶ mm⁴')+rr('Σ(I_xy,ᵢ + Aᵢ·dx·dy)','I<sub>xy</sub>',nf0(Ixy),'mm⁴','= '+f(Ixy/1e6)+'·10⁶ mm⁴')}
+$('t2r').innerHTML=rr('Σ(Iₓ,ᵢ + Aᵢ·dy²)','Iₓ',nf0(Ix),'mm⁴')+rr('Σ(I_y,ᵢ + Aᵢ·dx²)','I<sub>y</sub>',nf0(Iy),'mm⁴')+rr('Σ(I_xy,ᵢ + Aᵢ·dx·dy)','I<sub>xy</sub>',nf0(Ixy),'mm⁴');
+$('t3').innerHTML='<thead><tr><th>Pieza</th><th>x̄<sub>i</sub> desde O</th><th>ȳ<sub>i</sub> desde O</th><th>Iₓ propio</th><th>A<sub>i</sub>·ȳ<sub>i</sub>²</th><th>I<sub>y</sub> propio</th><th>A<sub>i</sub>·x̄<sub>i</sub>²</th><th>I<sub>xy</sub> propio</th><th>A<sub>i</sub>·x̄<sub>i</sub>·ȳ<sub>i</sub></th></tr></thead><tbody>'
++R.map(r=>'<tr'+(r.n?' class="n"':'')+'><td>'+nm(r)+'</td><td>'+nf1(r.xo)+'</td><td>'+nf1(r.yo)+'</td><td>'+nf0(r.Ix)+'</td><td>'+nf0(r.Ox)+'</td><td>'+nf0(r.Iy)+'</td><td>'+nf0(r.Oy)+'</td><td>'+nf0(r.Ixy)+'</td><td>'+nf0(r.Oxy)+'</td></tr>').join('')
++'</tbody><tfoot><tr><td>Suma</td><td></td><td></td><td>'+nf0(S('Ix'))+'</td><td>'+nf0(S('Ox'))+'</td><td>'+nf0(S('Iy'))+'</td><td>'+nf0(S('Oy'))+'</td><td>'+nf0(S('Ixy'))+'</td><td>'+nf0(S('Oxy'))+'</td></tr></tfoot>';
+const A0=S('A'),IxO=S('Ix')+S('Ox'),IyO=S('Iy')+S('Oy'),IxyO=S('Ixy')+S('Oxy');
+$('t3r').innerHTML=rr('Σ(Iₓ,ᵢ + Aᵢ·ȳᵢ²) = Iₓ,G + A·ȳ² = '+nf0(Ix)+' + '+nf1(A0)+'·('+nf1(ygO)+')²','I<sub>x,O</sub>',nf0(IxO),'mm⁴')
++rr('Σ(I_y,ᵢ + Aᵢ·x̄ᵢ²) = I_y,G + A·x̄² = '+nf0(Iy)+' + '+nf1(A0)+'·('+nf1(xgO)+')²','I<sub>y,O</sub>',nf0(IyO),'mm⁴')
++rr('Σ(I_xy,ᵢ + Aᵢ·x̄ᵢ·ȳᵢ) = I_xy,G + A·x̄·ȳ = '+nf0(Ixy)+' + '+nf1(A0)+'·('+nf1(xgO)+')·('+nf1(ygO)+')','I<sub>xy,O</sub>',nf0(IxyO),'mm⁴')}
 
 function load(){
 const isC=key==='C',isB=key==='B';let pr,pts=null;
@@ -911,8 +921,8 @@ pr=propsPoly(p.p);if(!pr){$('err').textContent='El contorno no encierra área: r
 else pr=propsRects(S[key].r);
 let{Ar,xc,yc,Ix,Iy,Ixy,X0,Y0,X1,Y1}=pr;
 Ix/=1e6;Iy/=1e6;Ixy/=1e6;const tol=1e-9*Math.max(Ix,Iy);if(Math.abs(Ixy)<tol)Ixy=0;
-const ex=xc-X0,ey=yc-Y0,a6=Ar/1e6;
-D={G:mk(Ix,Iy,Ixy),O:mk(Ix+a6*ey*ey,Iy+a6*ex*ex,Ixy+a6*ex*ey),Ar,ex,ey,per:isC?pr.per:null,cw:isC?pr.cw:null};
+const ex=xc-X0,ey=yc-Y0,a6=Ar/1e6,xO=corner[1]==='R'?X1:X0,yO=corner[0]==='T'?Y1:Y0,exO=xc-xO,eyO=yc-yO;
+D={G:mk(Ix,Iy,Ixy),O:mk(Ix+a6*eyO*eyO,Iy+a6*exO*exO,Ixy+a6*exO*eyO),Ar,ex:exO,ey:eyO,per:isC?pr.per:null,cw:isC?pr.cw:null};
 if(isB)renderTables(pr);
 const W=Math.max(X1-X0,1e-6),H=Math.max(Y1-Y0,1e-6),s=Math.min(188/W,188/H),offx=178-W*s/2,offy=134-H*s/2;
 const tx=x=>offx+(x-X0)*s,ty=y=>offy+(Y1-y)*s;
@@ -928,9 +938,9 @@ const kp=isB?pr.W.flatMap((w,i)=>['circ','semi','quar'].includes(BP[i].t)?w.snap
 const xs=[...new Set((isB?kp.map(p=>p[0]):isC?pts.map(p=>p[0]):S[key].r.flatMap(r=>[r[0],r[0]+r[2]])).map(v=>+v.toFixed(isB?1:6)))].sort((a,b)=>a-b);
 const ys=[...new Set((isB?kp.map(p=>p[1]):isC?pts.map(p=>p[1]):S[key].r.flatMap(r=>[r[1],r[1]+r[3]])).map(v=>+v.toFixed(isB?1:6)))].sort((a,b)=>a-b);
 drawDims(xs,ys,tx,ty,X0,X1,Y0,Y1);
-gx=tx(xc);gy=ty(yc);ox=tx(X0);oy=ty(Y0);
+gx=tx(xc);gy=ty(yc);ox=tx(xO);oy=ty(yO);
 A($('gp'),{cx:gx,cy:gy});A($('gt'),{x:gx+8,y:gy+17});$('gt').textContent='G ('+g1(ex)+'; '+g1(ey)+')';
-A($('op'),{cx:ox,cy:oy});A($('ot'),{x:ox-16,y:oy+17});
+A($('op'),{cx:ox,cy:oy});A($('ot'),{x:ox+(corner[1]==='R'?9:-16),y:oy+(corner[0]==='T'?-8:17)});
 const tg=$('tag');let sym=S[key].sym;
 if(isB||isC){const pipF=(x,y,P)=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const[xa,ya]=P[i],[xb,yb]=P[j];if((ya>y)!==(yb>y)&&x<(xb-xa)*(y-ya)/(yb-ya)+xa)c=!c}return c};
 const posP=isB?pr.W.filter((w,i)=>!BP[i].neg).map(w=>w.poly):[pts],negP=isB?pr.W.filter((w,i)=>BP[i].neg).map(w=>w.poly):[];
@@ -946,7 +956,7 @@ let span=hi-lo;if(span<1e-9*Math.max(hi,1e-9)){span=Math.max(hi*0.2,1e-6);lo-=sp
 const pad=0.12*span,brk=lo>0.5*span,xmin=brk?lo-pad:0,xmax=hi+pad,x0=brk?44:22,W=312-x0;
 ms=Math.min(W/(xmax-xmin),Rv>0?115/Rv:Infinity);const off=brk?(W-(xmax-xmin)*ms)/2:0;
 mx=I=>x0+off+(I-xmin)*ms;my=J=>MC-J*ms;
-$('brk').style.display=brk?'':'none';$('brkt').style.display=brk?'':'none'}
+$('brk').style.display=brk?'':'none';$('maxh').setAttribute('d',brk?'M10 150H30M36 150H314':'M10 150H314')}
 function drawDims(xs,ys,tx,ty,X0,X1,Y0,Y1){
 const g=$('dims');g.replaceChildren();const el=(t,o,txt)=>{const e=document.createElementNS(NS,t);A(e,o);if(txt!=null)e.textContent=txt;g.appendChild(e);return e};
 const fm=v=>{const r=Math.round(v*10)/10;return(Number.isInteger(r)?String(r):r.toFixed(1)).replace('.',',')};
@@ -997,9 +1007,9 @@ $('stn').textContent=isO?'Steiner con dx = '+g1(D.ex)+' mm y dy = '+g1(D.ey)+' m
 $('th').value=0;up(0)}
 
 function up(t){
-if(!P)return;const{C,d,Ixy,R}=P,r=t*RAD,c2=Math.cos(2*r),s2=Math.sin(2*r);
+if(!P)return;{const atP=Math.abs(t-P.thp)<0.005,at0=Math.abs(t)<0.005,same=Math.abs(P.thp)<0.005,bx=$('bp').querySelector('[data-ax=xy]'),bq=$('bp').querySelector('[data-ax=p]');bx.setAttribute('aria-pressed',at0);bq.setAttribute('aria-pressed',atP);bx.title=same?'En esta sección los ejes x-y ya son los ejes principales':'Mostrar los ejes x-y (θ = 0°)';bq.title=same?'En esta sección los ejes x-y ya son los ejes principales':'Girar los ejes hasta los ejes principales (θp = '+g2(P.thp)+'°)'}const{C,d,Ixy,R}=P,r=t*RAD,c2=Math.cos(2*r),s2=Math.sin(2*r);
 const Iu=C+d*c2-Ixy*s2,Iv=C-d*c2+Ixy*s2,Iuv=d*s2+Ixy*c2;
-$('tho').textContent=g2(t)+'°';$('iu').textContent=f(Iu);$('iv').textContent=f(Iv);$('iuv').textContent=f(Iuv);
+{const o=$('tho');if(document.activeElement!==o)o.value=g2(t)+'°'}$('iu').textContent=f(Iu);$('iv').textContent=f(Iv);$('iuv').textContent=f(Iuv);
 const p=Math.abs(Iuv)<=1e-7*Math.max(C,1e-12),st=$('st');
 st.textContent=p?(org==='G'?'Principales centrales':'Principales en O, no centrales'):'Acoplados (I_uv ≠ 0)';
 st.style.color=p?(org==='G'?'var(--ok)':'var(--warn)'):'var(--mut)';
@@ -1010,13 +1020,15 @@ A($('pu'),{cx:mx(Iu),cy:my(Iuv)});A($('pv'),{cx:mx(Iv),cy:my(-Iuv)});A($('md'),{
 
 document.querySelectorAll('.st5').forEach(b=>b.addEventListener('click',()=>{const t=$('th');let v=Math.round((+t.value+ +b.dataset.st)*100)/100;if(v>90)v-=180;if(v<-90)v+=180;t.value=v;t.dispatchEvent(new Event('input',{bubbles:true}))}));
 $('th').addEventListener('input',e=>up(+e.target.value));
-$('bp').addEventListener('click',()=>{if(!P)return;$('th').value=P.thp;up(P.thp)});
-$('bx').addEventListener('click',()=>{$('th').value=0;up(0)});
+{const o=$('tho'),apply=()=>{const v=parseFloat(String(o.value).replace(/[°\s]/g,'').replace('−','-').replace(',','.'));let t=+$('th').value;if(isFinite(v)){t=v;while(t>90)t-=180;while(t<-90)t+=180;t=Math.round(t*100)/100;$('th').value=t}up(t);o.value=g2(t)+'°';o.blur()};
+o.addEventListener('focus',()=>{o.value=String(o.value).replace('°','');o.select();setTimeout(()=>{if(document.activeElement===o&&o.selectionStart===o.selectionEnd&&o.selectionEnd===o.value.length)o.select()},0)});o.addEventListener('mouseup',e=>{if(o.selectionStart===o.selectionEnd)e.preventDefault()});o.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();apply()}else if(e.key==='Escape'){o.value='';o.blur()}});o.addEventListener('blur',()=>{if(o.value!==''&&!/°$/.test(o.value))apply();else up(+$('th').value)})}
+$('bp').addEventListener('click',e=>{const b=e.target.closest('[data-ax]');if(!b||!P||b.disabled)return;const t=b.dataset.ax==='p'?P.thp:0;$('th').value=t;up(t)});
 $('sec').addEventListener('change',e=>{key=e.target.value;if(key==='B'){fitView();renderB();renderPanel()}load()});
 $('ctext').addEventListener('input',()=>{if(key==='C')load()});
 $('shd').addEventListener('change',e=>{$('dims').style.display=e.target.checked?'':'none'});
 $('cclr').addEventListener('click',()=>{$('ctext').value='';$('ctext').focus();load()});
-document.querySelectorAll('input[name=org]').forEach(el=>el.addEventListener('change',e=>{org=e.target.value;setOrg()}));
+document.querySelectorAll('input[name=org]').forEach(el=>el.addEventListener('change',e=>{org=e.target.value;if(org==='G')document.querySelectorAll('.cpick [data-cn]').forEach(x=>x.classList.remove('on'));setOrg()}));
+document.querySelectorAll('.cpick [data-cn]').forEach(b=>b.addEventListener('click',()=>{corner=b.dataset.cn;document.querySelectorAll('.cpick [data-cn]').forEach(x=>x.classList.toggle('on',x===b));const r=document.querySelector('input[name=org][value=O]');r.checked=true;org='O';load()}));
 let pd=null;
 document.querySelectorAll('.pal [data-t]').forEach(b=>{b.addEventListener('click',e=>{if(e.detail===0)addPiece(b.dataset.t)});
 b.addEventListener('pointerdown',e=>{if(e.button>0)return;e.preventDefault();pd={t:b.dataset.t,sx:e.clientX,sy:e.clientY,started:false,p:null,pre:snapB(),btn:b}})});
