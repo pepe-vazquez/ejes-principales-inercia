@@ -358,9 +358,12 @@ footer{color:var(--mut);font-size:13px}
 <div class="scroll"><table class="tc" id="t1"></table></div><div class="tres" id="t1r"></div>
 <h3>2. Momentos y producto de inercia respecto a G (Steiner).</h3>
 <div class="scroll"><table class="tc" id="t2"></table></div><div class="tres" id="t2r"></div>
-<h3 id="t3h">3. Momentos y producto de inercia respecto a O, la esquina inferior izquierda.</h3>
+<h3 id="t3h">3. Momentos y producto de inercia respecto a O, situado en la esquina inferior izquierda.</h3>
 <p class="tnote" style="margin-bottom:10px">Se pueden obtener de dos formas equivalentes: sumando las piezas con sus distancias a O, o trasladando los valores de G con el teorema de Steiner aplicado a la sección completa.</p>
 <div class="scroll"><table class="tc" id="t3"></table></div><div class="tres" id="t3r"></div>
+<h3 id="t4h">4. Momentos de inercia principales.</h3>
+<p class="tnote" id="t4n" style="margin-bottom:10px"></p>
+<div class="tres" id="t4r"></div>
 <details class="fdet"><summary>Propiedades de las piezas simples (sin girar, respecto a su propio centro de gravedad)</summary><ul>
 <li>Rectángulo b×h: A = bh · Iₓ = bh³/12 · I<sub>y</sub> = hb³/12 · I<sub>xy</sub> = 0. Cuadrado: b = h = a.</li>
 <li>Círculo de radio r: A = πr² · Iₓ = I<sub>y</sub> = πr⁴/4 · I<sub>xy</sub> = 0.</li>
@@ -609,6 +612,13 @@ function fitView(){if(!BP.length){bk=2;box=232;boy=345;return}const a=[1e9,1e9,-
 const W=Math.max(a[2]-a[0],10),H=Math.max(a[3]-a[1],10);bk=Math.max(0.2,Math.min(12,Math.min(525/(W+30),290/H)));box=172+bk*30-bk*a[0];boy=190+bk*(a[1]+a[3])/2}
 function zoom(f){const c=[(360-box)/bk,(boy-190)/bk];bk=Math.max(0.2,Math.min(20,bk*f));box=360-c[0]*bk;boy=190+c[1]*bk;renderB()}
 function projSeg(m,[a,b]){const dx=b[0]-a[0],dy=b[1]-a[1],L=dx*dx+dy*dy;if(L<1e-12)return null;const t=((m[0]-a[0])*dx+(m[1]-a[1])*dy)/L;if(t<0||t>1)return null;return[a[0]+t*dx,a[1]+t*dy]}
+function alignRot(p){const tolA=10,tolD=16/bk,minL=6/bk,g=world(p),O=BP.filter(o=>o!==p).map(world);let best=null,bs=1e9;
+const ang=e=>Math.atan2(e[1][1]-e[0][1],e[1][0]-e[0][0])/RAD,len=e=>Math.hypot(e[1][0]-e[0][0],e[1][1]-e[0][1]);
+g.edges.forEach(e=>{const le=len(e);if(le<minL)return;const me=[(e[0][0]+e[1][0])/2,(e[0][1]+e[1][1])/2];
+O.forEach(w=>w.edges.forEach(f=>{const L=len(f);if(L<minL)return;let d=ang(f)-ang(e);d=((d+90)%180+180)%180-90;if(Math.abs(d)>tolA||Math.abs(d)<1e-7)return;
+const t=d*RAD,c=Math.cos(t),s=Math.sin(t),mx=g.cx+c*(me[0]-g.cx)-s*(me[1]-g.cy),my=g.cy+s*(me[0]-g.cx)+c*(me[1]-g.cy),ux=(f[1][0]-f[0][0])/L,uy=(f[1][1]-f[0][1])/L,rx=mx-f[0][0],ry=my-f[0][1],al=rx*ux+ry*uy,pe=Math.abs(rx*uy-ry*ux);
+if(al<-le/2||al>L+le/2||pe>tolD)return;const sc=pe/tolD+Math.abs(d)/tolA;if(sc<bs){bs=sc;best=d}}))});
+if(best!=null)rotTo(p,p.rot+best)}
 function snapPiece(p){snapGroup([p])}
 function snapGroup(G){const tv=14/bk,te=9/bk,GW=G.map(world),O=BP.filter(o=>!G.includes(o)).map(world),grid=$('bgs').checked;
 const mv=d=>G.forEach(p=>{p.x=r6(p.x+d[0]);p.y=r6(p.y+d[1])});
@@ -887,7 +897,7 @@ BP.push(p);bsel=p.id;const w=world(p);if(w.poly.some(([x,y])=>bpx(x)<0||bpx(x)>7
 function delPiece(p){commit();BP=BP.filter(q=>q!==p);bsel=null;renderPanel();bUpdate()}
 function loadEx(k){commit();BP=EX[k].map(o=>({id:bid++,t:o.t,neg:!!o.neg,x:o.x,y:o.y,rot:o.rot||0,d:{...o.d}}));bsel=null;normB();fitView();renderPanel();bUpdate()}
 function renderTables(pr){const X0=pr.X0,Y0=pr.Y0,xg=pr.xc-X0,yg=pr.yc-Y0,oX=(corner[1]==='R'?pr.X1:X0)-X0,oY=(corner[0]==='T'?pr.Y1:Y0)-Y0,xgO=xg-oX,ygO=yg-oY;
-$('t3h').textContent='3. Momentos y producto de inercia respecto a O, la esquina '+({TL:'superior izquierda',TR:'superior derecha',BL:'inferior izquierda',BR:'inferior derecha'})[corner]+'.';
+$('t3h').textContent='3. Momentos y producto de inercia respecto a O, situado en la esquina '+({TL:'superior izquierda',TR:'superior derecha',BL:'inferior izquierda',BR:'inferior derecha'})[corner]+'.';
 const pn=i=>(i+1)+' · '+BT[BP[i].t],L=a=>a.map(i=>i+1).join(' ∩ ');
 const R=pr.terms.filter(t=>t.m.A>1e-9).map(t=>({t,k:(!t.S.length&&t.T.length===1)?t.T[0]:t.inside?t.S[0]:1e6+t.T.length+t.S.length})).sort((a,b)=>a.k-b.k).map(({t})=>{const sg=t.s,w=t.m,cx=w.X/w.A,cy=w.Y/w.A,A=sg*w.A,x=cx-X0,y=cy-Y0,dx=x-xg,dy=y-yg;
 const lab=!t.S.length?(t.T.length===1?pn(t.T[0]):'Solape '+L(t.T)+(sg<0?' (se descuenta)':' (se vuelve a sumar)')):(t.inside?pn(t.S[0])+' (hueco)':'Hueco '+L(t.S)+' ∩ pieza '+L(t.T)+(sg<0?'':' (se vuelve a sumar)'));
@@ -980,8 +990,21 @@ const test=(a,P,lim)=>{const c=Math.cos(2*a*RAD),s2=Math.sin(2*a*RAD);let bad=0;
 const cat=a=>{const m=((a%90)+90)%90;return Math.min(m,90-m)<0.05?1:Math.abs(m-45)<0.05?2:3};
 const iso=G.R<1e-6*Math.max(G.C,1e-12),cands=(iso?[0,90,45,135].concat(Array.from({length:36},(_,k)=>k*5)):[G.thp,G.thp+90]).sort((a,b)=>cat(a)-cat(b));
 for(const a of cands){if(!test(a,P1,Math.max(2,P1.length*0.003)))continue;P2=P2||grid(220);if(test(a,P2,3))return cat(a)}return 0}
+function renderPrin(){if(!D||!$('t4r'))return;const Q=D[org],M=1e6,Ix=Q.Ix*M,Iy=Q.Iy*M,Ixy=Q.Ixy*M,C=Q.C*M,dd=Q.d*M,Rr=Q.R*M,isO=org==='O',cn={TL:'superior izquierda',TR:'superior derecha',BL:'inferior izquierda',BR:'inferior derecha'}[corner];
+$('t4h').textContent='4. Momentos de inercia principales respecto a '+(isO?'O, situado en la esquina '+cn+'.':'G (baricentrales).');
+$('t4n').textContent='Se calculan con los momentos y el producto de inercia respecto al origen elegido en la sección 2'+(isO?' (O). Estos ejes principales pasan por O y no son los centrales.':' (G): son los ejes principales centrales.')+' Cambia el origen arriba para ver el cálculo respecto a otro punto.';
+const rr=(fm,lab,v,u,sub)=>'<div class="rr"><span class="fm">'+fm+'</span><span class="vv">'+lab+' = '+v+(u?' <small>'+u+'</small>':'')+'</span>'+(sub?'<span class="sub">'+sub+'</span>':'')+'</div>';
+const ind=Rr<=1e-9*Math.max(Math.abs(C),1);let html='';
+if(ind)html=rr('I<sub>x</sub> = I<sub>y</sub> e I<sub>xy</sub> = 0','θ<sub>p</sub>','cualquiera','','Todos los ejes que pasan por el punto son principales: I<sub>máx</sub> = I<sub>mín</sub>.');
+else html=rr('tan 2θ<sub>p</sub> = −2·I<sub>xy</sub> / (I<sub>x</sub> − I<sub>y</sub>) = −2·('+nf0(Ixy)+') / ('+nf0(Ix)+' − '+nf0(Iy)+')','θ<sub>p</sub>',g2(Q.thp)+'°','','2θ<sub>p</sub> = '+g2(2*Q.thp)+'°; eje 1 (I<sub>máx</sub>) a '+g2(Q.thp)+'° y eje 2 (I<sub>mín</sub>) a '+g2(Q.thp>0?Q.thp-90:Q.thp+90)+'° desde x');
+html+=rr('C = (I<sub>x</sub> + I<sub>y</sub>) / 2 = ('+nf0(Ix)+' + '+nf0(Iy)+') / 2','C',nf0(C),'mm⁴')
++rr('R = √[((I<sub>x</sub> − I<sub>y</sub>)/2)² + I<sub>xy</sub>²] = √[('+nf0(dd)+')² + ('+nf0(Ixy)+')²]','R',nf0(Rr),'mm⁴')
++rr('I<sub>máx</sub> = C + R = '+nf0(C)+' + '+nf0(Rr),'I<sub>máx</sub>',nf0(C+Rr),'mm⁴')
++rr('I<sub>mín</sub> = C − R = '+nf0(C)+' − '+nf0(Rr),'I<sub>mín</sub>',nf0(C-Rr),'mm⁴')
++rr('Comprobación: I<sub>máx</sub> + I<sub>mín</sub> = I<sub>x</sub> + I<sub>y</sub>','Σ',nf0(2*C),'mm⁴');
+$('t4r').innerHTML=html}
 function setOrg(){
-if(!D)return;P=D[org];const isO=org==='O';cx=isO?ox:gx;cy=isO?oy:gy;
+if(!D)return;P=D[org];renderPrin();const isO=org==='O';cx=isO?ox:gx;cy=isO?oy:gy;
 fit(isO);const q=D.G;A($('mg'),{cx:mx(q.C),cy:MC,r:q.R*ms});A($('mgt'),{x:mx(q.C),y:MC+q.R*ms+15});
 $('op').style.opacity=isO?1:0.35;$('ot').style.opacity=isO?1:0.35;
 $('mg').style.display=isO?'':'none';$('mgt').style.display=isO?'':'none';
@@ -1081,7 +1104,7 @@ else{if(bsel!==null||bmul.length){bsel=null;bmul=[];renderPanel()}bpan={X:e.clie
 try{bs.setPointerCapture(e.pointerId)}catch(_){}renderB();e.preventDefault()});
 const inTrash=e=>{const r=$('btrash').getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom};
 bs.addEventListener('pointerdown',e=>{if(bdrag&&bdrag.sx==null){bdrag.sx=e.clientX;bdrag.sy=e.clientY;const tg=e.target.closest('[data-tog]');if(tg&&(e.pointerType!=='touch'||bs._ws))bdrag.tog=+tg.dataset.tog}});
-bs.addEventListener('pointermove',e=>{if(brub){brub.w1=bWorld(e);renderB();return}if(bdrag&&!bdrag.moved&&bdrag.sx!=null&&Math.hypot(e.clientX-bdrag.sx,e.clientY-bdrag.sy)<(e.pointerType==='touch'?8:4))return;if(bdrag){const tr=$('btrash'),ov=inTrash(e);tr.classList.add('act');tr.classList.toggle('over',ov);bdrag.trash=ov;const w=bWorld(e),p=bdrag.p;if(bdrag.G){const dx=w[0]-bdrag.w0[0],dy=w[1]-bdrag.w0[1];bdrag.G.forEach((q,k)=>{q.x=bdrag.x0s[k][0]+dx;q.y=bdrag.x0s[k][1]+dy});snapGroup(bdrag.G);bdrag.d=[bdrag.G[0].x-bdrag.x0s[0][0],bdrag.G[0].y-bdrag.x0s[0][1]]}else{p.x=bdrag.x0+w[0]-bdrag.w0[0];p.y=bdrag.y0+w[1]-bdrag.w0[1];snapPiece(p)}if(!bdrag.moved)commit(bdrag.pre);bdrag.moved=true;if(e.altKey&&!bdrag.copied){const P0=JSON.parse(bdrag.pre).BP;(bdrag.G||[bdrag.p]).forEach(q=>{const o=P0.find(z=>z.id===q.id);if(o)BP.splice(BP.indexOf(q),0,{...o,id:bid++,d:{...o.d}})});bdrag.copied=true;renderPanel()}bSched()}
+bs.addEventListener('pointermove',e=>{if(brub){brub.w1=bWorld(e);renderB();return}if(bdrag&&!bdrag.moved&&bdrag.sx!=null&&Math.hypot(e.clientX-bdrag.sx,e.clientY-bdrag.sy)<(e.pointerType==='touch'?8:4))return;if(bdrag){const tr=$('btrash'),ov=inTrash(e);tr.classList.add('act');tr.classList.toggle('over',ov);bdrag.trash=ov;const w=bWorld(e),p=bdrag.p;if(bdrag.G){const dx=w[0]-bdrag.w0[0],dy=w[1]-bdrag.w0[1];bdrag.G.forEach((q,k)=>{q.x=bdrag.x0s[k][0]+dx;q.y=bdrag.x0s[k][1]+dy});snapGroup(bdrag.G);bdrag.d=[bdrag.G[0].x-bdrag.x0s[0][0],bdrag.G[0].y-bdrag.x0s[0][1]]}else{if(bdrag.rot0==null)bdrag.rot0=p.rot;p.rot=bdrag.rot0;p.x=bdrag.x0+w[0]-bdrag.w0[0];p.y=bdrag.y0+w[1]-bdrag.w0[1];alignRot(p);snapPiece(p)}if(!bdrag.moved)commit(bdrag.pre);bdrag.moved=true;if(e.altKey&&!bdrag.copied){const P0=JSON.parse(bdrag.pre).BP;(bdrag.G||[bdrag.p]).forEach(q=>{const o=P0.find(z=>z.id===q.id);if(o)BP.splice(BP.indexOf(q),0,{...o,id:bid++,d:{...o.d}})});bdrag.copied=true;renderPanel()}bSched()}
 else if(bpan){box=bpan.ox+(e.clientX-bpan.X)/bpan.r;boy=bpan.oy+(e.clientY-bpan.Y)/bpan.r;renderB()}});
 const bEnd=()=>{if(bdrag&&!bdrag.moved&&bdrag.tog!=null){const p=BP.find(q=>q.id===bdrag.tog);bdrag=null;bsnapPt=null;bpan=null;$('btrash').classList.remove('act','over');if(p){commit();p.neg=!p.neg;renderPanel();bUpdate()}return}
 if(brub){const r=brub;brub=null;const x0=Math.min(r.w0[0],r.w1[0]),x1=Math.max(r.w0[0],r.w1[0]),y0=Math.min(r.w0[1],r.w1[1]),y1=Math.max(r.w0[1],r.w1[1]);const ins=BP.filter(q=>{const b=grpBox([q]);return b[0]>=x0&&b[2]<=x1&&b[1]>=y0&&b[3]<=y1}).map(q=>q.id);setSel([...new Set(r.base.concat(ins))]);return}
@@ -1133,7 +1156,7 @@ window.addEventListener('resize',()=>{if(key==='B')renderB()});
 document.addEventListener('keydown',e=>{if(key!=='B'||e.key!==' '||e.ctrlKey||e.metaKey||e.altKey)return;const bs2=$('bsvg');if(!(bdrag||document.activeElement===bs2))return;
 if(grpOn()){e.preventDefault();const G=grp();if(!bdrag)commit();rotGroup(G,e.shiftKey?-90:90);if(bdrag&&bdrag.G)bdrag.x0s=G.map(q=>[q.x-bdrag.d[0],q.y-bdrag.d[1]]);renderPanel();bUpdate();return}
 const p=BP.find(q=>q.id===bsel);if(!p)return;
-e.preventDefault();if(!bdrag)commit();const ox=p.x,oy=p.y;rotTo(p,p.rot+(e.shiftKey?-90:90));if(bdrag){bdrag.x0+=p.x-ox;bdrag.y0+=p.y-oy}renderPanel();bUpdate();syncPos()});
+e.preventDefault();if(!bdrag)commit();const ox=p.x,oy=p.y;rotTo(p,p.rot+(e.shiftKey?-90:90));if(bdrag){bdrag.x0+=p.x-ox;bdrag.y0+=p.y-oy;if(bdrag.rot0!=null)bdrag.rot0=normA(bdrag.rot0+(e.shiftKey?-90:90))}renderPanel();bUpdate();syncPos()});
 $('bun').addEventListener('click',undoB);
 $('bmsel').addEventListener('click',()=>{bmm=!bmm;$('bmsel').setAttribute('aria-pressed',bmm)});
 function msDoSave(){const nm=$('msname').value.trim();if(!nm){msNote('Escribe un nombre para la sección para guardarla en el navegador.',true);$('msname').focus();return}if(!BP.some(p=>!p.neg)){msNote('La sección está vacía: añade al menos una pieza positiva.',true);return}
