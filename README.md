@@ -13,7 +13,7 @@ Es un único archivo HTML. No necesita instalación ni conexión a ningún servi
   - Al moverlas se imantan a vértices y aristas, también inclinadas (la pieza gira para quedar paralela si está casi alineada), y se pueden girar y acotar.
   - Admiten selección múltiple. Con **Alt** al arrastrar se copia la pieza o el grupo, como en Rhino.
   - Los solapes se cuentan una sola vez, y la opción «Reconstruir sin solapes» los elimina.
-- **Ejemplos agrupados** en el menú «Cargar sección»: simétricas, asimétricas y con huecos.
+- **Ejemplos agrupados** en el menú «Cargar sección»: simétricas, asimétricas, con huecos y de Navidad.
 - **Ejes u-v:** se giran con una deslizadera, con los botones −5° y +5° o escribiendo el ángulo; el selector «Ejes: x-y | principales» lleva directamente a cada par de ejes. El origen puede estar en el centro de gravedad G o en cualquiera de las cuatro esquinas de la sección (punto O).
 - **Círculo de Mohr de inercias,** con el ángulo θp de los ejes principales y los momentos de inercia máximo y mínimo.
 - **Tablas de cálculo** de la sección compuesta, paso a paso: centro de gravedad, momentos respecto a G con el teorema de Steiner, momentos respecto a la esquina O elegida y cálculo de los momentos de inercia principales (baricentrales o respecto a O).
@@ -50,7 +50,7 @@ GitHub Pages actualiza la página publicada en uno o dos minutos.
 |---|---|---|
 | v.01 | Diciembre 2026 | Secciones predefinidas y personalizadas, giro de ejes, círculo de Mohr y teoría |
 | v.02 | Diciembre 2026 | Constructor de secciones por piezas, huecos y solapes, tablas de cálculo, guardar e importar secciones en JSON y SVG, y selección múltiple |
-| v.03 | Diciembre 2026 | Todo se construye con piezas; ejemplos agrupados en simétricas, asimétricas y con huecos; nuevos ejemplos asimétricos; botones Exportar e Importar; copia con Alt; encuadre con la rueda del ratón; licencia en el pie; textos de teoría revisados y nuevo apartado de esfuerzos y tipos de flexión; botones de giro de ±5°; mejoras de uso en el móvil, incluido el zoom con dos dedos; imán más preciso al encajar piezas; logotipos con fondo transparente y nuevo logotipo de la UDC; botón para cambiar entre modo claro y oscuro; tabla de momentos respecto a O; origen O en cualquiera de las cuatro esquinas; selector de ejes x-y / principales y ángulo editable; imán en aristas inclinadas; apartado de cálculo de los momentos de inercia principales; triángulo equilátero; círculo de Mohr reducido a un punto cuando I máx = I mín |
+| v.03 | Diciembre 2026 | Todo se construye con piezas; ejemplos agrupados en simétricas, asimétricas y con huecos; nuevos ejemplos asimétricos; botones Exportar e Importar; copia con Alt; encuadre con la rueda del ratón; licencia en el pie; textos de teoría revisados y nuevo apartado de esfuerzos y tipos de flexión; botones de giro de ±5°; mejoras de uso en el móvil, incluido el zoom con dos dedos; imán más preciso al encajar piezas; logotipos con fondo transparente y nuevo logotipo de la UDC; botón para cambiar entre modo claro y oscuro; tabla de momentos respecto a O; origen O en cualquiera de las cuatro esquinas; selector de ejes x-y / principales y ángulo editable; imán en aristas inclinadas; apartado de cálculo de los momentos de inercia principales; triángulo equilátero; círculo de Mohr reducido a un punto cuando I máx = I mín; ejemplos de Navidad (árbol, calcetín y muñeco de nieve) |
 
 ## Desarrollo
 
