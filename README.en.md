@@ -6,7 +6,7 @@ An interactive web app for studying the moments of inertia, the product of inert
 
 **Open the app:** https://pepe-vazquez.github.io/ejes-principales-inercia/?lang=en
 
-It is a single HTML file. It needs no installation and no server of its own, and it works in any current browser on a computer, tablet or phone.
+The app consists of two files: `index.html` and `perfiles.js`, which holds the rolled-section data. It needs no installation and no server of its own, and it works in any current browser on a computer, tablet or phone.
 
 ## What it does
 
@@ -15,9 +15,10 @@ It is a single HTML file. It needs no installation and no server of its own, and
   - When moved, they snap to vertices and edges, including inclined ones (the piece rotates to become parallel if it is nearly aligned), and they can be rotated and dimensioned.
   - Multiple selection is supported. Holding **Alt** while dragging copies the piece or group, as in Rhino.
   - Overlaps are counted only once, and “Rebuild without overlaps” removes them.
-- **Grouped examples** in the “Load section” menu: symmetric, asymmetric, with holes and Christmas.
+- **Rolled steel sections** with the values from the Spanish steel tables (NBE EA‑95): IPE, HEB, UPN, equal-leg and unequal-leg angles, T sections and square tubes, in the most common sizes. They are added from the last button of the pieces column, like any other shape, and the series and size are chosen in the panel. They are drawn with their root fillets and can be rotated and combined with plates. Area and second moments come from the tables (for unequal-leg angles, I<sub>xy</sub> is computed from the section geometry). Rolled sections cannot overlap other pieces or have holes: if the section is not valid, the warning is shown in red and the results stay hidden until it is fixed.
+- **Grouped examples** in the “Load section” menu: symmetric, asymmetric, with holes and Christmas. They include built-up sections with rolled profiles: boxed 2 UPN, boxed HEB with plates, 2 angles in T and in cross, IPE with a cover plate, crane runway beam and a built-up plate box.
 - **u-v axes:** rotated with a slider, with the −5° and +5° buttons or by typing the angle; the “Axes: x-y | principal” selector jumps straight to each pair of axes. The origin can be at the centroid G or at any of the four corners of the section (point O).
-- **Mohr’s circle of inertia,** with the angle θp of the principal axes and the maximum and minimum moments of inertia.
+- **Mohr’s circle of inertia,** with the angle θ of the principal axes and the maximum and minimum moments of inertia.
 - **Radii of gyration** (i = √(I/A)) about the x-y axes, the rotated u-v axes and the principal axes.
 - **Calculation tables** for the composite section, step by step: centroid, moments and radii of gyration about G with the parallel axis theorem (Steiner), about the chosen corner O, and about the principal axes (centroidal or at O).
 - **The theory on one page:** rotation of axes, principal axes, parallel axis theorem, quick rules, radii of gyration, internal forces in the section and types of bending.
@@ -50,7 +51,8 @@ The button for the new language appears in the header automatically. `{0}`, `{1}
 
 | File | Contents |
 |---|---|
-| `index.html` | The whole app: HTML, styles, code and texts in the three languages, in a single file |
+| `index.html` | The app: HTML, styles, code and texts in the three languages |
+| `perfiles.js` | Rolled-section data (dimensions, area and second moments from the tables). To add a size, copy a row of its series |
 | `README.md` | This document, in Spanish |
 | `README.gl.md` | This document, in Galician |
 | `README.en.md` | This document, in English |
@@ -58,8 +60,8 @@ The button for the new language appears in the header automatically. `{0}`, `{1}
 
 ## Publishing a new version
 
-1. Replace `index.html` (and the READMEs if they have changed) with the new version using **Add file → Upload files**.
-2. In the commit message, give the version and what is new. For example: `v.06 – …`.
+1. Replace `index.html` and `perfiles.js` (and the READMEs if they have changed) with the new version using **Add file → Upload files**.
+2. In the commit message, give the version and what is new. For example: `v.07 – …`.
 3. Optionally, create a **Release** tagged with the version.
 
 GitHub Pages updates the published page within a minute or two.
@@ -73,6 +75,7 @@ GitHub Pages updates the published page within a minute or two.
 | v.03 | December 2026 | Everything is built from pieces; examples grouped into symmetric, asymmetric and with holes; new asymmetric examples; Export and Import buttons; copy with Alt; mouse-wheel zoom; licence in the footer; revised theory texts and a new section on internal forces and types of bending; ±5° rotation buttons; better use on phones, including two-finger zoom; more accurate snapping between pieces; logos with transparent backgrounds and the new UDC logo; light/dark mode button; table of moments about O; origin O at any of the four corners; x-y / principal axes selector and editable angle; snapping to inclined edges; calculation of the principal moments of inertia; equilateral triangle; Mohr’s circle reduced to a point when I max = I min; Christmas examples (tree, stocking and snowman) |
 | v.04 | December 2026 | App in Spanish, Galician and English, with a language selector and ready for more languages; radii of gyration in the theory, the calculation tables and the result cards; the “Lipped Z” example is renamed “Z profile with stiffening lips”; README in the three languages |
 | v.05 | December 2026 | Exercise PDF with statement and selectable results, parallel axis figures dimensioned from the bottom-left corner, results tables and Mohr’s circle; the principal axes table states that C (I avg) is the centre of Mohr’s circle and R its radius |
+| v.06 | December 2026 | Rolled steel sections (IPE, HEB, UPN, equal and unequal-leg angles, T and square tubes) with the data from the steel tables, in a separate file (`perfiles.js`); rolled-section button in the pieces column and series and size chosen in the panel; error warnings in red and results hidden while the section is not valid; larger piece figure, with reference points for rolled sections too; new examples with rolled sections and plates, and a revised set of examples; the principal axes angle is now called θ |
 
 ## Development
 
@@ -92,5 +95,7 @@ The institutional logos shown in the app belong to their respective owners and a
 - Department of Architectural, Civil and Aeronautical Constructions and Structures
 - School of Architecture (Escuela Técnica Superior de Arquitectura)
 - Universidade da Coruña
+
+The rolled-section values come from the tables of the Spanish standard NBE EA‑95, *Estructuras de acero en edificación* (Steel structures in buildings).
 
 The PDF embeds a subset of the **DejaVu Sans** font, under a free licence (Bitstream Vera / DejaVu) that allows embedding and redistribution.

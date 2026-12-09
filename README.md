@@ -6,7 +6,7 @@ Aplicación web interactiva para estudiar los momentos de inercia, el producto d
 
 **Abrir la aplicación:** https://pepe-vazquez.github.io/ejes-principales-inercia/
 
-Es un único archivo HTML. No necesita instalación ni conexión a ningún servidor propio y funciona en cualquier navegador actual, en ordenador, tableta o móvil.
+La aplicación son dos archivos: `index.html` y `perfiles.js`, con los datos de los perfiles laminados. No necesita instalación ni conexión a ningún servidor propio y funciona en cualquier navegador actual, en ordenador, tableta o móvil.
 
 ## Qué permite hacer
 
@@ -15,9 +15,10 @@ Es un único archivo HTML. No necesita instalación ni conexión a ningún servi
   - Al moverlas se imantan a vértices y aristas, también inclinadas (la pieza gira para quedar paralela si está casi alineada), y se pueden girar y acotar.
   - Admiten selección múltiple. Con **Alt** al arrastrar se copia la pieza o el grupo, como en Rhino.
   - Los solapes se cuentan una sola vez, y la opción «Reconstruir sin solapes» los elimina.
-- **Ejemplos agrupados** en el menú «Cargar sección»: simétricas, asimétricas, con huecos y de Navidad.
+- **Perfiles laminados** con los valores del prontuario (NBE EA‑95): IPE, HEB, UPN, L de alas iguales, L de alas desiguales, T y tubo cuadrado, en los tamaños más habituales. Se añaden desde el último botón de la columna de piezas, como una figura más, y en el panel se elige la serie y el tamaño. Se dibujan con sus acuerdos y se pueden girar y combinar con chapas. El área y las inercias son las del prontuario (en las L de alas desiguales, I<sub>xy</sub> se calcula con la geometría del perfil). Los perfiles no admiten solapes ni huecos: si la sección no es válida, el aviso aparece en rojo y los resultados no se muestran hasta corregirla.
+- **Ejemplos agrupados** en el menú «Cargar sección»: simétricas, asimétricas, con huecos y de Navidad. Incluye secciones compuestas con perfiles laminados: 2 UPN en cajón, HEB en cajón con chapas, 2 L en T y en cruz, IPE con platabanda, viga carril y cajón armado.
 - **Ejes u-v:** se giran con una deslizadera, con los botones −5° y +5° o escribiendo el ángulo; el selector «Ejes: x-y | principales» lleva directamente a cada par de ejes. El origen puede estar en el centro de gravedad G o en cualquiera de las cuatro esquinas de la sección (punto O).
-- **Círculo de Mohr de inercias,** con el ángulo θp de los ejes principales y los momentos de inercia máximo y mínimo.
+- **Círculo de Mohr de inercias,** con el ángulo θ de los ejes principales y los momentos de inercia máximo y mínimo.
 - **Radios de giro** (i = √(I/A)) respecto a los ejes x-y, a los ejes u-v girados y a los ejes principales.
 - **Tablas de cálculo** de la sección compuesta, paso a paso: centro de gravedad, momentos y radios de giro respecto a G con el teorema de Steiner, respecto a la esquina O elegida y respecto a los ejes principales (baricentrales o en O).
 - **La teoría en una página:** giro de ejes, ejes principales, teorema de Steiner, reglas rápidas, radios de giro, esfuerzos que soporta la sección y tipos de flexión.
@@ -50,7 +51,8 @@ El botón del idioma nuevo aparece solo en la cabecera. `{0}`, `{1}`… son huec
 
 | Archivo | Contenido |
 |---|---|
-| `index.html` | La aplicación completa: HTML, estilos, código y textos en los tres idiomas, en un solo archivo |
+| `index.html` | La aplicación: HTML, estilos, código y textos en los tres idiomas |
+| `perfiles.js` | Datos de los perfiles laminados (dimensiones, área e inercias del prontuario). Para añadir un tamaño, se copia una fila de su serie |
 | `README.md` | Este documento, en castellano |
 | `README.gl.md` | Este documento, en gallego |
 | `README.en.md` | Este documento, en inglés |
@@ -58,8 +60,8 @@ El botón del idioma nuevo aparece solo en la cabecera. `{0}`, `{1}`… son huec
 
 ## Publicar una versión nueva
 
-1. Sustituye `index.html` (y los README si han cambiado) por la versión nueva con **Add file → Upload files**.
-2. En el mensaje del cambio, indica la versión y las novedades. Por ejemplo: `v.06 – …`.
+1. Sustituye `index.html` y `perfiles.js` (y los README si han cambiado) por la versión nueva con **Add file → Upload files**.
+2. En el mensaje del cambio, indica la versión y las novedades. Por ejemplo: `v.07 – …`.
 3. Opcionalmente, crea un **Release** con la etiqueta de la versión.
 
 GitHub Pages actualiza la página publicada en uno o dos minutos.
@@ -73,6 +75,7 @@ GitHub Pages actualiza la página publicada en uno o dos minutos.
 | v.03 | Diciembre 2026 | Todo se construye con piezas; ejemplos agrupados en simétricas, asimétricas y con huecos; nuevos ejemplos asimétricos; botones Exportar e Importar; copia con Alt; encuadre con la rueda del ratón; licencia en el pie; textos de teoría revisados y nuevo apartado de esfuerzos y tipos de flexión; botones de giro de ±5°; mejoras de uso en el móvil, incluido el zoom con dos dedos; imán más preciso al encajar piezas; logotipos con fondo transparente y nuevo logotipo de la UDC; botón para cambiar entre modo claro y oscuro; tabla de momentos respecto a O; origen O en cualquiera de las cuatro esquinas; selector de ejes x-y / principales y ángulo editable; imán en aristas inclinadas; apartado de cálculo de los momentos de inercia principales; triángulo equilátero; círculo de Mohr reducido a un punto cuando I máx = I mín; ejemplos de Navidad (árbol, calcetín y muñeco de nieve) |
 | v.04 | Diciembre 2026 | Aplicación en castellano, gallego e inglés, con selector de idioma y preparada para añadir otros; radios de giro en la teoría, en las tablas de cálculo y en las tarjetas de resultados; el ejemplo «Z con labios» pasa a llamarse «Perfil Z con alas rigidizadoras»; README en los tres idiomas |
 | v.05 | Diciembre 2026 | PDF del ejercicio con enunciado y resultados seleccionables, figuras de Steiner con cotas desde la esquina inferior izquierda, tablas de resultados y círculo de Mohr; en la tabla de ejes principales se indica que C (I prom) es el centro del círculo de Mohr y R su radio |
+| v.06 | Diciembre 2026 | Perfiles laminados IPE, HEB, UPN, L, L de alas desiguales, T y tubo cuadrado con los datos del prontuario, en un archivo aparte (`perfiles.js`); botón de perfil en la columna de piezas y cambio de serie y tamaño desde el panel; avisos de error en rojo y resultados ocultos mientras la sección no es válida; figura de la pieza más grande y con los puntos de referencia también en los perfiles; nuevos ejemplos con perfiles y chapas, y selección de ejemplos revisada; el ángulo de los ejes principales pasa a llamarse θ |
 
 ## Desarrollo
 
@@ -92,5 +95,7 @@ Los logotipos institucionales que aparecen en la aplicación pertenecen a sus re
 - Departamento de Construcciones y Estructuras Arquitectónicas, Civiles y Aeronáuticas
 - Escuela Técnica Superior de Arquitectura
 - Universidade da Coruña
+
+Los valores de los perfiles laminados proceden del prontuario de la norma NBE EA‑95, *Estructuras de acero en edificación*.
 
 El PDF incluye un subconjunto de la fuente **DejaVu Sans**, de licencia libre (Bitstream Vera / DejaVu), que permite incrustarla y redistribuirla.
