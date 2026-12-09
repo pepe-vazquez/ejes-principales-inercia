@@ -2467,7 +2467,8 @@ bs.addEventListener('mousedown',e=>{if(e.button===1)e.preventDefault()});
 bs.addEventListener('auxclick',e=>{if(e.button===1)e.preventDefault()});
 const tp=new Map();let pinch=null;
 const svgPt=e=>{const pt=bs.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const q=pt.matrixTransform(bs.getScreenCTM().inverse());return[q.x,q.y]};
-bs.addEventListener('gesturestart',e=>e.preventDefault());bs.addEventListener('gesturechange',e=>e.preventDefault());
+bs.addEventListener('gesturestart',e=>e.preventDefault());
+bs.addEventListener('wheel',e=>{if(bdrag||!BP.length)return;e.preventDefault();const w=bWorld(e),d=e.deltaMode===1?e.deltaY*16:e.deltaMode===2?e.deltaY*400:e.deltaY,f=Math.exp(-Math.max(-300,Math.min(300,d))*0.0015),nk=Math.max(0.2,Math.min(20,bk*f));box+=w[0]*(bk-nk);boy+=w[1]*(nk-bk);bk=nk;renderB()},{passive:false});bs.addEventListener('gesturechange',e=>e.preventDefault());
 bs.addEventListener('pointerdown',e=>{try{bs.setPointerCapture(e.pointerId)}catch(_){}if(e.pointerType!=='touch')return;if(e.isPrimary){tp.clear();pinch=null}tp.set(e.pointerId,svgPt(e));
 if(tp.size===2&&!pinch){if(bdrag&&bdrag.moved&&hist.length){restoreB(hist.pop());histUI()}bdrag=null;bpan=null;brub=null;bsnapPt=null;$('btrash').classList.remove('act','over');
 const[a,b]=[...tp.values()];pinch={d0:Math.hypot(a[0]-b[0],a[1]-b[1])||1,W:[((a[0]+b[0])/2-box)/bk,(boy-(a[1]+b[1])/2)/bk],bk0:bk};$('btb').hidden=true;renderB();e.stopImmediatePropagation();e.preventDefault()}
