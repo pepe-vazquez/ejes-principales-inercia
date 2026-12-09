@@ -79,7 +79,7 @@ GitHub Pages actualiza a páxina publicada nun ou dous minutos.
 
 ## Desenvolvemento
 
-A aplicación desenvolveuse en decembro de 2026, con unhas 10 horas de traballo repartidas en dous días e medio, iterando con Claude a partir das probas co propio material de clase.
+A aplicación desenvolveuse en decembro de 2026, cunhas 14 horas de traballo repartidas en tres días, iterando con Claude a partir das probas co propio material de clase.
 
 ## Autoría e créditos
 

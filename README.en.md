@@ -79,7 +79,7 @@ GitHub Pages updates the published page within a minute or two.
 
 ## Development
 
-The app was developed in December 2026, with about 10 hours of work over two and a half days, iterating with Claude based on tests with the course’s own teaching material.
+The app was developed in December 2026, with about 14 hours of work spread over three days, iterating with Claude based on tests with the course’s own teaching material.
 
 ## Authorship and credits
 
