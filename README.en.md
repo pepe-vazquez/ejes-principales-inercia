@@ -1,0 +1,92 @@
+[Castellano](README.md) · [Galego](README.gl.md) · **English**
+
+# Principal axes of inertia of a plane section
+
+An interactive web app for studying the moments of inertia, the product of inertia, the radii of gyration and the principal axes of plane sections. It was prepared as a learning tool for students of the course **Fundamentos Físicos para la Arquitectura 1** (Physical Foundations of Architecture 1) at the School of Architecture of A Coruña (Universidade da Coruña).
+
+**Open the app:** https://pepe-vazquez.github.io/ejes-principales-inercia/?lang=en
+
+It is a single HTML file. It needs no installation and no server of its own, and it works in any current browser on a computer, tablet or phone.
+
+## What it does
+
+- **Build any section from pieces:** squares, rectangles, circles, semicircles, quarter circles and triangles (right, isosceles and free).
+  - Pieces can be positive or negative (holes).
+  - When moved, they snap to vertices and edges, including inclined ones (the piece rotates to become parallel if it is nearly aligned), and they can be rotated and dimensioned.
+  - Multiple selection is supported. Holding **Alt** while dragging copies the piece or group, as in Rhino.
+  - Overlaps are counted only once, and “Rebuild without overlaps” removes them.
+- **Grouped examples** in the “Load section” menu: symmetric, asymmetric, with holes and Christmas.
+- **u-v axes:** rotated with a slider, with the −5° and +5° buttons or by typing the angle; the “Axes: x-y | principal” selector jumps straight to each pair of axes. The origin can be at the centroid G or at any of the four corners of the section (point O).
+- **Mohr’s circle of inertia,** with the angle θp of the principal axes and the maximum and minimum moments of inertia.
+- **Radii of gyration** (i = √(I/A)) about the x-y axes, the rotated u-v axes and the principal axes.
+- **Calculation tables** for the composite section, step by step: centroid, moments and radii of gyration about G with the parallel axis theorem (Steiner), about the chosen corner O, and about the principal axes (centroidal or at O).
+- **The theory on one page:** rotation of axes, principal axes, parallel axis theorem, quick rules, radii of gyration, internal forces in the section and types of bending.
+- **Save, export and import:**
+  - “Save” keeps the section in “My sections” in this browser.
+  - “Export” downloads the current section as SVG (in millimetres, with layers for pieces, holes, outline and centroid) or JSON, or a backup of all saved sections.
+  - “Import” opens any of those files.
+  - Sections drawn as SVG in other programs can also be imported.
+- **Three languages:** Spanish, Galician and English, with the selector in the header (ES · GL · EN). See “Languages”.
+- **Light and dark mode:** a button in the footer switches mode; the choice is remembered in the browser.
+
+Results should be checked against the course material available on the virtual campus and in the course Teams group.
+
+## Languages
+
+- The first time, the app opens in the browser’s language (Spanish, Galician or English; any other language opens in English). After that it remembers the chosen language.
+- You can link directly to a language by adding `?lang=es`, `?lang=gl` or `?lang=en` to the address.
+- Numbers use each language’s format (decimal comma in Spanish and Galician, decimal point in English). SVG files exported in any language can be imported with the app in any other.
+
+**Adding a new language.** All the texts are in the `I18N` object at the start of the second `<script>` block of `index.html`, with instructions in a comment:
+
+1. Copy a whole block (`gl` or `en`) and paste it below.
+2. Change its key to the language code: `pt`, `fr`, `it`…
+3. Translate the values, never the keys. Adjust the keys that start with `_`: language name, locale for numbers and dates, decimal separator and coordinate separator.
+
+The button for the new language appears in the header automatically. `{0}`, `{1}`… are placeholders filled with values, texts written as functions (`n=>…`) handle plurals, and any missing key falls back to Spanish.
+
+## Repository contents
+
+| File | Contents |
+|---|---|
+| `index.html` | The whole app: HTML, styles, code and texts in the three languages, in a single file |
+| `README.md` | This document, in Spanish |
+| `README.gl.md` | This document, in Galician |
+| `README.en.md` | This document, in English |
+| `LICENSE` | MIT licence |
+
+## Publishing a new version
+
+1. Replace `index.html` (and the READMEs if they have changed) with the new version using **Add file → Upload files**.
+2. In the commit message, give the version and what is new. For example: `v.05 – …`.
+3. Optionally, create a **Release** tagged with the version.
+
+GitHub Pages updates the published page within a minute or two.
+
+## Version history
+
+| Version | Date | What is new |
+|---|---|---|
+| v.01 | December 2026 | Predefined and custom sections, rotation of axes, Mohr’s circle and theory |
+| v.02 | December 2026 | Section builder with pieces, holes and overlaps, calculation tables, saving and importing sections as JSON and SVG, and multiple selection |
+| v.03 | December 2026 | Everything is built from pieces; examples grouped into symmetric, asymmetric and with holes; new asymmetric examples; Export and Import buttons; copy with Alt; mouse-wheel zoom; licence in the footer; revised theory texts and a new section on internal forces and types of bending; ±5° rotation buttons; better use on phones, including two-finger zoom; more accurate snapping between pieces; logos with transparent backgrounds and the new UDC logo; light/dark mode button; table of moments about O; origin O at any of the four corners; x-y / principal axes selector and editable angle; snapping to inclined edges; calculation of the principal moments of inertia; equilateral triangle; Mohr’s circle reduced to a point when I max = I min; Christmas examples (tree, stocking and snowman) |
+| v.04 | December 2026 | App in Spanish, Galician and English, with a language selector and ready for more languages; radii of gyration in the theory, the calculation tables and the result cards; the “Lipped Z” example is renamed “Z profile with stiffening lips”; README in the three languages |
+
+## Development
+
+The app was developed in December 2026, with about 10 hours of work over two and a half days, iterating with Claude based on tests with the course’s own teaching material.
+
+## Authorship and credits
+
+- **Author:** Pepe Vázquez-Rodríguez, PhD architect, member of the educational innovation group Design of Architectural Structures. Associate Professor (Profesor titular) in Architectural Structures at the School of Architecture, Universidade da Coruña.
+- The app was developed with the help of Claude (Anthropic) as a learning tool.
+
+## Licence
+
+Distributed under the **MIT licence** (see `LICENSE`). You may copy, modify and redistribute the app freely, provided the original authorship notice is kept.
+
+The institutional logos shown in the app belong to their respective owners and are not covered by this licence:
+
+- Department of Architectural, Civil and Aeronautical Constructions and Structures
+- School of Architecture (Escuela Técnica Superior de Arquitectura)
+- Universidade da Coruña
