@@ -26,6 +26,7 @@ Aplicación web interactiva para estudar os momentos de inercia, o produto de in
   - «Exportar» descarga a sección actual en SVG (en milímetros, con capas de pezas, ocos, contorno e centro de gravidade) ou en JSON, ou unha copia de seguranza de todas as seccións gardadas.
   - «Importar» abre calquera deses arquivos.
   - Tamén se poden importar seccións debuxadas noutros programas en SVG.
+- **PDF do exercicio** (Exportar → Exercicio · PDF): xera un documento co enunciado (figura acotada, táboa de pezas, punto O cos seus eixos e o que se pide) e os resultados dos apartados que se marquen: centro de gravidade, inercias e raios de xiro respecto a G e respecto a O, e eixos principais en G e en O. Os resultados van en táboas (magnitude, fórmula, valores substituídos e resultado), con figuras de Steiner acotadas desde a esquina inferior esquerda, debuxo dos eixos principais e círculo de Mohr. Serve para que o estudantado comprobe un exercicio resolto a man. Xérase no propio navegador, no idioma activo.
 - **Tres idiomas:** castelán, galego e inglés, co selector da cabeceira (ES · GL · EN). Ver o apartado «Idiomas».
 - **Modo claro e escuro:** un botón no pé permite cambiar de modo; a elección lémbrase no navegador.
 
@@ -58,7 +59,7 @@ O botón do idioma novo aparece só na cabeceira. `{0}`, `{1}`… son ocos que s
 ## Publicar unha versión nova
 
 1. Substitúe `index.html` (e os README se cambiaron) pola versión nova con **Add file → Upload files**.
-2. Na mensaxe do cambio, indica a versión e as novidades. Por exemplo: `v.05 – …`.
+2. Na mensaxe do cambio, indica a versión e as novidades. Por exemplo: `v.06 – …`.
 3. Opcionalmente, crea un **Release** coa etiqueta da versión.
 
 GitHub Pages actualiza a páxina publicada nun ou dous minutos.
@@ -71,6 +72,7 @@ GitHub Pages actualiza a páxina publicada nun ou dous minutos.
 | v.02 | Decembro 2026 | Construtor de seccións por pezas, ocos e solapamentos, táboas de cálculo, gardar e importar seccións en JSON e SVG, e selección múltiple |
 | v.03 | Decembro 2026 | Todo se constrúe con pezas; exemplos agrupados en simétricas, asimétricas e con ocos; novos exemplos asimétricos; botóns Exportar e Importar; copia con Alt; encadre coa roda do rato; licenza no pé; textos de teoría revisados e novo apartado de esforzos e tipos de flexión; botóns de xiro de ±5°; melloras de uso no móbil, incluído o zoom con dous dedos; imán máis preciso ao encaixar pezas; logotipos con fondo transparente e novo logotipo da UDC; botón para cambiar entre modo claro e escuro; táboa de momentos respecto a O; orixe O en calquera das catro esquinas; selector de eixos x-y / principais e ángulo editable; imán en arestas inclinadas; apartado de cálculo dos momentos de inercia principais; triángulo equilátero; círculo de Mohr reducido a un punto cando I máx = I mín; exemplos de Nadal (árbore, calcetín e boneco de neve) |
 | v.04 | Decembro 2026 | Aplicación en castelán, galego e inglés, con selector de idioma e preparada para engadir outros; raios de xiro na teoría, nas táboas de cálculo e nas tarxetas de resultados; o exemplo «Z con beizos» pasa a chamarse «Perfil Z con ás rixidizadoras»; README nos tres idiomas |
+| v.05 | Decembro 2026 | PDF do exercicio con enunciado e resultados seleccionables, figuras de Steiner con cotas desde a esquina inferior esquerda, táboas de resultados e círculo de Mohr; na táboa de eixos principais indícase que C (I prom) é o centro do círculo de Mohr e R o seu raio |
 
 ## Desenvolvemento
 
@@ -90,3 +92,5 @@ Os logotipos institucionais que aparecen na aplicación pertencen aos seus respe
 - Departamento de Construcións e Estruturas Arquitectónicas, Civís e Aeronáuticas
 - Escola Técnica Superior de Arquitectura
 - Universidade da Coruña
+
+O PDF inclúe un subconxunto da fonte **DejaVu Sans**, de licenza libre (Bitstream Vera / DejaVu), que permite incrustala e redistribuíla.

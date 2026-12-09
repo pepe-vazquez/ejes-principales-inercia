@@ -26,6 +26,7 @@ Es un único archivo HTML. No necesita instalación ni conexión a ningún servi
   - «Exportar» descarga la sección actual en SVG (en milímetros, con capas de piezas, huecos, contorno y centro de gravedad) o en JSON, o una copia de seguridad de todas las secciones guardadas.
   - «Importar» abre cualquiera de esos archivos.
   - También se pueden importar secciones dibujadas en otros programas en SVG.
+- **PDF del ejercicio** (Exportar → Ejercicio · PDF): genera un documento con el enunciado (figura acotada, tabla de piezas, punto O con sus ejes y lo que se pide) y los resultados de los apartados que se marquen: centro de gravedad, inercias y radios de giro respecto a G y respecto a O, y ejes principales en G y en O. Los resultados van en tablas (magnitud, fórmula, valores sustituidos y resultado), con figuras de Steiner acotadas desde la esquina inferior izquierda, dibujo de los ejes principales y círculo de Mohr. Sirve para que el alumnado compruebe un ejercicio resuelto a mano. Se genera en el propio navegador, en el idioma activo.
 - **Tres idiomas:** castellano, gallego e inglés, con el selector de la cabecera (ES · GL · EN). Ver el apartado «Idiomas».
 - **Modo claro y oscuro:** un botón en el pie permite cambiar de modo; la elección se recuerda en el navegador.
 
@@ -58,7 +59,7 @@ El botón del idioma nuevo aparece solo en la cabecera. `{0}`, `{1}`… son huec
 ## Publicar una versión nueva
 
 1. Sustituye `index.html` (y los README si han cambiado) por la versión nueva con **Add file → Upload files**.
-2. En el mensaje del cambio, indica la versión y las novedades. Por ejemplo: `v.05 – …`.
+2. En el mensaje del cambio, indica la versión y las novedades. Por ejemplo: `v.06 – …`.
 3. Opcionalmente, crea un **Release** con la etiqueta de la versión.
 
 GitHub Pages actualiza la página publicada en uno o dos minutos.
@@ -71,6 +72,7 @@ GitHub Pages actualiza la página publicada en uno o dos minutos.
 | v.02 | Diciembre 2026 | Constructor de secciones por piezas, huecos y solapes, tablas de cálculo, guardar e importar secciones en JSON y SVG, y selección múltiple |
 | v.03 | Diciembre 2026 | Todo se construye con piezas; ejemplos agrupados en simétricas, asimétricas y con huecos; nuevos ejemplos asimétricos; botones Exportar e Importar; copia con Alt; encuadre con la rueda del ratón; licencia en el pie; textos de teoría revisados y nuevo apartado de esfuerzos y tipos de flexión; botones de giro de ±5°; mejoras de uso en el móvil, incluido el zoom con dos dedos; imán más preciso al encajar piezas; logotipos con fondo transparente y nuevo logotipo de la UDC; botón para cambiar entre modo claro y oscuro; tabla de momentos respecto a O; origen O en cualquiera de las cuatro esquinas; selector de ejes x-y / principales y ángulo editable; imán en aristas inclinadas; apartado de cálculo de los momentos de inercia principales; triángulo equilátero; círculo de Mohr reducido a un punto cuando I máx = I mín; ejemplos de Navidad (árbol, calcetín y muñeco de nieve) |
 | v.04 | Diciembre 2026 | Aplicación en castellano, gallego e inglés, con selector de idioma y preparada para añadir otros; radios de giro en la teoría, en las tablas de cálculo y en las tarjetas de resultados; el ejemplo «Z con labios» pasa a llamarse «Perfil Z con alas rigidizadoras»; README en los tres idiomas |
+| v.05 | Diciembre 2026 | PDF del ejercicio con enunciado y resultados seleccionables, figuras de Steiner con cotas desde la esquina inferior izquierda, tablas de resultados y círculo de Mohr; en la tabla de ejes principales se indica que C (I prom) es el centro del círculo de Mohr y R su radio |
 
 ## Desarrollo
 
@@ -90,3 +92,5 @@ Los logotipos institucionales que aparecen en la aplicación pertenecen a sus re
 - Departamento de Construcciones y Estructuras Arquitectónicas, Civiles y Aeronáuticas
 - Escuela Técnica Superior de Arquitectura
 - Universidade da Coruña
+
+El PDF incluye un subconjunto de la fuente **DejaVu Sans**, de licencia libre (Bitstream Vera / DejaVu), que permite incrustarla y redistribuirla.

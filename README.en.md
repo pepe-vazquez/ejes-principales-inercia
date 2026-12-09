@@ -26,6 +26,7 @@ It is a single HTML file. It needs no installation and no server of its own, and
   - “Export” downloads the current section as SVG (in millimetres, with layers for pieces, holes, outline and centroid) or JSON, or a backup of all saved sections.
   - “Import” opens any of those files.
   - Sections drawn as SVG in other programs can also be imported.
+- **Exercise PDF** (Export → Exercise · PDF): generates a document with the statement (dimensioned figure, table of pieces, point O with its axes and what is asked) and the results of the parts ticked: centroid, moments of inertia and radii of gyration about G and about O, and principal axes at G and at O. Results are given in tables (quantity, formula, substituted values and result), with parallel axis figures dimensioned from the bottom-left corner, a drawing of the principal axes and Mohr’s circle. Students can use it to check an exercise solved by hand. It is generated in the browser, in the active language.
 - **Three languages:** Spanish, Galician and English, with the selector in the header (ES · GL · EN). See “Languages”.
 - **Light and dark mode:** a button in the footer switches mode; the choice is remembered in the browser.
 
@@ -58,7 +59,7 @@ The button for the new language appears in the header automatically. `{0}`, `{1}
 ## Publishing a new version
 
 1. Replace `index.html` (and the READMEs if they have changed) with the new version using **Add file → Upload files**.
-2. In the commit message, give the version and what is new. For example: `v.05 – …`.
+2. In the commit message, give the version and what is new. For example: `v.06 – …`.
 3. Optionally, create a **Release** tagged with the version.
 
 GitHub Pages updates the published page within a minute or two.
@@ -71,6 +72,7 @@ GitHub Pages updates the published page within a minute or two.
 | v.02 | December 2026 | Section builder with pieces, holes and overlaps, calculation tables, saving and importing sections as JSON and SVG, and multiple selection |
 | v.03 | December 2026 | Everything is built from pieces; examples grouped into symmetric, asymmetric and with holes; new asymmetric examples; Export and Import buttons; copy with Alt; mouse-wheel zoom; licence in the footer; revised theory texts and a new section on internal forces and types of bending; ±5° rotation buttons; better use on phones, including two-finger zoom; more accurate snapping between pieces; logos with transparent backgrounds and the new UDC logo; light/dark mode button; table of moments about O; origin O at any of the four corners; x-y / principal axes selector and editable angle; snapping to inclined edges; calculation of the principal moments of inertia; equilateral triangle; Mohr’s circle reduced to a point when I max = I min; Christmas examples (tree, stocking and snowman) |
 | v.04 | December 2026 | App in Spanish, Galician and English, with a language selector and ready for more languages; radii of gyration in the theory, the calculation tables and the result cards; the “Lipped Z” example is renamed “Z profile with stiffening lips”; README in the three languages |
+| v.05 | December 2026 | Exercise PDF with statement and selectable results, parallel axis figures dimensioned from the bottom-left corner, results tables and Mohr’s circle; the principal axes table states that C (I avg) is the centre of Mohr’s circle and R its radius |
 
 ## Development
 
@@ -90,3 +92,5 @@ The institutional logos shown in the app belong to their respective owners and a
 - Department of Architectural, Civil and Aeronautical Constructions and Structures
 - School of Architecture (Escuela Técnica Superior de Arquitectura)
 - Universidade da Coruña
+
+The PDF embeds a subset of the **DejaVu Sans** font, under a free licence (Bitstream Vera / DejaVu) that allows embedding and redistribution.
