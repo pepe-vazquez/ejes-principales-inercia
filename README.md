@@ -12,8 +12,12 @@ La aplicación son dos archivos: `index.html` y `perfiles.js`, con los datos de 
 
 - **Construir cualquier sección con piezas:** cuadrados, rectángulos, círculos, semicírculos, cuartos de círculo y triángulos (rectángulo, isósceles y libre).
   - Las piezas pueden ser positivas o negativas (huecos).
-  - Al moverlas se imantan a vértices y aristas, también inclinadas (la pieza gira para quedar paralela si está casi alineada), y se pueden girar y acotar.
+  - Al moverlas se imantan a vértices y aristas, también inclinadas (la pieza gira para quedar paralela si está casi alineada), a los ejes y centros de gravedad de las demás piezas y al centro de gravedad del resto de la sección. Se pueden girar y acotar.
+  - Cada pieza tiene un **punto fijo**, que se elige en el lienzo o en el dibujo de cotas: desde él crece al cambiar una cota, respecto a él gira y con él se coloca por coordenadas.
   - Admiten selección múltiple. Con **Alt** al arrastrar se copia la pieza o el grupo, como en Rhino.
+  - **Grupos** (Ctrl+G / Ctrl+Mayús+G): las piezas agrupadas se seleccionan, mueven, giran y copian juntas, y el grupo se conserva al guardar y exportar. Con **Ctrl+Mayús+clic** se selecciona una pieza dentro del grupo, como un subobjeto en Rhino. El grupo también tiene un punto fijo, que puede ser una esquina, un punto medio, el centro, su centro de gravedad o cualquier punto del lienzo.
+  - En piezas y grupos, x, y y el giro se cambian escribiendo o con la rueda del ratón, y el resultado se ve en directo.
+  - **Simetría** de una pieza, de varias o de un grupo: eje vertical u horizontal por el centro de gravedad de la sección, por el de la selección o por un borde, o eje por dos puntos pinchados en el lienzo (tecla **M**). Se puede conservar el original o reflejarlo en su sitio. Las piezas sin simetría propia (triángulo rectángulo y libre, cuarto de círculo, angulares) quedan reflejadas y su producto de inercia cambia de signo.
   - Los solapes se cuentan una sola vez, y la opción «Reconstruir sin solapes» los elimina.
 - **Perfiles laminados** con los valores del prontuario (NBE EA‑95): IPE, HEB, UPN, L de alas iguales, L de alas desiguales, T y tubo cuadrado, en los tamaños más habituales. Se añaden desde el último botón de la columna de piezas, como una figura más, y en el panel se elige la serie y el tamaño. Se dibujan con sus acuerdos y se pueden girar y combinar con chapas. El área y las inercias son las del prontuario (en las L de alas desiguales, I<sub>xy</sub> se calcula con la geometría del perfil). Los perfiles no admiten solapes ni huecos: si la sección no es válida, el aviso aparece en rojo y los resultados no se muestran hasta corregirla.
 - **Ejemplos agrupados** en el menú «Cargar sección»: simétricas, asimétricas, con huecos y de Navidad. Incluye secciones compuestas con perfiles laminados: 2 UPN en cajón, HEB en cajón con chapas, 2 L en T y en cruz, IPE con platabanda, viga carril y cajón armado.
@@ -61,7 +65,7 @@ El botón del idioma nuevo aparece solo en la cabecera. `{0}`, `{1}`… son huec
 ## Publicar una versión nueva
 
 1. Sustituye `index.html` y `perfiles.js` (y los README si han cambiado) por la versión nueva con **Add file → Upload files**.
-2. En el mensaje del cambio, indica la versión y las novedades. Por ejemplo: `v.07 – …`.
+2. En el mensaje del cambio, indica la versión y las novedades. Por ejemplo: `v.08 – …`.
 3. Opcionalmente, crea un **Release** con la etiqueta de la versión.
 
 GitHub Pages actualiza la página publicada en uno o dos minutos.
@@ -76,6 +80,7 @@ GitHub Pages actualiza la página publicada en uno o dos minutos.
 | v.04 | Diciembre 2026 | Aplicación en castellano, gallego e inglés, con selector de idioma y preparada para añadir otros; radios de giro en la teoría, en las tablas de cálculo y en las tarjetas de resultados; el ejemplo «Z con labios» pasa a llamarse «Perfil Z con alas rigidizadoras»; README en los tres idiomas |
 | v.05 | Diciembre 2026 | PDF del ejercicio con enunciado y resultados seleccionables, figuras de Steiner con cotas desde la esquina inferior izquierda, tablas de resultados y círculo de Mohr; en la tabla de ejes principales se indica que C (I prom) es el centro del círculo de Mohr y R su radio |
 | v.06 | Diciembre 2026 | Perfiles laminados IPE, HEB, UPN, L, L de alas desiguales, T y tubo cuadrado con los datos del prontuario, en un archivo aparte (`perfiles.js`); botón de perfil en la columna de piezas y cambio de serie y tamaño desde el panel; avisos de error en rojo y resultados ocultos mientras la sección no es válida; figura de la pieza más grande y con los puntos de referencia también en los perfiles; nuevos ejemplos con perfiles y chapas, y selección de ejemplos revisada; el ángulo de los ejes principales pasa a llamarse θ; zoom con la rueda del ratón en el lienzo, centrado en el cursor |
+| v.07 | Diciembre 2026 | Grupos permanentes (Ctrl+G) y selección de una pieza dentro del grupo con Ctrl+Mayús+clic; imán a los ejes y centros de gravedad de las piezas y al centro de gravedad del resto de la sección, con líneas de rastreo; simetría con eje vertical u horizontal por G o por un borde, o por dos puntos; piezas reflejadas; punto fijo elegible en el lienzo para piezas y grupos, que es también el centro de giro; x, y y giro en una sola fila, alineados a la derecha, con edición en directo y rueda del ratón también en los grupos |
 
 ## Desarrollo
 

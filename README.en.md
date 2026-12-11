@@ -12,8 +12,12 @@ The app consists of two files: `index.html` and `perfiles.js`, which holds the r
 
 - **Build any section from pieces:** squares, rectangles, circles, semicircles, quarter circles and triangles (right, isosceles and free).
   - Pieces can be positive or negative (holes).
-  - When moved, they snap to vertices and edges, including inclined ones (the piece rotates to become parallel if it is nearly aligned), and they can be rotated and dimensioned.
+  - When moved, they snap to vertices and edges, including inclined ones (the piece rotates to become parallel if it is nearly aligned), to the axes and centroids of the other pieces and to the centroid of the rest of the section. They can be rotated and dimensioned.
+  - Each piece has a **fixed point**, chosen on the canvas or in the dimension drawing: the piece grows from it when a dimension changes, rotates about it and is placed by its coordinates.
   - Multiple selection is supported. Holding **Alt** while dragging copies the piece or group, as in Rhino.
+  - **Groups** (Ctrl+G / Ctrl+Shift+G): grouped pieces are selected, moved, rotated and copied together, and the group is kept when saving and exporting. **Ctrl+Shift+click** selects one piece inside the group, like a sub-object in Rhino. The group also has a fixed point, which can be a corner, a midpoint, the centre, its centroid or any point on the canvas.
+  - For pieces and groups, x, y and rotation are changed by typing or with the mouse wheel, and the result is shown live.
+  - **Mirror** one piece, several or a group: vertical or horizontal axis through the centroid of the section, of the selection or through an edge, or an axis through two points clicked on the canvas (**M** key). The original can be kept or mirrored in place. Pieces without their own symmetry (right and free triangles, quarter circles, angles) are mirrored and their product of inertia changes sign.
   - Overlaps are counted only once, and “Rebuild without overlaps” removes them.
 - **Rolled steel sections** with the values from the Spanish steel tables (NBE EA‑95): IPE, HEB, UPN, equal-leg and unequal-leg angles, T sections and square tubes, in the most common sizes. They are added from the last button of the pieces column, like any other shape, and the series and size are chosen in the panel. They are drawn with their root fillets and can be rotated and combined with plates. Area and second moments come from the tables (for unequal-leg angles, I<sub>xy</sub> is computed from the section geometry). Rolled sections cannot overlap other pieces or have holes: if the section is not valid, the warning is shown in red and the results stay hidden until it is fixed.
 - **Grouped examples** in the “Load section” menu: symmetric, asymmetric, with holes and Christmas. They include built-up sections with rolled profiles: boxed 2 UPN, boxed HEB with plates, 2 angles in T and in cross, IPE with a cover plate, crane runway beam and a built-up plate box.
@@ -61,7 +65,7 @@ The button for the new language appears in the header automatically. `{0}`, `{1}
 ## Publishing a new version
 
 1. Replace `index.html` and `perfiles.js` (and the READMEs if they have changed) with the new version using **Add file → Upload files**.
-2. In the commit message, give the version and what is new. For example: `v.07 – …`.
+2. In the commit message, give the version and what is new. For example: `v.08 – …`.
 3. Optionally, create a **Release** tagged with the version.
 
 GitHub Pages updates the published page within a minute or two.
@@ -76,6 +80,7 @@ GitHub Pages updates the published page within a minute or two.
 | v.04 | December 2026 | App in Spanish, Galician and English, with a language selector and ready for more languages; radii of gyration in the theory, the calculation tables and the result cards; the “Lipped Z” example is renamed “Z profile with stiffening lips”; README in the three languages |
 | v.05 | December 2026 | Exercise PDF with statement and selectable results, parallel axis figures dimensioned from the bottom-left corner, results tables and Mohr’s circle; the principal axes table states that C (I avg) is the centre of Mohr’s circle and R its radius |
 | v.06 | December 2026 | Rolled steel sections (IPE, HEB, UPN, equal and unequal-leg angles, T and square tubes) with the data from the steel tables, in a separate file (`perfiles.js`); rolled-section button in the pieces column and series and size chosen in the panel; error warnings in red and results hidden while the section is not valid; larger piece figure, with reference points for rolled sections too; new examples with rolled sections and plates, and a revised set of examples; the principal axes angle is now called θ; mouse-wheel zoom on the canvas, centred on the cursor |
+| v.07 | December 2026 | Permanent groups (Ctrl+G) and selection of one piece inside a group with Ctrl+Shift+click; snapping to the axes and centroids of the pieces and to the centroid of the rest of the section, with tracking lines; mirror with a vertical or horizontal axis through G or an edge, or through two points; mirrored pieces; fixed point chosen on the canvas for pieces and groups, which is also the centre of rotation; x, y and rotation in a single row, right-aligned, with live editing and mouse wheel for groups too |
 
 ## Development
 

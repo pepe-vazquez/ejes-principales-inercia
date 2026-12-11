@@ -12,8 +12,12 @@ A aplicación son dous arquivos: `index.html` e `perfiles.js`, cos datos dos per
 
 - **Construír calquera sección con pezas:** cadrados, rectángulos, círculos, semicírculos, cuartos de círculo e triángulos (rectángulo, isóscele e libre).
   - As pezas poden ser positivas ou negativas (ocos).
-  - Ao movelas imántanse a vértices e arestas, tamén inclinadas (a peza xira para quedar paralela se está case aliñada), e pódense xirar e acotar.
+  - Ao movelas imántanse a vértices e arestas, tamén inclinadas (a peza xira para quedar paralela se está case aliñada), aos eixes e centros de gravidade das demais pezas e ao centro de gravidade do resto da sección. Pódense xirar e acotar.
+  - Cada peza ten un **punto fixo**, que se escolle no lenzo ou no debuxo de cotas: desde el crece ao cambiar unha cota, respecto a el xira e con el colócase por coordenadas.
   - Admiten selección múltiple. Con **Alt** ao arrastrar cópiase a peza ou o grupo, como en Rhino.
+  - **Grupos** (Ctrl+G / Ctrl+Maiús+G): as pezas agrupadas selecciónanse, móvense, xiran e cópianse xuntas, e o grupo consérvase ao gardar e exportar. Con **Ctrl+Maiús+clic** selecciónase unha peza dentro do grupo, como un subobxecto en Rhino. O grupo tamén ten un punto fixo, que pode ser unha esquina, un punto medio, o centro, o seu centro de gravidade ou calquera punto do lenzo.
+  - En pezas e grupos, x, y e o xiro cámbianse escribindo ou coa roda do rato, e o resultado vese en directo.
+  - **Simetría** dunha peza, de varias ou dun grupo: eixe vertical ou horizontal polo centro de gravidade da sección, polo da selección ou por un bordo, ou eixe por dous puntos picados no lenzo (tecla **M**). Pódese conservar o orixinal ou reflectilo no seu sitio. As pezas sen simetría propia (triángulo rectángulo e libre, cuarto de círculo, angulares) quedan reflectidas e o seu produto de inercia cambia de signo.
   - Os solapamentos cóntanse unha soa vez, e a opción «Reconstruír sen solapamentos» elimínaos.
 - **Perfís laminados** cos valores do prontuario (NBE EA‑95): IPE, HEB, UPN, L de abas iguais, L de abas desiguais, T e tubo cadrado, nos tamaños máis habituais. Engádense desde o último botón da columna de pezas, como unha figura máis, e no panel escóllese a serie e o tamaño. Debúxanse cos seus acordos e pódense xirar e combinar con chapas. A área e as inercias son as do prontuario (nas L de abas desiguais, I<sub>xy</sub> calcúlase coa xeometría do perfil). Os perfís non admiten solapamentos nin ocos: se a sección non é válida, o aviso aparece en vermello e os resultados non se mostran ata corrixila.
 - **Exemplos agrupados** no menú «Cargar sección»: simétricas, asimétricas, con ocos e de Nadal. Inclúe seccións compostas con perfís laminados: 2 UPN en caixón, HEB en caixón con chapas, 2 L en T e en cruz, IPE con platabanda, viga carril e caixón armado.
@@ -61,7 +65,7 @@ O botón do idioma novo aparece só na cabeceira. `{0}`, `{1}`… son ocos que s
 ## Publicar unha versión nova
 
 1. Substitúe `index.html` e `perfiles.js` (e os README se cambiaron) pola versión nova con **Add file → Upload files**.
-2. Na mensaxe do cambio, indica a versión e as novidades. Por exemplo: `v.07 – …`.
+2. Na mensaxe do cambio, indica a versión e as novidades. Por exemplo: `v.08 – …`.
 3. Opcionalmente, crea un **Release** coa etiqueta da versión.
 
 GitHub Pages actualiza a páxina publicada nun ou dous minutos.
@@ -76,6 +80,7 @@ GitHub Pages actualiza a páxina publicada nun ou dous minutos.
 | v.04 | Decembro 2026 | Aplicación en castelán, galego e inglés, con selector de idioma e preparada para engadir outros; raios de xiro na teoría, nas táboas de cálculo e nas tarxetas de resultados; o exemplo «Z con beizos» pasa a chamarse «Perfil Z con ás rixidizadoras»; README nos tres idiomas |
 | v.05 | Decembro 2026 | PDF do exercicio con enunciado e resultados seleccionables, figuras de Steiner con cotas desde a esquina inferior esquerda, táboas de resultados e círculo de Mohr; na táboa de eixos principais indícase que C (I prom) é o centro do círculo de Mohr e R o seu raio |
 | v.06 | Decembro 2026 | Perfís laminados IPE, HEB, UPN, L, L de abas desiguais, T e tubo cadrado cos datos do prontuario, nun arquivo á parte (`perfiles.js`); botón de perfil na columna de pezas e cambio de serie e tamaño desde o panel; avisos de erro en vermello e resultados ocultos mentres a sección non é válida; figura da peza máis grande e cos puntos de referencia tamén nos perfís; novos exemplos con perfís e chapas, e selección de exemplos revisada; o ángulo dos eixos principais pasa a chamarse θ; zoom coa roda do rato no lenzo, centrado no cursor |
+| v.07 | Decembro 2026 | Grupos permanentes (Ctrl+G) e selección dunha peza dentro do grupo con Ctrl+Maiús+clic; imán aos eixes e centros de gravidade das pezas e ao centro de gravidade do resto da sección, con liñas de rastrexo; simetría con eixe vertical ou horizontal por G ou por un bordo, ou por dous puntos; pezas reflectidas; punto fixo escollible no lenzo para pezas e grupos, que é tamén o centro de xiro; x, y e xiro nunha soa fila, aliñados á dereita, con edición en directo e roda do rato tamén nos grupos |
 
 ## Desenvolvemento
 

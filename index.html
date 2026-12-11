@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <base target="_blank">
 <title>Ejes principales de inercia</title>
+<meta name="claude:search" content="Aplicación docente para calcular el centro de gravedad, los momentos y el producto de inercia y los ejes principales de una sección plana construida con piezas, con círculo de Mohr. Se arrastran rectángulos, círculos, triángulos y perfiles laminados sobre un lienzo acotado, se agrupan y se obtienen tablas con fórmulas y un PDF de ejercicio. Calculadora de inercia, teorema de Steiner, en español, gallego e inglés.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -58,7 +59,7 @@ button,select,input,textarea{font:inherit;color:inherit}
 .lsw button:focus-visible{outline:2px solid var(--p);outline-offset:-2px}
 </style>
 <header class="band hd" style="padding-bottom:8px"><div class="wrap">
-<h1><span data-i18n="h1">Ejes principales de inercia de una sección plana.</span> <span class="ver">v.06</span></h1>
+<h1><span data-i18n="h1">Ejes principales de inercia de una sección plana.</span> <span class="ver">v.07</span></h1>
 <div class="lsw" id="lsw" role="group"></div>
 </div></header>
 
@@ -154,7 +155,7 @@ select{min-height:44px;max-width:100%}
 #bsvg .nego{fill:transparent;stroke:var(--bad);stroke-width:1.4;stroke-dasharray:5 4;cursor:grab}#bsvg .negp{fill:url(#hs);stroke:none;pointer-events:none}
 #bsvg .pos.sel{fill:var(--selbg)}#bsvg .neg.sel,#bsvg .nego.sel{stroke-width:2}
 #bsvg .selo{fill:none;stroke:var(--p);stroke-width:3.2;stroke-linejoin:round;pointer-events:none}#bsvg .selh{fill:none;stroke:var(--p);stroke-opacity:.22;stroke-width:11;stroke-linejoin:round;pointer-events:none}
-#bsvg .rub{fill:color-mix(in srgb,var(--p) 8%,transparent);stroke:var(--p);stroke-width:1.2;stroke-dasharray:5 4;pointer-events:none}
+#bsvg .gbox{fill:none;stroke:var(--p);stroke-width:1.4;stroke-dasharray:7 4;pointer-events:none}#bsvg .gbox.sub{stroke-opacity:.45}#bsvg .rcx{stroke:var(--p);stroke-width:1.3;stroke-opacity:.7;pointer-events:none}#bsvg .rgr{fill:none;stroke:var(--p);stroke-width:1.6;stroke-dasharray:2 2;pointer-events:none}#bsvg .sax{stroke:var(--p);stroke-width:1.1;stroke-dasharray:8 5;stroke-opacity:.85;pointer-events:none}#bsvg .slb{font-size:12px;font-weight:600;fill:var(--p);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}#bsvg .rub{fill:color-mix(in srgb,var(--p) 8%,transparent);stroke:var(--p);stroke-width:1.2;stroke-dasharray:5 4;pointer-events:none}
 #bsvg .bdg{cursor:pointer}#bsvg .bdg circle{fill:var(--bg);stroke:var(--ink);stroke-width:1.4}#bsvg .bdg text{font-size:13px;font-weight:700;fill:var(--ink);stroke:none}
 #bsvg .bdg.n circle{fill:var(--bad);stroke:var(--bad)}#bsvg .bdg.n text{fill:#fff}#bsvg .bdg:hover circle{stroke:var(--p);stroke-width:2.4}
 #bsvg .ov{fill:var(--p);fill-opacity:.12;stroke:var(--p);stroke-width:1.2;stroke-dasharray:3 3;pointer-events:none}
@@ -168,12 +169,12 @@ select{min-height:44px;max-width:100%}
 .seg{display:flex;margin-bottom:12px}.seg button{flex:1;min-height:42px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:14px;color:var(--ink)}
 .seg button:first-child{border-radius:8px 0 0 8px}.seg button:last-child{border-radius:0 8px 8px 0;border-left:0}
 .seg .on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.seg .on.n{background:var(--bad);border-color:var(--bad);color:#fff}
-.fg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-bottom:10px}
+.fg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-bottom:10px}.fg.f3{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.fg.f3 label{white-space:nowrap}.fg em.lb{font-style:normal}.fg.f3 span{gap:3px;font-size:12px}.fg.f3 input{padding:6px 5px;font-size:15px;min-width:0;text-align:right;font-variant-numeric:tabular-nums}
 .fg label{font-size:13px;color:var(--mut);display:flex;flex-direction:column;gap:3px}.fg span{display:flex;align-items:center;gap:6px}
 .fg select{width:100%;min-height:40px;font:inherit;font-size:14px;padding:6px 4px 6px 7px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
 .fg input{width:100%;min-height:40px;font-size:16px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-family:'IBM Plex Mono',monospace}
 .rb{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.rb button{min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer;font-size:14px;color:var(--ink)}
-.rb .dl{color:var(--bad);border-color:var(--bad)}
+.rb .dl{color:var(--bad);border-color:var(--bad)}.rb .pri{color:var(--p);border-color:var(--p)}.symb{margin:4px 0 12px}.symr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;gap:6px;margin-bottom:8px}.symr.k{display:flex;flex-wrap:wrap}.symr>span{font-size:13px;color:var(--mut);grid-column:1/-1}.symr button{min-height:38px;padding:0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:1px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer;font-size:13.5px;color:var(--ink)}.symr button:hover{border-color:var(--p)}.symr .pri{color:var(--p);border-color:var(--p)}.symk{display:flex;align-items:center;gap:6px;font-size:13.5px;color:var(--ink);cursor:pointer;min-height:38px}.symk input{width:18px;height:18px;accent-color:var(--p)}#bsvg.picking{cursor:crosshair}#bsvg .symax{stroke:var(--p);stroke-width:1.6;stroke-dasharray:10 4 2 4;pointer-events:none}#bsvg .symg{fill:color-mix(in srgb,var(--p) 10%,transparent);stroke:var(--p);stroke-width:1.4;stroke-dasharray:5 3;pointer-events:none}#bsvg .pk{fill:var(--p);pointer-events:none}#bsvg .pvc{cursor:pointer}#bsvg .pvc circle{fill:var(--bg);stroke:var(--p);stroke-width:1.5}#bsvg .pvc .hit{fill:transparent;stroke:none}#bsvg .pvc path{stroke:var(--p);stroke-width:1.2}#bsvg .pvc:hover circle:not(.hit){fill:var(--selbg);stroke-width:2.4}#bsvg .pvn{pointer-events:none}#bsvg .pvn circle{fill:var(--p);stroke:var(--bg);stroke-width:1.5}#bsvg .pvn path{stroke:var(--p);stroke-width:1.4}
 .dgi{position:relative}.eqc{display:flex;align-items:center;gap:8px;margin:8px 0 4px;font-size:14px;cursor:pointer}.eqc input{width:18px;height:18px;accent-color:var(--p)}.eqc small{color:var(--mut)}
 .dg{position:relative;margin-bottom:12px;background:var(--bg);border:1px solid var(--line);border-radius:10px}.dg svg{display:block;width:100%;height:auto}
 .dg .dsh{fill:var(--fin);stroke:var(--fins);stroke-width:1.6}.dg .dln{stroke:var(--ink);stroke-width:1}.dg .dex{stroke:var(--mut);stroke-width:.7;stroke-dasharray:2 2}.dg .dax{stroke:var(--fins);stroke-width:.9;stroke-dasharray:4 3}.dg .ddt{fill:var(--ink)}.dg .drp{fill:var(--p);stroke:var(--bg);stroke-width:1.5}.dg .danc{fill:var(--bg);stroke:var(--p);stroke-width:1.5;cursor:pointer}.dg .danc:hover{fill:var(--selbg);stroke-width:2.2}
@@ -197,7 +198,7 @@ select{min-height:44px;max-width:100%}
 .btrash.act{border-color:var(--bad);color:var(--bad)}.btrash.over{background:var(--negbg);border-style:solid;color:var(--bad)}@media(max-width:700px){.btrash{width:auto;min-width:0;padding:8px}.btrash span{display:none}}
 @media(max-width:820px){.bhelp{display:none}}@media(min-width:821px){.hint.hsm{display:none}}
 .btb{position:absolute;z-index:3;display:flex;gap:2px;padding:3px;background:var(--bg);border:1px solid var(--line);border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.12)}.btb[hidden]{display:none}
-.btb button{width:36px;height:36px;display:grid;place-items:center;border:0;border-radius:7px;background:transparent;cursor:pointer;color:var(--ink)}.btb button:hover{background:var(--panel)}.btb .dl{color:var(--bad)}
+.btb button{width:36px;height:36px;display:grid;place-items:center;border:0;border-radius:7px;background:transparent;cursor:pointer;color:var(--ink)}.btb button:hover{background:var(--panel)}.btb .dl{color:var(--bad)}.btb button.on{color:var(--p);background:var(--selbg)}
 .btb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .rbw{display:flex;flex-direction:column;align-items:stretch;gap:6px;margin:-4px 0 14px}.rbw .btn{min-height:42px}.rbw span{font-size:13px;color:var(--mut)}
 .bmsg{margin:8px 0 0;padding:8px 12px;border-left:3px solid var(--ok);background:var(--panel);font-size:14px}.bmsg[hidden]{display:none}.bmsg.err{border-left-color:var(--bad)}
@@ -221,14 +222,14 @@ select{min-height:44px;max-width:100%}
 <div class="bhelp" aria-label="Instrucciones del lienzo" data-i18n-aria-label="help.A"><p data-i18n="help.t" class="bht">Cómo se usa</p><ul>
 <li data-i18n="help.1"><b>Clic en + / −</b>: positiva o hueco</li>
 <li data-i18n="help.2"><b>Arrastrar una figura de la columna</b>: añadirla donde la sueltes</li>
-<li data-i18n="help.3"><b>Arrastrar pieza</b>: mover con imán (con <b>Alt</b>, copiar)</li>
+<li data-i18n="help.3"><b>Arrastrar pieza</b>: mover con imán a vértices, aristas, ejes y centros de gravedad (con <b>Alt</b>, copiar)</li>
 <li data-i18n="help.4"><b>Flechas</b>: mover 1 mm (Mayús 10)</li>
 <li data-i18n="help.5"><b>R</b> o <b>barra espaciadora</b>: girar 90° (también mientras arrastras)</li>
-<li data-i18n="help.6"><b>Ctrl+clic</b> o <b>Mayús+arrastrar fondo</b>: seleccionar varias</li>
+<li data-i18n="help.6"><b>Ctrl+clic</b> o <b>Mayús+arrastrar fondo</b>: seleccionar varias (<b>Ctrl+G</b>: agrupar; <b>Ctrl+Mayús+clic</b>: una pieza del grupo)</li>
 <li data-i18n="help.7"><b>Supr</b>: borrar la pieza</li>
 <li data-i18n="help.8"><b>Ctrl+Z</b>: deshacer</li>
 <li data-i18n="help.9"><b>Ctrl+Y</b>: rehacer</li></ul></div>
-<div id="btb" class="btb" role="toolbar" aria-label="Acciones de la selección" data-i18n-aria-label="tb.A" hidden><button data-ta="rb-90" title="Girar 90° en sentido horario" data-i18n-title="rcw" aria-label="Girar 90° en sentido horario" data-i18n-aria-label="rcw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 4v5h-5"/><path d="M17 9a7 7 0 1 0 1.5 5"/></svg></button><button data-ta="rb90" title="Girar 90° en sentido antihorario" data-i18n-title="rccw" aria-label="Girar 90° en sentido antihorario" data-i18n-aria-label="rccw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v5h5"/><path d="M7 9a7 7 0 1 1-1.5 5"/></svg></button><button data-ta="dup" title="Duplicar" data-i18n-title="dup" aria-label="Duplicar pieza" data-i18n-aria-label="dup.A"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button><button data-ta="del" class="dl" title="Eliminar" data-i18n-title="del" aria-label="Eliminar pieza" data-i18n-aria-label="del.A"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a1.5 1.5 0 0 0 1.5 1.4h7A1.5 1.5 0 0 0 17 19l1-12M9 7V4.5h6V7"/></svg></button><button data-ta="none" title="Cerrar" data-i18n-title="close" aria-label="Deseleccionar pieza" data-i18n-aria-label="desel.A"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<div id="btb" class="btb" role="toolbar" aria-label="Acciones de la selección" data-i18n-aria-label="tb.A" hidden><button data-ta="rb-90" title="Girar 90° en sentido horario" data-i18n-title="rcw" aria-label="Girar 90° en sentido horario" data-i18n-aria-label="rcw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 4v5h-5"/><path d="M17 9a7 7 0 1 0 1.5 5"/></svg></button><button data-ta="rb90" title="Girar 90° en sentido antihorario" data-i18n-title="rccw" aria-label="Girar 90° en sentido antihorario" data-i18n-aria-label="rccw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v5h5"/><path d="M7 9a7 7 0 1 1-1.5 5"/></svg></button><button data-ta="grp" hidden title="Agrupar" aria-label="Agrupar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" stroke-dasharray="3 2.5"/><rect x="7" y="7" width="5" height="5" rx=".8"/><rect x="12" y="12" width="5" height="5" rx=".8"/></svg></button><button data-ta="dup" title="Duplicar" data-i18n-title="dup" aria-label="Duplicar pieza" data-i18n-aria-label="dup.A"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button><button data-ta="del" class="dl" title="Eliminar" data-i18n-title="del" aria-label="Eliminar pieza" data-i18n-aria-label="del.A"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a1.5 1.5 0 0 0 1.5 1.4h7A1.5 1.5 0 0 0 17 19l1-12M9 7V4.5h6V7"/></svg></button><button data-ta="none" title="Cerrar" data-i18n-title="close" aria-label="Deseleccionar pieza" data-i18n-aria-label="desel.A"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
 <svg id="bsvg" viewBox="0 0 720 380" tabindex="0" role="application" aria-label="Lienzo para construir la sección con piezas" data-i18n-aria-label="canvas.A">
 <g id="bgr"></g><g id="bpc"></g><g id="bov"></g><g id="bex2"></g>
 <text data-i18n="bempty" id="bempty" x="360" y="190" text-anchor="middle" style="font-size:15px">Añade piezas con los botones de la derecha</text>
@@ -507,10 +508,10 @@ es:{
   "help.t": "Cómo se usa",
   "help.1": "<b>Clic en + / −</b>: positiva o hueco",
   "help.2": "<b>Arrastrar una figura de la columna</b>: añadirla donde la sueltes",
-  "help.3": "<b>Arrastrar pieza</b>: mover con imán (con <b>Alt</b>, copiar)",
+  "help.3": "<b>Arrastrar pieza</b>: mover con imán a vértices, aristas, ejes y centros de gravedad (con <b>Alt</b>, copiar)",
   "help.4": "<b>Flechas</b>: mover 1 mm (Mayús 10)",
   "help.5": "<b>R</b> o <b>barra espaciadora</b>: girar 90° (también mientras arrastras)",
-  "help.6": "<b>Ctrl+clic</b> o <b>Mayús+arrastrar fondo</b>: seleccionar varias",
+  "help.6": "<b>Ctrl+clic</b> o <b>Mayús+arrastrar fondo</b>: seleccionar varias (<b>Ctrl+G</b>: agrupar; <b>Ctrl+Mayús+clic</b>: una pieza del grupo)",
   "help.7": "<b>Supr</b>: borrar la pieza",
   "help.8": "<b>Ctrl+Z</b>: deshacer",
   "help.9": "<b>Ctrl+Y</b>: rehacer",
@@ -670,7 +671,7 @@ es:{
   "pinfoG": "Centro de gravedad de la pieza en ({0}) sobre la retícula.",
   "anc.cur": "Punto fijo actual",
   "anc.use": "Usar este punto como punto fijo",
-  "pan.dcap": "Cotas en mm · <span style=\"color:var(--p)\">●</span> punto fijo: al cambiar una cota, la pieza crece desde él (haz clic en otro círculo hueco para cambiarlo) · dibujo con el giro de la pieza · rueda del ratón sobre una cota: ±1 mm (Mayús: ±10)",
+  "pan.dcap": "Cotas en mm · <span style=\"color:var(--p)\">●</span> punto fijo: al cambiar una cota, la pieza crece desde él y gira respecto a él (haz clic en otro círculo hueco, aquí o en el lienzo, para cambiarlo) · dibujo con el giro de la pieza · rueda del ratón sobre una cota: ±1 mm (Mayús: ±10)",
   "rb.btn": "Reconstruir sin solapes",
   "rb.can": "Hay piezas que se solapan: sustitúyelas por figuras básicas que no se superpongan.",
   "rb.cannot": "Los solapes de esta figura no se pueden descomponer en figuras básicas. Los cálculos cuentan la zona común una sola vez.",
@@ -682,8 +683,64 @@ es:{
   "grp.sign": "Signo de las piezas",
   "grp.pos": "Positivas",
   "grp.neg": "Negativas (huecos)",
-  "grp.help": "Arrastra cualquiera de ellas para mover el grupo; el giro se hace respecto al centro del grupo. Ctrl+clic (o Mayús+clic) añade o quita piezas.",
+  "grp.help": "Arrastra cualquiera de ellas para mover el grupo; el giro se hace respecto al punto fijo. Ctrl+clic (o Mayús+clic) añade o quita piezas.",
   "desel": "Deseleccionar",
+  "grp.is": n=>'Grupo de '+n+' piezas',
+  "snap.c": "centro de gravedad de la pieza",
+  "snap.GS": "G de la sección",
+  "piv.t": "Punto fijo",
+  "piv.c": "centro del grupo",
+  "piv.g": "G de la selección",
+  "piv.b": "punto del contorno del grupo",
+  "piv.pt": "punto elegido",
+  "piv.help": "Es el centro de giro y el punto de referencia para colocar el grupo. Haz clic en uno de los círculos huecos del lienzo o elige cualquier otro punto.",
+  "piv.p": "Elegir punto…",
+  "piv.reset": "Volver al centro",
+  "piv.ang": "Girar (antihorario)",
+  "piv.rot": "Girar",
+  "piv.use": "Usar este punto como punto fijo",
+  "piv.useG": "Usar el centro de gravedad de la selección como punto fijo",
+  "piv.pick": "Pincha el punto fijo en el lienzo (Esc para cancelar).",
+  "piv.set": "Punto fijo elegido: el grupo gira respecto a él.",
+  "piv.cancel": "Elección del punto fijo cancelada.",
+  "snap.GL": "G de la selección",
+  "sym.t": "Simetría",
+  "sym.v": "Eje vertical por:",
+  "sym.h": "Eje horizontal por:",
+  "sym.gs": "G sección",
+  "sym.gsT": "Eje por el centro de gravedad de toda la sección",
+  "sym.gl": "G selec.",
+  "sym.glT": "Eje por el centro de gravedad de las piezas seleccionadas",
+  "sym.gp": "G pieza",
+  "sym.gpT": "Eje por el centro de gravedad de la pieza",
+  "sym.l": "Borde izq.",
+  "sym.lT": "Eje por el borde izquierdo de la selección",
+  "sym.r": "Borde der.",
+  "sym.rT": "Eje por el borde derecho de la selección",
+  "sym.b": "Borde inf.",
+  "sym.bT": "Eje por el borde inferior de la selección",
+  "sym.u": "Borde sup.",
+  "sym.uT": "Eje por el borde superior de la selección",
+  "sym.p": "Eje por dos puntos…",
+  "sym.pT": "Pincha dos puntos en el lienzo para definir el eje (tecla M). Mayús: eje horizontal o vertical. Esc: cancelar",
+  "sym.keep": "Conservar el original",
+  "sym.pick1": "Simetría: pincha el primer punto del eje (Esc para cancelar).",
+  "sym.pick2": "Simetría: pincha el segundo punto del eje (Mayús: horizontal o vertical; Esc para cancelar).",
+  "sym.cancel": "Simetría cancelada.",
+  "sym.done": n=>n===1?'Simetría hecha: se ha añadido la pieza reflejada.':'Simetría hecha: se han añadido '+n+' piezas reflejadas.',
+  "sym.doneM": n=>n===1?'Pieza reflejada.':n+' piezas reflejadas.',
+  "pan.mir": "Pieza reflejada: su producto de inercia propio cambia de signo respecto a la pieza sin reflejar.",
+  "pdf.mir": "(reflejada)",
+  "snap.G": "G del resto de la sección",
+  "snap.x": "cruce de ejes",
+  "grp.mk": "Agrupar",
+  "grp.un": "Desagrupar",
+  "grp.mkT": "Agrupar las piezas seleccionadas (Ctrl+G)",
+  "grp.unT": "Desagrupar (Ctrl+Mayús+G)",
+  "grp.helpG": "Las piezas del grupo se seleccionan y se mueven juntas. Para cambiar una sola sin desagrupar, haz Ctrl+Mayús+clic sobre ella.",
+  "grp.subN": n=>'Esta pieza forma parte de un grupo de '+n+' piezas. Puedes moverla, cambiarla o borrarla sin deshacer el grupo; si la duplicas, la copia queda fuera del grupo.',
+  "msg.grp": n=>n+' piezas agrupadas.',
+  "msg.ungrp": n=>'Grupo deshecho: '+n+' piezas sueltas.',
   "pan.title": "Pieza {0} · {1}",
   "pan.sign": "Signo de la pieza",
   "pan.pos": "Positiva",
@@ -710,7 +767,7 @@ es:{
   "ser.LD": "L alas desiguales",
   "ser.T": "T",
   "prof.ixy": "I<sub>xy</sub> no figura en el prontuario: se ha calculado con la geometría del perfil, acuerdos incluidos (|I<sub>xy</sub>| = {0} cm⁴).",
-  "pan.pcap": "<span style=\"color:var(--p)\">●</span> punto fijo: al cambiar de perfil, la pieza crece desde él (haz clic en otro círculo hueco para cambiarlo) · dibujo con el giro de la pieza",
+  "pan.pcap": "<span style=\"color:var(--p)\">●</span> punto fijo: al cambiar de perfil, la pieza crece desde él y gira respecto a él (haz clic en otro círculo hueco, aquí o en el lienzo, para cambiarlo) · dibujo con el giro de la pieza",
   "pan.nscale": " · esquema, no a escala",
   "ex.p2U": "2 UPN 200 en cajón",
   "ex.pHEBc": "HEB 200 en cajón con chapas",
@@ -720,6 +777,8 @@ es:{
   "ex.pcarril": "Viga carril: IPE 300 + UPN 200 + carril",
   "ex.cajarm": "Cajón armado de chapas",
   "pan.rot": "Giro (antihorario)",
+  "pan.rotS": "Giro ↺",
+  "piv.angS": "Girar ↺",
   "rb.rep": n=>n>1?n+' piezas se han redistribuido en figuras básicas sin solape':'1 pieza se ha redistribuido en figuras básicas sin solape',
   "rb.del": n=>n>1?n+' piezas sobrantes se han eliminado':'1 pieza sobrante se ha eliminado',
   "and": " y ",
@@ -944,10 +1003,10 @@ gl:{
   "help.t": "Como se usa",
   "help.1": "<b>Clic en + / −</b>: positiva ou oco",
   "help.2": "<b>Arrastrar unha figura da columna</b>: engadila onde a soltes",
-  "help.3": "<b>Arrastrar peza</b>: mover con imán (con <b>Alt</b>, copiar)",
+  "help.3": "<b>Arrastrar peza</b>: mover con imán a vértices, arestas, eixes e centros de gravidade (con <b>Alt</b>, copiar)",
   "help.4": "<b>Frechas</b>: mover 1 mm (Maiús 10)",
   "help.5": "<b>R</b> ou <b>barra espazadora</b>: xirar 90° (tamén mentres arrastras)",
-  "help.6": "<b>Ctrl+clic</b> ou <b>Maiús+arrastrar fondo</b>: seleccionar varias",
+  "help.6": "<b>Ctrl+clic</b> ou <b>Maiús+arrastrar fondo</b>: seleccionar varias (<b>Ctrl+G</b>: agrupar; <b>Ctrl+Maiús+clic</b>: unha peza do grupo)",
   "help.7": "<b>Supr</b>: borrar a peza",
   "help.8": "<b>Ctrl+Z</b>: desfacer",
   "help.9": "<b>Ctrl+Y</b>: refacer",
@@ -1107,7 +1166,7 @@ gl:{
   "pinfoG": "Centro de gravidade da peza en ({0}) sobre a retícula.",
   "anc.cur": "Punto fixo actual",
   "anc.use": "Usar este punto como punto fixo",
-  "pan.dcap": "Cotas en mm · <span style=\"color:var(--p)\">●</span> punto fixo: ao cambiar unha cota, a peza crece desde el (fai clic noutro círculo baleiro para cambialo) · debuxo co xiro da peza · roda do rato sobre unha cota: ±1 mm (Maiús: ±10)",
+  "pan.dcap": "Cotas en mm · <span style=\"color:var(--p)\">●</span> punto fixo: ao cambiar unha cota, a peza crece desde el e xira respecto a el (fai clic noutro círculo baleiro, aquí ou no lenzo, para cambialo) · debuxo co xiro da peza · roda do rato sobre unha cota: ±1 mm (Maiús: ±10)",
   "rb.btn": "Reconstruír sen solapamentos",
   "rb.can": "Hai pezas que se solapan: substitúeas por figuras básicas que non se superpoñan.",
   "rb.cannot": "Os solapamentos desta figura non se poden descompoñer en figuras básicas. Os cálculos contan a zona común unha soa vez.",
@@ -1119,8 +1178,64 @@ gl:{
   "grp.sign": "Signo das pezas",
   "grp.pos": "Positivas",
   "grp.neg": "Negativas (ocos)",
-  "grp.help": "Arrastra calquera delas para mover o grupo; o xiro faise respecto ao centro do grupo. Ctrl+clic (ou Maiús+clic) engade ou quita pezas.",
+  "grp.help": "Arrastra calquera delas para mover o grupo; o xiro faise respecto ao punto fixo. Ctrl+clic (ou Maiús+clic) engade ou quita pezas.",
   "desel": "Deseleccionar",
+  "grp.is": n=>'Grupo de '+n+' pezas',
+  "snap.c": "centro de gravidade da peza",
+  "snap.GS": "G da sección",
+  "piv.t": "Punto fixo",
+  "piv.c": "centro do grupo",
+  "piv.g": "G da selección",
+  "piv.b": "punto do contorno do grupo",
+  "piv.pt": "punto escollido",
+  "piv.help": "É o centro de xiro e o punto de referencia para colocar o grupo. Fai clic nun dos círculos ocos do lenzo ou escolle calquera outro punto.",
+  "piv.p": "Escoller punto…",
+  "piv.reset": "Volver ao centro",
+  "piv.ang": "Xirar (antihorario)",
+  "piv.rot": "Xirar",
+  "piv.use": "Usar este punto como punto fixo",
+  "piv.useG": "Usar o centro de gravidade da selección como punto fixo",
+  "piv.pick": "Pica o punto fixo no lenzo (Esc para cancelar).",
+  "piv.set": "Punto fixo escollido: o grupo xira respecto a el.",
+  "piv.cancel": "Escolla do punto fixo cancelada.",
+  "snap.GL": "G da selección",
+  "sym.t": "Simetría",
+  "sym.v": "Eixe vertical por:",
+  "sym.h": "Eixe horizontal por:",
+  "sym.gs": "G sección",
+  "sym.gsT": "Eixe polo centro de gravidade de toda a sección",
+  "sym.gl": "G selec.",
+  "sym.glT": "Eixe polo centro de gravidade das pezas seleccionadas",
+  "sym.gp": "G peza",
+  "sym.gpT": "Eixe polo centro de gravidade da peza",
+  "sym.l": "Bordo esq.",
+  "sym.lT": "Eixe polo bordo esquerdo da selección",
+  "sym.r": "Bordo der.",
+  "sym.rT": "Eixe polo bordo dereito da selección",
+  "sym.b": "Bordo inf.",
+  "sym.bT": "Eixe polo bordo inferior da selección",
+  "sym.u": "Bordo sup.",
+  "sym.uT": "Eixe polo bordo superior da selección",
+  "sym.p": "Eixe por dous puntos…",
+  "sym.pT": "Pica dous puntos no lenzo para definir o eixe (tecla M). Maiús: eixe horizontal ou vertical. Esc: cancelar",
+  "sym.keep": "Conservar o orixinal",
+  "sym.pick1": "Simetría: pica o primeiro punto do eixe (Esc para cancelar).",
+  "sym.pick2": "Simetría: pica o segundo punto do eixe (Maiús: horizontal ou vertical; Esc para cancelar).",
+  "sym.cancel": "Simetría cancelada.",
+  "sym.done": n=>n===1?'Simetría feita: engadiuse a peza reflectida.':'Simetría feita: engadíronse '+n+' pezas reflectidas.',
+  "sym.doneM": n=>n===1?'Peza reflectida.':n+' pezas reflectidas.',
+  "pan.mir": "Peza reflectida: o seu produto de inercia propio cambia de signo respecto á peza sen reflectir.",
+  "pdf.mir": "(reflectida)",
+  "snap.G": "G do resto da sección",
+  "snap.x": "cruzamento de eixes",
+  "grp.mk": "Agrupar",
+  "grp.un": "Desagrupar",
+  "grp.mkT": "Agrupar as pezas seleccionadas (Ctrl+G)",
+  "grp.unT": "Desagrupar (Ctrl+Maiús+G)",
+  "grp.helpG": "As pezas do grupo selecciónanse e móvense xuntas. Para cambiar só unha sen desagrupar, fai Ctrl+Maiús+clic sobre ela.",
+  "grp.subN": n=>'Esta peza forma parte dun grupo de '+n+' pezas. Podes movela, cambiala ou borrala sen desfacer o grupo; se a duplicas, a copia queda fóra do grupo.',
+  "msg.grp": n=>n+' pezas agrupadas.',
+  "msg.ungrp": n=>'Grupo desfeito: '+n+' pezas soltas.',
   "pan.title": "Peza {0} · {1}",
   "pan.sign": "Signo da peza",
   "pan.pos": "Positiva",
@@ -1147,7 +1262,7 @@ gl:{
   "ser.LD": "L abas desiguais",
   "ser.T": "T",
   "prof.ixy": "I<sub>xy</sub> non figura no prontuario: calculouse coa xeometría do perfil, acordos incluídos (|I<sub>xy</sub>| = {0} cm⁴).",
-  "pan.pcap": "<span style=\"color:var(--p)\">●</span> punto fixo: ao cambiar de perfil, a peza crece desde el (fai clic noutro círculo baleiro para cambialo) · debuxo co xiro da peza",
+  "pan.pcap": "<span style=\"color:var(--p)\">●</span> punto fixo: ao cambiar de perfil, a peza crece desde el e xira respecto a el (fai clic noutro círculo baleiro, aquí ou no lenzo, para cambialo) · debuxo co xiro da peza",
   "pan.nscale": " · esquema, non a escala",
   "ex.p2U": "2 UPN 200 en caixón",
   "ex.pHEBc": "HEB 200 en caixón con chapas",
@@ -1157,6 +1272,8 @@ gl:{
   "ex.pcarril": "Viga carril: IPE 300 + UPN 200 + carril",
   "ex.cajarm": "Caixón armado de chapas",
   "pan.rot": "Xiro (antihorario)",
+  "pan.rotS": "Xiro ↺",
+  "piv.angS": "Xirar ↺",
   "rb.rep": n=>n>1?n+' pezas redistribuíronse en figuras básicas sen solapamento':'1 peza redistribuíuse en figuras básicas sen solapamento',
   "rb.del": n=>n>1?n+' pezas sobrantes elimináronse':'1 peza sobrante eliminouse',
   "and": " e ",
@@ -1381,10 +1498,10 @@ en:{
   "help.t": "How to use",
   "help.1": "<b>Click + / −</b>: positive or hole",
   "help.2": "<b>Drag a shape from the column</b>: add it where you drop it",
-  "help.3": "<b>Drag a piece</b>: move with snapping (with <b>Alt</b>, copy)",
+  "help.3": "<b>Drag a piece</b>: move with snapping to vertices, edges, axes and centroids (with <b>Alt</b>, copy)",
   "help.4": "<b>Arrow keys</b>: move 1 mm (Shift 10)",
   "help.5": "<b>R</b> or <b>space bar</b>: rotate 90° (also while dragging)",
-  "help.6": "<b>Ctrl+click</b> or <b>Shift+drag the background</b>: select several",
+  "help.6": "<b>Ctrl+click</b> or <b>Shift+drag the background</b>: select several (<b>Ctrl+G</b>: group; <b>Ctrl+Shift+click</b>: one piece of a group)",
   "help.7": "<b>Delete</b>: delete the piece",
   "help.8": "<b>Ctrl+Z</b>: undo",
   "help.9": "<b>Ctrl+Y</b>: redo",
@@ -1544,7 +1661,7 @@ en:{
   "pinfoG": "Centroid of the piece at ({0}) on the grid.",
   "anc.cur": "Current fixed point",
   "anc.use": "Use this point as the fixed point",
-  "pan.dcap": "Dimensions in mm · <span style=\"color:var(--p)\">●</span> fixed point: when you change a dimension, the piece grows from it (click another hollow circle to change it) · drawing shown with the rotation of the piece · mouse wheel over a dimension: ±1 mm (Shift: ±10)",
+  "pan.dcap": "Dimensions in mm · <span style=\"color:var(--p)\">●</span> fixed point: when you change a dimension, the piece grows from it and rotates about it (click another hollow circle, here or on the canvas, to change it) · drawing shown with the rotation of the piece · mouse wheel over a dimension: ±1 mm (Shift: ±10)",
   "rb.btn": "Rebuild without overlaps",
   "rb.can": "Some pieces overlap: replace them with basic shapes that do not overlap.",
   "rb.cannot": "The overlaps in this shape cannot be split into basic shapes. The calculations count the common area only once.",
@@ -1556,8 +1673,64 @@ en:{
   "grp.sign": "Sign of the pieces",
   "grp.pos": "Positive",
   "grp.neg": "Negative (holes)",
-  "grp.help": "Drag any of them to move the group; rotation is about the centre of the group. Ctrl+click (or Shift+click) adds or removes pieces.",
+  "grp.help": "Drag any of them to move the group; rotation is about the fixed point. Ctrl+click (or Shift+click) adds or removes pieces.",
   "desel": "Deselect",
+  "grp.is": n=>'Group of '+n+' pieces',
+  "snap.c": "centroid of the piece",
+  "snap.GS": "G of the section",
+  "piv.t": "Fixed point",
+  "piv.c": "centre of the group",
+  "piv.g": "G of the selection",
+  "piv.b": "point on the group outline",
+  "piv.pt": "chosen point",
+  "piv.help": "It is the centre of rotation and the reference point for placing the group. Click one of the hollow circles on the canvas or choose any other point.",
+  "piv.p": "Choose point…",
+  "piv.reset": "Back to the centre",
+  "piv.ang": "Rotate (anticlockwise)",
+  "piv.rot": "Rotate",
+  "piv.use": "Use this point as the fixed point",
+  "piv.useG": "Use the centroid of the selection as the fixed point",
+  "piv.pick": "Click the fixed point on the canvas (Esc to cancel).",
+  "piv.set": "Fixed point chosen: the group rotates about it.",
+  "piv.cancel": "Choosing the fixed point cancelled.",
+  "snap.GL": "G of the selection",
+  "sym.t": "Mirror",
+  "sym.v": "Vertical axis through:",
+  "sym.h": "Horizontal axis through:",
+  "sym.gs": "Section G",
+  "sym.gsT": "Axis through the centroid of the whole section",
+  "sym.gl": "Sel. G",
+  "sym.glT": "Axis through the centroid of the selected pieces",
+  "sym.gp": "Piece G",
+  "sym.gpT": "Axis through the centroid of the piece",
+  "sym.l": "Left edge",
+  "sym.lT": "Axis through the left edge of the selection",
+  "sym.r": "Right edge",
+  "sym.rT": "Axis through the right edge of the selection",
+  "sym.b": "Bottom edge",
+  "sym.bT": "Axis through the bottom edge of the selection",
+  "sym.u": "Top edge",
+  "sym.uT": "Axis through the top edge of the selection",
+  "sym.p": "Axis through two points…",
+  "sym.pT": "Click two points on the canvas to define the axis (M key). Shift: horizontal or vertical axis. Esc: cancel",
+  "sym.keep": "Keep the original",
+  "sym.pick1": "Mirror: click the first point of the axis (Esc to cancel).",
+  "sym.pick2": "Mirror: click the second point of the axis (Shift: horizontal or vertical; Esc to cancel).",
+  "sym.cancel": "Mirror cancelled.",
+  "sym.done": n=>n===1?'Mirror done: the mirrored piece has been added.':'Mirror done: '+n+' mirrored pieces have been added.',
+  "sym.doneM": n=>n===1?'Piece mirrored.':n+' pieces mirrored.',
+  "pan.mir": "Mirrored piece: its own product of inertia changes sign with respect to the unmirrored piece.",
+  "pdf.mir": "(mirrored)",
+  "snap.G": "G of the rest of the section",
+  "snap.x": "crossing of axes",
+  "grp.mk": "Group",
+  "grp.un": "Ungroup",
+  "grp.mkT": "Group the selected pieces (Ctrl+G)",
+  "grp.unT": "Ungroup (Ctrl+Shift+G)",
+  "grp.helpG": "The pieces in the group are selected and moved together. To change a single one without ungrouping, Ctrl+Shift+click it.",
+  "grp.subN": n=>'This piece belongs to a group of '+n+' pieces. You can move, change or delete it without undoing the group; if you duplicate it, the copy is left out of the group.',
+  "msg.grp": n=>n+' pieces grouped.',
+  "msg.ungrp": n=>'Group undone: '+n+' separate pieces.',
   "pan.title": "Piece {0} · {1}",
   "pan.sign": "Sign of the piece",
   "pan.pos": "Positive",
@@ -1584,7 +1757,7 @@ en:{
   "ser.LD": "L unequal legs",
   "ser.T": "T section",
   "prof.ixy": "I<sub>xy</sub> is not given in the tables: it has been computed from the section geometry, root fillets included (|I<sub>xy</sub>| = {0} cm⁴).",
-  "pan.pcap": "<span style=\"color:var(--p)\">●</span> fixed point: when you change the section size, the piece grows from it (click another hollow circle to change it) · drawing shown with the rotation of the piece",
+  "pan.pcap": "<span style=\"color:var(--p)\">●</span> fixed point: when you change the section size, the piece grows from it and rotates about it (click another hollow circle, here or on the canvas, to change it) · drawing shown with the rotation of the piece",
   "pan.nscale": " · schematic, not to scale",
   "ex.p2U": "2 UPN 200 boxed (toe to toe)",
   "ex.pHEBc": "HEB 200 boxed with plates",
@@ -1594,6 +1767,8 @@ en:{
   "ex.pcarril": "Crane runway beam: IPE 300 + UPN 200 + rail",
   "ex.cajarm": "Built-up plate box section",
   "pan.rot": "Rotation (anticlockwise)",
+  "pan.rotS": "Rotation ↺",
+  "piv.angS": "Rotate ↺",
   "rb.rep": n=>n>1?n+' pieces have been redistributed into basic shapes without overlap':'1 piece has been redistributed into basic shapes without overlap',
   "rb.del": n=>n>1?n+' redundant pieces have been deleted':'1 redundant piece has been deleted',
   "and": " and ",
@@ -1882,7 +2057,8 @@ const nf1=v=>N1.format(Math.abs(v)<0.05?0:v).replace('-','−'),nf0=v=>N0.format
 const normA=a=>{a=((a+180)%360+360)%360-180;return a===-180?180:r6(a)};
 const polyM=P=>{let A=0,Sx=0,Sy=0,Jxx=0,Jyy=0,Jxy=0;for(let i=0;i<P.length;i++){const[x1,y1]=P[i],[x2,y2]=P[(i+1)%P.length],c=x1*y2-x2*y1;A+=c;Sx+=(x1+x2)*c;Sy+=(y1+y2)*c;Jxx+=(x1*x1+x1*x2+x2*x2)*c;Jyy+=(y1*y1+y1*y2+y2*y2)*c;Jxy+=(x1*y2+2*x1*y1+2*x2*y2+x2*y1)*c}return{A:A/2,Sx:Sx/6,Sy:Sy/6,Jxx:Jxx/12,Jyy:Jyy/12,Jxy:Jxy/24}};
 const arcPts=(r,a0,a1,n)=>{const o=[],da=(a1-a0)/n,rr=r*Math.sqrt(da/Math.sin(da));for(let i=0;i<=n;i++){const a=a0+da*i,q=(i===0||i===n)?r:rr;o.push([q*Math.cos(a),q*Math.sin(a)])}return o};
-function local(p){if(p.t==='prof'){const G=profGeom(p);return{poly:G.poly,snaps:G.snaps,edges:G.poly.map((q,i)=>[q,G.poly[(i+1)%G.poly.length]]),m:G.m}}const d=p.d,PI=Math.PI;let poly,snaps,edges,m;
+function local(p){const L=local0(p);if(!p.mir)return L;const F=([x,y])=>[-x,y];return{poly:L.poly.map(F).reverse(),snaps:L.snaps.map(F),edges:L.edges.map(([a,b])=>[F(b),F(a)]),m:{...L.m,Sx:-L.m.Sx,Jxy:-L.m.Jxy}}}
+function local0(p){if(p.t==='prof'){const G=profGeom(p);return{poly:G.poly,snaps:G.snaps,edges:G.poly.map((q,i)=>[q,G.poly[(i+1)%G.poly.length]]),m:G.m}}const d=p.d,PI=Math.PI;let poly,snaps,edges,m;
 if(p.t==='sq'||p.t==='rect'){const b=p.t==='sq'?d.a:d.b,h=p.t==='sq'?d.a:d.h;poly=[[0,0],[b,0],[b,h],[0,h]];snaps=poly.concat([[b/2,0],[b,h/2],[b/2,h],[0,h/2]])}
 else if(p.t==='triR')poly=[[0,0],[d.b,0],[0,d.h]];
 else if(p.t==='triI')poly=[[0,0],[d.b,0],[d.b/2,d.h]];
@@ -1937,18 +2113,68 @@ const sx=d[0]-c[0],sy=d[1]-c[1],den=rx*sy-ry*sx;if(Math.abs(den)<1e-12)continue;
 ts.sort((p,q)=>p-q);const L=Math.sqrt(L2),nx=-ry/L,ny=rx/L;
 for(let z=0;z<ts.length-1;z++){const t0=ts[z],t1=ts[z+1];if(t1-t0<1e-9)continue;const tm=(t0+t1)/2,mx_=a[0]+rx*tm,my_=a[1]+ry*tm;
 if(f(mx_+eps*nx,my_+eps*ny)!==f(mx_-eps*nx,my_-eps*ny))out.push([[a[0]+rx*t0,a[1]+ry*t0],[a[0]+rx*t1,a[1]+ry*t1]])}}});return out}
-const bpx=x=>box+x*bk,bpy=y=>boy-y*bk;
+const bpx=x=>box+x*bk,bpy=y=>boy-y*bk,K9=5000;
 function bWorld(e){const sv=$('bsvg'),pt=sv.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const q=pt.matrixTransform(sv.getScreenCTM().inverse());return[(q.x-box)/bk,(boy-q.y)/bk]}
-let bmul=[],bmm=false,brub=null;
+let bmul=[],bmm=false,brub=null,bsub=null;
 const grpOn=()=>bmul.length>1,grp=()=>BP.filter(p=>bmul.includes(p.id)),isSel=id=>id===bsel||bmul.includes(id);
-function selFix(){bmul=bmul.filter(id=>BP.some(p=>p.id===id));if(bsel!==null&&bmul.length)bmul=[];if(bmul.length===1){bsel=bmul[0];bmul=[]}}
+function selFix(){normG();if(bsub!==null&&(bsel!==bsub||!BP.some(p=>p.id===bsub&&p.g!=null)))bsub=null;bmul=bmul.filter(id=>BP.some(p=>p.id===id));if(bsel!==null&&bmul.length)bmul=[];if(bsel!==null&&bsel!==bsub){const m=gIds(bsel);if(m.length>1){bmul=m;bsel=null}}else if(bmul.length)bmul=[...new Set(bmul.flatMap(gIds))];if(bmul.length===1){bsel=bmul[0];bmul=[]}}
 function togSel(id){if(!grpOn()){if(bsel===id){bsel=null;renderPanel();renderB();return}bmul=bsel!==null?[bsel]:[];bsel=null}
-if(bmul.includes(id))bmul=bmul.filter(x=>x!==id);else bmul.push(id);selFix();renderPanel();renderB()}
+const m=gIds(id);if(m.every(x=>bmul.includes(x)))bmul=bmul.filter(x=>!m.includes(x));else bmul.push(...m.filter(x=>!bmul.includes(x)));selFix();renderPanel();renderB()}
 function setSel(ids){bsel=null;bmul=ids.slice();selFix();renderPanel();renderB()}
 function grpBox(G){const b=[1e9,1e9,-1e9,-1e9];G.forEach(q=>world(q).poly.forEach(([x,y])=>{b[0]=Math.min(b[0],x);b[1]=Math.min(b[1],y);b[2]=Math.max(b[2],x);b[3]=Math.max(b[3],y)}));return b}
-function rotGroup(G,a){const b=grpBox(G),C=[(b[0]+b[2])/2,(b[1]+b[3])/2],t=a*RAD,c=Math.cos(t),s=Math.sin(t);G.forEach(q=>{const dx=q.x-C[0],dy=q.y-C[1];q.x=r6(C[0]+c*dx-s*dy);q.y=r6(C[1]+s*dx+c*dy);q.rot=normA(q.rot+a)})}
-function dupGroup(G){const N=G.map(p=>({...p,id:bid++,d:{...p.d},x:r6(p.x+10),y:r6(p.y-10)}));BP.push(...N);bsel=null;bmul=N.map(q=>q.id)}
+function rotGroup(G,a){const C=pivW(G);pivFreeze(G,C);{const s=pivSt(G);s.ang=r6((s.ang||0)+a)}const t=a*RAD,c=Math.cos(t),s=Math.sin(t);G.forEach(q=>{const dx=q.x-C[0],dy=q.y-C[1];q.x=r6(C[0]+c*dx-s*dy);q.y=r6(C[1]+s*dx+c*dy);q.rot=normA(q.rot+a)})}
+function dupGroup(G){const N=reG(G.map(p=>({...p,id:bid++,d:{...p.d},x:r6(p.x+10),y:r6(p.y-10)})));BP.push(...N);bsel=null;bmul=N.map(q=>q.id)}
 function delGroup(G){commit();const n=G.length;BP=BP.filter(q=>!G.includes(q));bsel=null;bmul=[];renderPanel();bUpdate();bmsg(_t('msg.delN',n))}
+/* ===== Grupos permanentes: las piezas con el mismo g se seleccionan y se mueven juntas ===== */
+let gidN=1;
+function gIds(id){const p=BP.find(q=>q.id===id);return p&&p.g!=null?BP.filter(q=>q.g===p.g).map(q=>q.id):[id]}
+function normG(){const c={};BP.forEach(q=>{if(q.g!=null)c[q.g]=(c[q.g]||0)+1});BP.forEach(q=>{if(q.g!=null&&c[q.g]<2)delete q.g});BP.forEach(q=>{if(q.g!=null&&q.g>=gidN)gidN=q.g+1})}
+function selG(){if(!grpOn())return null;const G=grp(),g=G[0].g;return g!=null&&G.every(q=>q.g===g)&&BP.filter(q=>q.g===g).length===G.length?g:null}
+function reG(L){const m={};L.forEach(q=>{if(q.g!=null){if(!(q.g in m))m[q.g]=gidN++;q.g=m[q.g]}});return L}
+function mkGroup(G){if(G.length<2)return;commit();const g=gidN++;G.forEach(q=>q.g=g);renderPanel();bUpdate();bmsg(_t('msg.grp',G.length))}
+/* ===== Simetría: refleja la selección respecto a un eje (punto C, dirección unitaria u) ===== */
+let symKeep=true,symPrev=null,bpick=null;const SYMC={};
+function symInfo(p){const k=p.t==='prof'?'p:'+p.k:p.t+':'+JSON.stringify(p.d);if(SYMC[k])return SYMC[k];const P=local0(p).poly,b=[1e9,1e9,-1e9,-1e9];P.forEach(([x,y])=>{b[0]=Math.min(b[0],x);b[1]=Math.min(b[1],y);b[2]=Math.max(b[2],x);b[3]=Math.max(b[3],y)});
+const tol=1e-6*Math.max(b[2]-b[0],b[3]-b[1],1),same=Q=>Q.every(([x,y])=>P.some(([u,v])=>Math.abs(u-x)<tol&&Math.abs(v-y)<tol));
+const sx=-b[2]-b[0],sy=-b[3]-b[1];let r={};if(same(P.map(([x,y])=>[-x-sx,y])))r={fy:[sx,0]};else if(same(P.map(([x,y])=>[x,-y-sy])))r={fx:[0,sy]};return SYMC[k]=r}
+function reflP(C,u,[x,y]){const dx=x-C[0],dy=y-C[1],d=dx*u[0]+dy*u[1];return[C[0]+2*d*u[0]-dx,C[1]+2*d*u[1]-dy]}
+function mirPiece(p,C,u){const phi=Math.atan2(u[1],u[0])/RAD,A0=reflP(C,u,ancW(p)),t=reflP(C,u,[p.x,p.y]);let q={...p,d:{...p.d},x:t[0],y:t[1],rot:2*phi-p.rot+180,mir:!p.mir};
+if(q.mir){const si=symInfo(p),R2=(a,[sx,sy])=>{const c=Math.cos(a*RAD),s=Math.sin(a*RAD);return[c*sx-s*sy,s*sx+c*sy]};if(si.fy){const d=R2(q.rot,si.fy);q.x+=d[0];q.y+=d[1];q.mir=false}else if(si.fx){q.rot+=180;const d=R2(q.rot,si.fx);q.x+=d[0];q.y+=d[1];q.mir=false}}
+if(!q.mir)delete q.mir;q.rot=normA(r6(q.rot));if(Math.abs(q.rot-360)<1e-6)q.rot=0;q.x=r6(q.x);q.y=r6(q.y);
+const L=ancList(q);let bi=0,bd=1e18;L.forEach((_,i)=>{const a=ancW({...q,ai:i}),dd=Math.hypot(a[0]-A0[0],a[1]-A0[1]);if(dd<bd-1e-9){bd=dd;bi=i}});q.ai=bi;return q}
+/* ===== Punto base de un grupo o de una selección múltiple: centro de giro y punto de referencia para colocarlo ===== */
+let rpv={k:'',m:'i',i:8};
+const selKey=G=>G.map(q=>q.id).sort((a,b)=>a-b).join(',');
+function pivCands(G){const b=grpBox(G),xm=(b[0]+b[2])/2,ym=(b[1]+b[3])/2;return[[b[0],b[1]],[xm,b[1]],[b[2],b[1]],[b[2],ym],[b[2],b[3]],[xm,b[3]],[b[0],b[3]],[b[0],ym],[xm,ym],cgOf(G)]}
+function pivSt(G){const k=selKey(G);if(rpv.k!==k)rpv={k,m:'i',i:8};return rpv}
+function toLoc(q,[x,y]){const t=-q.rot*RAD,c=Math.cos(t),s=Math.sin(t),dx=x-q.x,dy=y-q.y;let l=[c*dx-s*dy,s*dx+c*dy];if(q.mir)l[0]=-l[0];return l}
+function toW(q,[x,y]){if(q.mir)x=-x;const t=q.rot*RAD,c=Math.cos(t),s=Math.sin(t);return[c*x-s*y+q.x,s*x+c*y+q.y]}
+function pivW(G){const s=pivSt(G);if(s.m==='pt'){const q=BP.find(z=>z.id===s.pid);if(q)return toW(q,s.lp);s.m='i';s.i=8}return pivCands(G)[s.i]}
+function pivSet(G,w){const q=G.slice().sort((a,b)=>a.id-b.id)[0];rpv={k:selKey(G),m:'pt',pid:q.id,lp:toLoc(q,w)}}
+function pivFreeze(G,C){const s=pivSt(G);if(s.m==='i'&&s.i<8)pivSet(G,C)}
+function symSel(){return grpOn()?grp():BP.filter(q=>q.id===bsel)}
+function secG(){try{const pr=propsBuild();if(pr&&!pr.err)return[pr.xc,pr.yc]}catch(_){}const b=grpBox(BP);return[(b[0]+b[2])/2,(b[1]+b[3])/2]}
+function cgOf(G){let A=0,X=0,Y=0;G.forEach(q=>{const w=world(q),s=q.neg?-1:1;A+=s*w.A;X+=s*w.X;Y+=s*w.Y});if(Math.abs(A)<1e-9){const b=grpBox(G);return[(b[0]+b[2])/2,(b[1]+b[3])/2]}return[X/A,Y/A]}
+function symAxis(code){const G=symSel();if(!G.length)return null;const[dir,w]=code.split(':'),u=dir==='v'?[0,1]:[1,0],b=grpBox(G);let C;
+if(w==='GS')C=secG();else if(w==='GL')C=cgOf(G);else if(w==='min')C=[b[0],b[1]];else C=[b[2],b[3]];return{C,u}}
+function doSym(C,u,keep){const G=symSel();if(!G.length)return;const L=Math.hypot(u[0],u[1]);if(L<1e-9)return;u=[u[0]/L,u[1]/L];commit();
+if(keep){const N=reG(G.map(p=>({...mirPiece(p,C,u),id:bid++})));BP.push(...N);bsel=null;bmul=G.map(q=>q.id).concat(N.map(q=>q.id));bmsg(_t('sym.done',G.length))}
+else{G.forEach(p=>{const q=mirPiece(p,C,u);Object.keys(p).forEach(k=>{if(!(k in q))delete p[k]});Object.assign(p,q)});bmsg(_t('sym.doneM',G.length))}
+symPrev=null;renderPanel();bUpdate()}
+function pivBlock(G){const C=pivW(G),s=pivSt(G),nm=s.m==='pt'?_t('piv.pt'):s.i===9?_t('piv.g'):s.i===8?_t('piv.c'):_t('piv.b');const inp=(lab,attr,v,u)=>'<label>'+lab+'<span><input type="number" step="1" '+attr+' value="'+v+'">'+u+'</span></label>';
+return'<p class="lt">'+_t('piv.t')+': <b>'+nm+'</b></p><p class="bmut" style="margin:0 0 8px">'+_t('piv.help')+'</p><div class="rb"><button data-pivp="1" class="pri">'+_t('piv.p')+'</button>'+(s.m!=='i'||s.i!==8?'<button data-pivr="1">'+_t('piv.reset')+'</button>':'')+'</div>'
++'<div class="fg f3">'+inp(_t('pan.px'),'data-gpos="x"',r1(C[0]),'mm')+inp(_t('pan.py'),'data-gpos="y"',r1(C[1]),'mm')+inp('<em class="lb" title="'+_t('pan.rot')+'">'+_t('pan.rotS')+'</em>','data-grot title="'+_t('pan.rot')+'"',r1(s.ang||0),'°')+'</div>'}
+function symBlock(one){const b=(c,l,t)=>'<button data-sym="'+c+'" title="'+t+'">'+l+'</button>',gl=_t(one?'sym.gp':'sym.gl'),glt=_t(one?'sym.gpT':'sym.glT');
+return'<div class="symb"><p class="lt">'+_t('sym.t')+'</p><div class="symr"><span>'+_t('sym.v')+'</span>'+b('v:GS',_t('sym.gs'),_t('sym.gsT'))+b('v:GL',gl,glt)+b('v:min',_t('sym.l'),_t('sym.lT'))+b('v:max',_t('sym.r'),_t('sym.rT'))+'</div>'
++'<div class="symr"><span>'+_t('sym.h')+'</span>'+b('h:GS',_t('sym.gs'),_t('sym.gsT'))+b('h:GL',gl,glt)+b('h:min',_t('sym.b'),_t('sym.bT'))+b('h:max',_t('sym.u'),_t('sym.uT'))+'</div>'
++'<div class="symr k"><button data-symp="1" class="pri" title="'+_t('sym.pT')+'">'+_t('sym.p')+'</button><label class="symk"><input type="checkbox" data-symk'+(symKeep?' checked':'')+'> '+_t('sym.keep')+'</label></div></div>'}
+function pickStart(kind){kind=kind||'sym';if(!symSel().length)return;bpick={kind,st:0,p1:null,cur:null,snap:null};symPrev=null;$('bsvg').classList.add('picking');bmsg(_t(kind==='piv'?'piv.pick':'sym.pick1'));renderB();$('bsvg').focus({preventScroll:true})}
+function pickEnd(msg){bpick=null;$('bsvg').classList.remove('picking');if(msg)bmsg(msg);renderB()}
+function pickSnap(w,e){const tv=14/bk,G=symSel(),T=[];BP.forEach(q=>{const x=world(q);x.snaps.forEach(t=>T.push([t,'']));T.push([[x.cx,x.cy],'c'])});const g=secG();T.push([g,'GS']);if(G.length)T.push([cgOf(G),'GL']);
+let best=null,bd=tv;T.forEach(([t,l])=>{const d=Math.hypot(t[0]-w[0],t[1]-w[1]);if(d<bd-1e-9||(Math.abs(d-bd)<1e-9&&l)){bd=d;best=[t,l]}});
+if(bpick&&bpick.st===1&&e&&e.shiftKey){const p1=bpick.p1,dx=w[0]-p1[0],dy=w[1]-p1[1];const q=Math.abs(dx)>=Math.abs(dy)?[w[0],p1[1]]:[p1[0],w[1]];if(best){const t=best[0];if(Math.abs(dx)>=Math.abs(dy))q[0]=t[0];else q[1]=t[1]}return{p:q,l:best?best[1]:''}}
+if(best)return{p:best[0].slice(),l:best[1]};if($('bgs').checked)return{p:[Math.round(w[0]/5)*5,Math.round(w[1]/5)*5],l:''};return{p:w,l:''}}
+function unGroup(G){commit();G.forEach(q=>{delete q.g});renderPanel();bUpdate();bmsg(_t('msg.ungrp',G.length))}
 function renderB(){selFix();const W=buildW();let st=10;while(st*bk<7)st*=5;
 let g='';const ix0=Math.ceil(-box/bk/st),ix1=Math.floor((720-box)/bk/st),iy0=Math.ceil((boy-380)/bk/st),iy1=Math.floor(boy/bk/st);
 for(let i=ix0;i<=ix1;i++){const X=r2(bpx(i*st)),c=i===0?'g0':i%5===0?'g2':'g1';g+='<line x1="'+X+'" y1="0" x2="'+X+'" y2="380" class="'+c+'"/>';if(i%5===0)g+='<text x="'+(X+3)+'" y="374" class="gl">'+i*st+'</text>'}
@@ -1965,18 +2191,26 @@ lb+='<g class="bdg'+(n?' n':'')+'" data-tog="'+p.id+'"><title>'+_t(n?'bdg.pos':'
 $('bpc').innerHTML=ps;
 lastCk=BP.length?checks(W):{ov:[],msg:[],fat:[]};const prW=W;
 $('bov').innerHTML='<path class="outl" d="'+outlineSegs(W).map(([p,q])=>'M'+r2(bpx(p[0]))+' '+r2(bpy(p[1]))+'L'+r2(bpx(q[0]))+' '+r2(bpy(q[1]))).join('')+'"/>'+lastCk.ov.map(P=>'<path d="'+pd(P)+'" class="ov"/>').join('');
-let ex='';grp().forEach(q=>{const sp=pd(W[BP.indexOf(q)].poly);ex+='<path d="'+sp+'" class="selh"/><path d="'+sp+'" class="selo"/>'});
+let ex='';if(selG()!=null){const b=grpBox(grp()),m=6/bk;ex+='<rect class="gbox" x="'+r2(bpx(b[0]-m))+'" y="'+r2(bpy(b[3]+m))+'" width="'+r2((b[2]-b[0]+2*m)*bk)+'" height="'+r2((b[3]-b[1]+2*m)*bk)+'" rx="6"/>'}grp().forEach(q=>{const sp=pd(W[BP.indexOf(q)].poly);ex+='<path d="'+sp+'" class="selh"/><path d="'+sp+'" class="selo"/>'});
 if(brub){const x0=r2(bpx(Math.min(brub.w0[0],brub.w1[0]))),x1=r2(bpx(Math.max(brub.w0[0],brub.w1[0]))),y0=r2(bpy(Math.max(brub.w0[1],brub.w1[1]))),y1=r2(bpy(Math.min(brub.w0[1],brub.w1[1])));ex+='<rect x="'+x0+'" y="'+y0+'" width="'+r2(x1-x0)+'" height="'+r2(y1-y0)+'" class="rub"/>'}
-const p=BP.find(q=>q.id===bsel);if(p){const sp=pd(W[BP.indexOf(p)].poly);ex+='<path d="'+sp+'" class="selh"/><path d="'+sp+'" class="selo"/><circle cx="'+r2(bpx(ancW(p)[0]))+'" cy="'+r2(bpy(ancW(p)[1]))+'" r="4" class="rp"/>'}
-if(bsnapPt)ex+='<circle cx="'+r2(bpx(bsnapPt[0]))+'" cy="'+r2(bpy(bsnapPt[1]))+'" r="7" class="sp"/>';
+const p=BP.find(q=>q.id===bsel);if(p&&p.g!=null){const b=grpBox(BP.filter(q=>q.g===p.g)),m=6/bk;ex+='<rect class="gbox sub" x="'+r2(bpx(b[0]-m))+'" y="'+r2(bpy(b[3]+m))+'" width="'+r2((b[2]-b[0]+2*m)*bk)+'" height="'+r2((b[3]-b[1]+2*m)*bk)+'" rx="6"/>'}if(p){const sp=pd(W[BP.indexOf(p)].poly);ex+='<path d="'+sp+'" class="selh"/><path d="'+sp+'" class="selo"/>';if(!bdrag){const ai=Math.min(p.ai||0,ancList(p).length-1);ancList(p).forEach((_,i)=>{if(i===ai)return;const q=ancW({...p,ai:i}),X=r2(bpx(q[0])),Y=r2(bpy(q[1]));ex+='<g class="pvc" data-ancc="'+i+'"><title>'+_t('anc.use')+'</title><circle cx="'+X+'" cy="'+Y+'" r="9" class="hit"/><circle cx="'+X+'" cy="'+Y+'" r="4.5"/></g>'})}{const A=ancW(p),X=r2(bpx(A[0])),Y=r2(bpy(A[1]));ex+='<g class="pvn"><circle cx="'+X+'" cy="'+Y+'" r="6"/><path d="M'+(X-11)+' '+Y+'h22M'+X+' '+(Y-11)+'v22"/></g>'}}
+let slb='';if(bdrag){const Dg=bdrag.G||[bdrag.p],Oo=BP.filter(o=>!Dg.includes(o));W.forEach((w,k)=>{if(Dg.includes(BP[k]))return;const X=r2(bpx(w.cx)),Y=r2(bpy(w.cy));ex+='<path class="rcx" d="M'+(X-5)+' '+Y+'h10M'+X+' '+(Y-5)+'v10"/>'});const GR=Oo.length?restG(Oo):null;if(GR)ex+='<circle class="rgr" cx="'+r2(bpx(GR[0]))+'" cy="'+r2(bpy(GR[1]))+'" r="5"/>';
+if(bsnapAx){const a=bsnapAx,P1=[bpx(a.c[0]-a.u[0]*K9),bpy(a.c[1]-a.u[1]*K9)],P2=[bpx(a.c[0]+a.u[0]*K9),bpy(a.c[1]+a.u[1]*K9)];ex+='<line class="sax" x1="'+r2(P1[0])+'" y1="'+r2(P1[1])+'" x2="'+r2(P2[0])+'" y2="'+r2(P2[1])+'"/>'}}
+if(bsnapPt){ex+='<circle cx="'+r2(bpx(bsnapPt[0]))+'" cy="'+r2(bpy(bsnapPt[1]))+'" r="7" class="sp"/>';const lt=bdrag&&bsnapLbl?_t('snap.'+bsnapLbl):'';if(lt)slb='<text class="slb" x="'+r2(bpx(bsnapPt[0])+12)+'" y="'+r2(bpy(bsnapPt[1])-14)+'">'+lt+'</text>'}
+else if(bdrag&&bsnapAx){const g=world(bdrag.p);ex+='<circle cx="'+r2(bpx(g.cx))+'" cy="'+r2(bpy(g.cy))+'" r="5" class="sp"/>'}
 const pr=propsBuild(prW);if(pr&&!pr.err){const X=r2(bpx(pr.xc)),Y=r2(bpy(pr.yc));{const OX=r2(bpx(0)),OY=r2(bpy(0)),yb=OY+16,xl=OX-16,dt=(x,y)=>'<circle cx="'+x+'" cy="'+y+'" r="2.6"/>';
 ex+='<g class="gdim"><line class="ge" x1="'+X+'" y1="'+Y+'" x2="'+X+'" y2="'+(yb+4)+'"/><line class="ge" x1="'+X+'" y1="'+Y+'" x2="'+(xl-4)+'" y2="'+Y+'"/>'
 +'<line x1="'+OX+'" y1="'+yb+'" x2="'+X+'" y2="'+yb+'"/>'+dt(OX,yb)+dt(X,yb)+'<line x1="'+xl+'" y1="'+OY+'" x2="'+xl+'" y2="'+Y+'"/>'+dt(xl,OY)+dt(xl,Y)
 +'<text x="'+r2((OX+X)/2)+'" y="'+(yb+14)+'" text-anchor="middle">x̄ = '+nf1(pr.xc)+'</text><text x="'+(xl-7)+'" y="'+r2((OY+Y)/2)+'" text-anchor="middle" transform="rotate(-90 '+(xl-7)+' '+r2((OY+Y)/2)+')">ȳ = '+nf1(pr.yc)+'</text></g>'}
 ex+='<g class="bgg"><line x1="'+(X-10)+'" y1="'+Y+'" x2="'+(X+10)+'" y2="'+Y+'"/><line x1="'+X+'" y1="'+(Y-10)+'" x2="'+X+'" y2="'+(Y+10)+'"/><circle cx="'+X+'" cy="'+Y+'" r="3.5"/><text x="'+(X+8)+'" y="'+(Y-8)+'">G</text></g>'}
-$('bex2').innerHTML=ex+lb;$('bempty').style.display=BP.length?'none':'';placeTb(W)}
+if(grpOn()&&!bdrag&&!brub&&!(bpick&&bpick.kind==='sym')){const G=grp(),s=pivSt(G),C=pivW(G);pivCands(G).forEach((q,i)=>{if(s.m==='i'&&s.i===i)return;const X=r2(bpx(q[0])),Y=r2(bpy(q[1]));ex+=i===9?'<g class="pvc" data-piv="'+i+'"><title>'+_t('piv.useG')+'</title><circle cx="'+X+'" cy="'+Y+'" r="9" class="hit"/><circle cx="'+X+'" cy="'+Y+'" r="5"/><path d="M'+(X-8)+' '+Y+'h16M'+X+' '+(Y-8)+'v16"/></g>':'<g class="pvc" data-piv="'+i+'"><title>'+_t('piv.use')+'</title><circle cx="'+X+'" cy="'+Y+'" r="9" class="hit"/><circle cx="'+X+'" cy="'+Y+'" r="4.5"/></g>'});
+const X=r2(bpx(C[0])),Y=r2(bpy(C[1]));ex+='<g class="pvn"><circle cx="'+X+'" cy="'+Y+'" r="6"/><path d="M'+(X-11)+' '+Y+'h22M'+X+' '+(Y-11)+'v22"/></g>'}
+{const ax=bpick&&bpick.kind==='sym'?(bpick.p1&&bpick.cur&&Math.hypot(bpick.cur[0]-bpick.p1[0],bpick.cur[1]-bpick.p1[1])>1e-6?{C:bpick.p1,u:[bpick.cur[0]-bpick.p1[0],bpick.cur[1]-bpick.p1[1]]}:null):bpick?null:symPrev;
+if(ax){const L=Math.hypot(ax.u[0],ax.u[1]),u=[ax.u[0]/L,ax.u[1]/L],P1=[bpx(ax.C[0]-u[0]*K9),bpy(ax.C[1]-u[1]*K9)],P2=[bpx(ax.C[0]+u[0]*K9),bpy(ax.C[1]+u[1]*K9)];ex+='<line class="symax" x1="'+r2(P1[0])+'" y1="'+r2(P1[1])+'" x2="'+r2(P2[0])+'" y2="'+r2(P2[1])+'"/>';symSel().forEach(q=>{ex+='<path class="symg" d="'+pd(world(mirPiece(q,ax.C,u)).poly)+'"/>'})}
+if(bpick){if(bpick.kind==='sym'&&bpick.p1)ex+='<circle class="pk" cx="'+r2(bpx(bpick.p1[0]))+'" cy="'+r2(bpy(bpick.p1[1]))+'" r="4.5"/>';if(bpick.cur){ex+='<circle cx="'+r2(bpx(bpick.cur[0]))+'" cy="'+r2(bpy(bpick.cur[1]))+'" r="7" class="sp"/>';const lt=bpick.lab?_t('snap.'+bpick.lab):'';if(lt)slb='<text class="slb" x="'+r2(bpx(bpick.cur[0])+12)+'" y="'+r2(bpy(bpick.cur[1])-14)+'">'+lt+'</text>'}}}
+$('bex2').innerHTML=ex+lb+slb;$('bempty').style.display=BP.length?'none':'';placeTb(W)}
 function placeTb(W){const tb=$('btb'),i=BP.findIndex(q=>q.id===bsel),gi=grpOn()?BP.map((q,k)=>bmul.includes(q.id)?k:-1).filter(k=>k>=0):null;if((i<0&&!gi)||bdrag||brub){tb.hidden=true;return}
-const sv=$('bsvg'),sc=sv.getBoundingClientRect().width/720||1;tb.hidden=false;const w=tb.offsetWidth,h=tb.offsetHeight,CW=sv.clientWidth,CH=sv.clientHeight;
+const sv=$('bsvg'),sc=sv.getBoundingClientRect().width/720||1;tb.hidden=false;{const gb=tb.querySelector('[data-ta=grp]'),sg=selG(),tt=_t(sg!=null?'grp.unT':'grp.mkT');gb.hidden=!gi;gb.title=tt;gb.setAttribute('aria-label',tt);gb.classList.toggle('on',sg!=null)}const w=tb.offsetWidth,h=tb.offsetHeight,CW=sv.clientWidth,CH=sv.clientHeight;
 const polys=W.map(o=>o.poly.map(([x,y])=>[bpx(x)*sc,bpy(y)*sc]));let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;(gi?gi.flatMap(k=>polys[k]):polys[i]).forEach(([X,Y])=>{x0=Math.min(x0,X);x1=Math.max(x1,X);y0=Math.min(y0,Y);y1=Math.max(y1,Y)});
 const inP=(px,py,P)=>{let c=false;for(let a=0,b=P.length-1;a<P.length;b=a++){const[xa,ya]=P[a],[xb,yb]=P[b];if((ya>py)!==(yb>py)&&px<(xb-xa)*(py-ya)/(yb-ya)+xa)c=!c}return c};
 const sp=BP[i],an=!gi&&banchor&&banchor.id===bsel?[bpx(sp.x+banchor.o[0])*sc,bpy(sp.y+banchor.o[1])*sc]:[x1,y1],ax=an[0]+12,ay=an[1]+12;
@@ -1996,31 +2230,43 @@ g.edges.forEach(e=>{const le=len(e);if(le<minL)return;const me=[(e[0][0]+e[1][0]
 O.forEach(w=>w.edges.forEach(f=>{const L=len(f);if(L<minL)return;let d=ang(f)-ang(e);d=((d+90)%180+180)%180-90;if(Math.abs(d)>tolA||Math.abs(d)<1e-7)return;
 const t=d*RAD,c=Math.cos(t),s=Math.sin(t),mx=g.cx+c*(me[0]-g.cx)-s*(me[1]-g.cy),my=g.cy+s*(me[0]-g.cx)+c*(me[1]-g.cy),ux=(f[1][0]-f[0][0])/L,uy=(f[1][1]-f[0][1])/L,rx=mx-f[0][0],ry=my-f[0][1],al=rx*ux+ry*uy,pe=Math.abs(rx*uy-ry*ux);
 if(al<-le/2||al>L+le/2||pe>tolD)return;const sc=pe/tolD+Math.abs(d)/tolA;if(sc<bs){bs=sc;best=d}}))});
-if(best!=null)rotTo(p,p.rot+best)}
+if(best!=null)rotTo(p,p.rot+best,true)}
 function snapPiece(p){snapGroup([p])}
-function snapGroup(G){const tv=14/bk,te=9/bk,GW=G.map(world),O=BP.filter(o=>!G.includes(o)).map(world),grid=$('bgs').checked;
-const mv=d=>G.forEach(p=>{p.x=r6(p.x+d[0]);p.y=r6(p.y+d[1])});
-let bv=null,bvd=tv,bvp=null;GW.forEach(g=>g.snaps.forEach(m=>O.forEach(w=>w.snaps.forEach(t=>{const d=Math.hypot(t[0]-m[0],t[1]-m[1]);if(d<bvd){bvd=d;bv=[t[0]-m[0],t[1]-m[1]];bvp=t}}))));
-if(bv){mv(bv);bsnapPt=bvp;return}
-let be=null,bed=te,bep=null,bdir=null;const tryE=(m,e,s)=>{const q=projSeg(m,e);if(!q)return;const d=Math.hypot(q[0]-m[0],q[1]-m[1]);if(d<bed){bed=d;be=[s*(q[0]-m[0]),s*(q[1]-m[1])];bep=s>0?q:m;const L=Math.hypot(e[1][0]-e[0][0],e[1][1]-e[0][1])||1;bdir=[(e[1][0]-e[0][0])/L,(e[1][1]-e[0][1])/L]}};
-GW.forEach(g=>{g.snaps.forEach(m=>O.forEach(w=>w.edges.forEach(e=>tryE(m,e,1))));O.forEach(w=>w.snaps.forEach(t=>g.edges.forEach(e=>tryE(t,e,-1))))});
+/* Referencias del imán: vértices, puntos medios y centros de gravedad de las demás piezas, el centro de gravedad G
+   del resto de la sección (sin las piezas que se mueven) y los ejes de las piezas y de G, como líneas de rastreo. */
+let bsnapAx=null,bsnapLbl='',grC={k:'',GR:null};
+function restG(Oo){const k=JSON.stringify(Oo);if(grC.k===k)return grC.GR;let GR=null;if(Oo.some(o=>!o.neg)){const sv=BP;BP=Oo;try{const pr=propsBuild();if(pr&&!pr.err)GR=[pr.xc,pr.yc]}catch(_){}finally{BP=sv}}grC={k,GR};return GR}
+function snapGroup(G){const tv=14/bk,te=9/bk,GW=G.map(world),Oo=BP.filter(o=>!G.includes(o)),O=Oo.map(world),grid=$('bgs').checked,K=1e4;
+const mv=d=>G.forEach(p=>{p.x=r6(p.x+d[0]);p.y=r6(p.y+d[1])});bsnapAx=null;bsnapLbl='';
+const GR=Oo.length>0?restG(Oo):null;
+const T=[];O.forEach(w=>{w.snaps.forEach(t=>T.push([t,'']));T.push([[w.cx,w.cy],'c'])});if(GR)T.push([GR,'G']);
+const M=[];GW.forEach(g=>{g.snaps.forEach(m=>M.push(m));M.push([g.cx,g.cy])});
+const AX=[];const addAx=(c,a,lb)=>{const u=[Math.cos(a*RAD),Math.sin(a*RAD)];AX.push({e:[[c[0]-u[0]*K,c[1]-u[1]*K],[c[0]+u[0]*K,c[1]+u[1]*K]],c,u,lb})};
+Oo.forEach((o,k)=>{const c=[O[k].cx,O[k].cy];addAx(c,o.rot||0,'');addAx(c,(o.rot||0)+90,'')});if(GR){addAx(GR,0,'G');addAx(GR,90,'G')}
+let bv=null,bvd=tv,bvp=null,bvl='';M.forEach(m=>T.forEach(([t,l])=>{const d=Math.hypot(t[0]-m[0],t[1]-m[1]);if(d<bvd-1e-9||(Math.abs(d-bvd)<1e-9&&l)){bvd=d;bv=[t[0]-m[0],t[1]-m[1]];bvp=t;bvl=l}}));
+if(bv){mv(bv);bsnapPt=bvp;bsnapLbl=bvl;return}
+let be=null,bed=te,bep=null,bdir=null,bax=null;const tryE=(m,e,s,ax)=>{const q=projSeg(m,e);if(!q)return;const d=Math.hypot(q[0]-m[0],q[1]-m[1]);if(d<bed){bed=d;be=[s*(q[0]-m[0]),s*(q[1]-m[1])];bep=s>0?q:m;const L=Math.hypot(e[1][0]-e[0][0],e[1][1]-e[0][1])||1;bdir=[(e[1][0]-e[0][0])/L,(e[1][1]-e[0][1])/L];bax=ax||null}};
+GW.forEach(g=>{g.snaps.forEach(m=>O.forEach(w=>w.edges.forEach(e=>tryE(m,e,1))));O.forEach(w=>w.snaps.forEach(t=>g.edges.forEach(e=>tryE(t,e,-1))));AX.forEach(a=>tryE([g.cx,g.cy],a.e,1,a))});
 if(!be){bsnapPt=null;if(grid){const p=G[0];mv([Math.round(p.x/5)*5-p.x,Math.round(p.y/5)*5-p.y])}return}
-mv(be);bsnapPt=bep;
-const GW2=G.map(world),ep=1e-6*(1+Math.abs(bk));let ba=null,bad=tv;GW2.forEach(g=>g.snaps.forEach(m=>O.forEach(w=>w.snaps.forEach(t=>{const dx=t[0]-m[0],dy=t[1]-m[1],perp=Math.abs(dx*bdir[1]-dy*bdir[0]),al=dx*bdir[0]+dy*bdir[1];if(perp<1e-4&&Math.abs(al)<bad){bad=Math.abs(al);ba=[al*bdir[0],al*bdir[1]];bsnapPt=t}}))));
+mv(be);bsnapPt=bax?null:bep;bsnapAx=bax;
+const GW2=G.map(world);let ba=null,bad=tv;const M2=[];GW2.forEach(g=>{g.snaps.forEach(m=>M2.push(m));if(bax)M2.push([g.cx,g.cy])});
+M2.forEach(m=>T.forEach(([t,l])=>{const dx=t[0]-m[0],dy=t[1]-m[1],perp=Math.abs(dx*bdir[1]-dy*bdir[0]),al=dx*bdir[0]+dy*bdir[1];if(perp<1e-4&&Math.abs(al)<bad){bad=Math.abs(al);ba=[al*bdir[0],al*bdir[1]];bsnapPt=t;bsnapLbl=l}}));
+if(!ba&&bax){const c0=GW2.map(g=>[g.cx,g.cy]);AX.forEach(a=>{if(a===bax)return;const cr=bdir[0]*a.u[1]-bdir[1]*a.u[0];if(Math.abs(cr)<1e-6)return;c0.forEach(m=>{const wx=a.c[0]-m[0],wy=a.c[1]-m[1],tt=(wx*a.u[1]-wy*a.u[0])/cr;if(Math.abs(tt)<bad){bad=Math.abs(tt);ba=[tt*bdir[0],tt*bdir[1]];bsnapPt=[m[0]+ba[0],m[1]+ba[1]];bsnapLbl='x'}})})}
 if(ba){mv(ba);return}
 if(grid){const p=G[0];if(Math.abs(bdir[1])<1e-9)mv([Math.round(p.x/5)*5-p.x,0]);else if(Math.abs(bdir[0])<1e-9)mv([0,Math.round(p.y/5)*5-p.y])}}
-function rotTo(p,a){const c0=world(p);p.rot=normA(a);const c1=world(p);p.x=r6(p.x+c0.cx-c1.cx);p.y=r6(p.y+c0.cy-c1.cy)}
+function rotTo(p,a,keepC){if(keepC){const c0=world(p);p.rot=normA(a);const c1=world(p);p.x=r6(p.x+c0.cx-c1.cx);p.y=r6(p.y+c0.cy-c1.cy);return}const a0=ancW(p);p.rot=normA(a);const a1=ancW(p);p.x=r6(p.x+a0[0]-a1[0]);p.y=r6(p.y+a0[1]-a1[1])}
 function pinfo(p){const el=$('pinfo');if(!el||!p)return;const w=world(p),g=nf1(w.cx)+_t('_sep')+nf1(w.cy);el.textContent=p.t==='prof'?_t('pinfoG',g):_t('pinfo',nf1(w.A),g)}
-function ancList(p){if(p.t==='prof')return profGeom(p).anc;const d=p.d,t=p.t;if(t==='sq'||t==='rect'){const b=t==='sq'?d.a:d.b,h=t==='sq'?d.a:d.h;return[[0,0],[b,0],[b,h],[0,h],[b/2,0],[b,h/2],[b/2,h],[0,h/2],[b/2,h/2]]}
+function ancList(p){const L=ancList0(p);return p.mir?L.map(([x,y])=>[-x,y]):L}
+function ancList0(p){if(p.t==='prof')return profGeom(p).anc;const d=p.d,t=p.t;if(t==='sq'||t==='rect'){const b=t==='sq'?d.a:d.b,h=t==='sq'?d.a:d.h;return[[0,0],[b,0],[b,h],[0,h],[b/2,0],[b,h/2],[b/2,h],[0,h/2],[b/2,h/2]]}
 if(t==='circ')return[[0,0],[d.r,0],[0,d.r],[-d.r,0],[0,-d.r]];if(t==='semi')return[[0,0],[d.r,0],[-d.r,0],[0,d.r]];if(t==='quar')return[[0,0],[d.r,0],[0,d.r]];
 if(t==='triR')return[[0,0],[d.b,0],[0,d.h]];if(t==='triI')return[[0,0],[d.b,0],[d.b/2,d.h],[d.b/2,0]];return[[0,0],[d.b,0],[d.a,d.h]]}
 function ancW(p){const L=ancList(p),q=L[Math.min(p.ai||0,L.length-1)],t=p.rot*RAD,c=Math.cos(t),s=Math.sin(t);return[c*q[0]-s*q[1]+p.x,s*q[0]+c*q[1]+p.y]}
 function setDim(p,k,v){if(p.t==='sq'&&(k==='b'||k==='h')){if(Math.abs(v-p.d.a)<1e-9)return;const a=p.d.a;p.t='rect';p.d={b:a,h:a};const t3=document.querySelector('#bpan h3');if(t3)t3.textContent=t3.textContent.replace(BT.sq,BT.rect)}const A0=ancW(p);p.d[k]=v;if(p.eq&&(p.t==='triI'||p.t==='triE')){const S3=Math.sqrt(3)/2;if(k==='b')p.d.h=r6(v*S3);else if(k==='h')p.d.b=r6(v/S3);if(p.t==='triE'){if(k==='a')p.eq=false;else p.d.a=r6(p.d.b/2)}document.querySelectorAll('#bpan .dg input[data-dim]').forEach(i=>{if(i!==document.activeElement&&i.dataset.dim!==k)i.value=r1(p.d[i.dataset.dim])});const c=document.querySelector('#bpan [data-eq]');if(c)c.checked=!!p.eq}const A1=ancW(p);p.x=r6(p.x+A0[0]-A1[0]);p.y=r6(p.y+A0[1]-A1[1])}
-function syncPos(){const p=BP.find(q=>q.id===bsel);if(!p)return;const AW=ancW(p);document.querySelectorAll('#bpan [data-pos]').forEach(i=>{if(document.activeElement!==i)i.value=r1(AW[i.dataset.pos==='x'?0:1])});const ri=document.querySelector('#bpan [data-rot]');if(ri&&document.activeElement!==ri)ri.value=r1(p.rot);pinfo(p)}
-function dimGeom(p){const L=local({...p,rot:0,x:0,y:0}),d=p.d,t=p.t,th=p.rot*RAD,c=Math.cos(th),sn=Math.sin(th);
+function syncPos(){if(grpOn()){const G=grp(),C=pivW(G),s=pivSt(G);document.querySelectorAll('#bpan [data-gpos]').forEach(i=>{if(document.activeElement!==i)i.value=r1(C[i.dataset.gpos==='x'?0:1])});const ri=document.querySelector('#bpan [data-grot]');if(ri&&document.activeElement!==ri)ri.value=r1(s.ang||0);return}const p=BP.find(q=>q.id===bsel);if(!p)return;const AW=ancW(p);document.querySelectorAll('#bpan [data-pos]').forEach(i=>{if(document.activeElement!==i)i.value=r1(AW[i.dataset.pos==='x'?0:1])});const ri=document.querySelector('#bpan [data-rot]');if(ri&&document.activeElement!==ri)ri.value=r1(p.rot);pinfo(p)}
+function dimGeom(p){const L=local({...p,mir:false,rot:0,x:0,y:0}),d=p.d,t=p.t,th=p.rot*RAD,c=Math.cos(th),sn=Math.sin(th),mx=p.mir?-1:1;
 let fx=1,fy=1;{const lb=[1e9,1e9,-1e9,-1e9];L.poly.forEach(([x,y])=>{lb[0]=Math.min(lb[0],x);lb[1]=Math.min(lb[1],y);lb[2]=Math.max(lb[2],x);lb[3]=Math.max(lb[3],y)});const lw=lb[2]-lb[0],lh=lb[3]-lb[1],RM=3.5;if(lw>RM*lh&&lh>0)fy=lw/(RM*lh);else if(lh>RM*lw&&lw>0)fx=lh/(RM*lw)}
-const rot=([x,y])=>[c*x*fx-sn*y*fy,sn*x*fx+c*y*fy];
-const P=L.poly.map(rot),b=[1e9,1e9,-1e9,-1e9];P.concat(ancList(p).map(rot)).forEach(([x,y])=>{b[0]=Math.min(b[0],x);b[1]=Math.min(b[1],y);b[2]=Math.max(b[2],x);b[3]=Math.max(b[3],y)});
+const rot=([x,y])=>[c*mx*x*fx-sn*y*fy,sn*mx*x*fx+c*y*fy];
+const P=L.poly.map(rot),b=[1e9,1e9,-1e9,-1e9];P.concat(ancList0(p).map(rot)).forEach(([x,y])=>{b[0]=Math.min(b[0],x);b[1]=Math.min(b[1],y);b[2]=Math.max(b[2],x);b[3]=Math.max(b[3],y)});
 const W=Math.max(b[2]-b[0],1e-6),H=Math.max(b[3]-b[1],1e-6),BX=t==='prof'?[45,22,230,176]:[78,40,165,128],k=Math.min(BX[2]/W,BX[3]/H),ox=BX[0]+(BX[2]-W*k)/2-b[0]*k,oy=BX[1]+(BX[3]-H*k)/2+b[3]*k;
 const T=q=>{const[x,y]=rot(q);return[r2(ox+x*k),r2(oy-y*k)]},Pp=P.map(([x,y])=>[ox+x*k,oy-y*k]);
 let g='<path class="dsh" d="M'+Pp.map(q=>r2(q[0])+' '+r2(q[1])).join(' L')+'Z"/>';const pos={};
@@ -2037,7 +2283,7 @@ else if(t==='triE'){dim('b',[0,0],[d.b,0],[0,-1]);dim('h',[Math.max(d.b,d.a),0],
 else if(t==='circ'){const C=T([0,0]),E=T([d.r,0]),u=[(E[0]-C[0]),(E[1]-C[1])],L2=Math.hypot(...u)||1,F=[E[0]+u[0]/L2*22,E[1]+u[1]/L2*22];g+=ln(C,F)+dot(C)+dot(E);pos.r=[Math.max(48,Math.min(272,F[0]+u[0]/L2*30)),Math.max(16,Math.min(204,F[1]+u[1]/L2*16)),'c']}
 else if(t==='semi')dim('r',[0,0],[d.r,0],[0,-1]);
 else if(t==='quar')dim('r',[0,0],[d.r,0],[0,-1]);
-const ai=Math.min(p.ai||0,ancList(p).length-1);ancList(p).forEach((q,i)=>{const A=T(q);g+='<circle cx="'+A[0]+'" cy="'+A[1]+'" r="'+(i===ai?5:4)+'" class="'+(i===ai?'drp':'danc')+'" data-anc="'+i+'"><title>'+_t(i===ai?'anc.cur':'anc.use')+'</title></circle>'});return{g,pos,ns:fx!==1||fy!==1}}
+const ai=Math.min(p.ai||0,ancList0(p).length-1);ancList0(p).forEach((q,i)=>{const A=T(q);g+='<circle cx="'+A[0]+'" cy="'+A[1]+'" r="'+(i===ai?5:4)+'" class="'+(i===ai?'drp':'danc')+'" data-anc="'+i+'"><title>'+_t(i===ai?'anc.cur':'anc.use')+'</title></circle>'});return{g,pos,ns:fx!==1||fy!==1}}
 function dimFig(p){const G=dimGeom(p);return'<div class="dg"><div class="dgi"><svg viewBox="0 0 320 220" aria-hidden="true">'+G.g+'</svg>'+(p.t==='sq'?['b','h']:Object.keys(p.d)).map(k=>{const q=G.pos[k]||[160,200,'c'];return'<label class="dl'+(q[2]==='l'?' l':'')+'" style="left:'+(q[0]/3.2)+'%;top:'+(q[1]/2.2)+'%"><span>'+k+'</span><input type="number" step="1" data-dim="'+k+'" value="'+r1(p.t==='sq'?p.d.a:p.d[k])+'" aria-label="'+dlab(p.t,k)+' (mm)"></label>'}).join('')+'</div><p class="dcap">'+_t(p.t==='prof'?'pan.pcap':'pan.dcap')+(G.ns?_t('pan.nscale'):'')+'</p></div>'}
 function updDimFig(p,keepLab){const el=document.querySelector('#bpan .dg');if(!el)return;const G=dimGeom(p);el.querySelector('svg').innerHTML=G.g;if(keepLab)return;el.querySelectorAll('.dl').forEach(l=>{const k=l.querySelector('input').dataset.dim,q=G.pos[k];if(q){l.style.left=(q[0]/3.2)+'%';l.style.top=(q[1]/2.2)+'%'}})}
 function updList(){const sl=$('rbslot');if(sl)sl.innerHTML=!lastCk.posOv?'':canRebuild()?'<div class="rbw"><button class="btn pri" id="brb">'+_t('rb.btn')+'</button><span>'+_t('rb.can')+'</span></div>':'<div class="rbw"><span>'+_t('rb.cannot')+'</span></div>';const el=$('plist');if(!el)return;el.innerHTML=BP.map((q,i)=>{const P=world(q).poly;let a=[1e9,1e9,-1e9,-1e9];P.forEach(([x,y])=>{a[0]=Math.min(a[0],x);a[1]=Math.min(a[1],y);a[2]=Math.max(a[2],x);a[3]=Math.max(a[3],y)});
@@ -2046,18 +2292,17 @@ return'<button class="pit'+(isSel(q.id)?' on':'')+(q.neg?' n':'')+'" data-sel="'
 function renderPanel(){selFix();const el=$('bpan'),p=BP.find(q=>q.id===bsel);
 if(!BP.length){el.innerHTML='';el.hidden=true;return}el.hidden=false;
 const lst='<p class="lt">'+_t('pan.list')+'</p><div class="plist" id="plist"></div><div id="rbslot"></div>';
-if(grpOn()){const G=grp(),allN=G.every(q=>q.neg),allP=G.every(q=>!q.neg);el.innerHTML=lst+'<h3>'+_t('grp.n',G.length)+'</h3>'+'<div class="seg" role="group" aria-label="'+_t('grp.sign')+'"><button data-gneg="0" class="'+(allP?'on':'')+'">'+_t('grp.pos')+'</button><button data-gneg="1" class="'+(allN?'on n':'')+'">'+_t('grp.neg')+'</button></div>'+'<p class="bmut" style="margin:10px 0">'+_t('grp.help')+'</p>'+'<div class="rb"><button data-grb="-90">−90°</button><button data-grb="-15">−15°</button><button data-grb="15">+15°</button><button data-grb="90">+90°</button></div>'+'<div class="rb"><button data-gact="dup">'+_t('dup')+'</button><button data-gact="del" class="dl">'+_t('del')+'</button><button data-gact="none">'+_t('desel')+'</button></div>';updList();return}
+if(grpOn()){const G=grp(),allN=G.every(q=>q.neg),allP=G.every(q=>!q.neg);const sg=selG();el.innerHTML=lst+'<h3>'+(sg!=null?_t('grp.is',G.length):_t('grp.n',G.length))+'</h3>'+'<div class="seg" role="group" aria-label="'+_t('grp.sign')+'"><button data-gneg="0" class="'+(allP?'on':'')+'">'+_t('grp.pos')+'</button><button data-gneg="1" class="'+(allN?'on n':'')+'">'+_t('grp.neg')+'</button></div>'+'<p class="bmut" style="margin:10px 0">'+_t(sg!=null?'grp.helpG':'grp.help')+'</p>'+'<div class="rb">'+(sg!=null?'<button data-gact="ungrp" title="'+_t('grp.unT')+'">'+_t('grp.un')+'</button>':'<button data-gact="grp" class="pri" title="'+_t('grp.mkT')+'">'+_t('grp.mk')+'</button>')+'</div>'+pivBlock(G)+'<div class="rb"><button data-grb="-90">−90°</button><button data-grb="-15">−15°</button><button data-grb="15">+15°</button><button data-grb="90">+90°</button></div>'+symBlock(false)+'<div class="rb"><button data-gact="dup">'+_t('dup')+'</button><button data-gact="del" class="dl">'+_t('del')+'</button><button data-gact="none">'+_t('desel')+'</button></div>';updList();return}
 if(!p){el.innerHTML=lst;updList();return}
 const i=BP.indexOf(p),inp=(lab,attr,v,u)=>'<label>'+lab+'<span><input type="number" step="1" '+attr+' value="'+r1(v)+'">'+u+'</span></label>';
 el.innerHTML=lst+'<h3>'+_t('pan.title',i+1,PN(p))+'</h3>'
 +(p.t==='prof'?profPick(p)+dimFig(p)+profInfo(p):'<div class="seg" role="group" aria-label="'+_t('pan.sign')+'"><button data-neg="0" class="'+(p.neg?'':'on')+'">'+_t('pan.pos')+'</button><button data-neg="1" class="'+(p.neg?'on n':'')+'">'+_t('pan.neg')+'</button></div>'
 +dimFig(p))
 +(p.t==='triI'||p.t==='triE'?'<label class="eqc"><input type="checkbox" data-eq'+(p.eq?' checked':'')+'> '+_t('pan.eq')+' <small>(h = b·√3/2'+(p.t==='triE'?_t('pan.eqc'):'')+')</small></label>':'')
-+'<div class="fg">'+inp(_t('pan.px'),'data-pos="x"',ancW(p)[0],'mm')+inp(_t('pan.py'),'data-pos="y"',ancW(p)[1],'mm')+'</div>'
-+'<div class="fg">'+inp(_t('pan.rot'),'data-rot',p.rot,'°')+'</div>'
++'<div class="fg f3">'+inp(_t('pan.px'),'data-pos="x"',ancW(p)[0],'mm')+inp(_t('pan.py'),'data-pos="y"',ancW(p)[1],'mm')+inp('<em class="lb" title="'+_t('pan.rot')+'">'+_t('pan.rotS')+'</em>','data-rot title="'+_t('pan.rot')+'"',p.rot,'°')+'</div>'
 +'<div class="rb"><button data-rb="-90">−90°</button><button data-rb="-15">−15°</button><button data-rb="15">+15°</button><button data-rb="90">+90°</button></div>'
-+'<div class="rb"><button data-act="dup">'+_t('dup')+'</button><button data-act="del" class="dl">'+_t('del')+'</button><button data-act="none">'+_t('close')+'</button></div>'
-+'<p class="bmut" id="pinfo"></p><p class="berr" id="perr" role="alert"></p>';pinfo(p);updList()}
++(p.mir?'<p class="bmut">'+_t('pan.mir')+'</p>':'')+symBlock(true)+'<div class="rb"><button data-act="dup">'+_t('dup')+'</button><button data-act="del" class="dl">'+_t('del')+'</button><button data-act="none">'+_t('close')+'</button></div>'
++(p.g!=null?'<p class="bmut">'+_t('grp.subN',BP.filter(q=>q.g===p.g).length)+'</p>':'')+'<p class="bmut" id="pinfo"></p><p class="berr" id="perr" role="alert"></p>';pinfo(p);updList()}
 let hist=[],redo=[],lastKeyT=0,preIn=null;
 const snapB=()=>JSON.stringify({BP,bsel,bmul});
 function commit(pre){hist.push(pre||snapB());if(hist.length>150)hist.shift();redo=[];histUI()}
@@ -2098,7 +2343,7 @@ for(let i=0;i<BP.length&&!pair;i++)for(let j=i+1;j<BP.length;j++){if(BP[i].neg||
 if(!pair)break;const[i,j,ia]=pair,A=BP[i],B=BP[j],pa=parea(W[i].poly),pb=parea(W[j].poly);
 if(ia>=0.999*pa||ia>=0.999*pb){const k=ia>=0.999*pa&&!(ia>=0.999*pb&&j>i)?i:j;const k2=ia>=0.999*pb?j:i;BP.splice(k2,1);nDel++;continue}
 let done=false;
-for(const[S,Q,si]of[[A,B,i],[B,A,j]]){if(!CURVT.includes(S.t))continue;const res=sectorCut(S,Q);if(res){BP.splice(si,1,...res.map((o,n)=>mk(o,n===0?S.id:null)));if(!res.length)nDel++;else nRep++;done=true;break}}
+for(const[S,Q,si]of[[A,B,i],[B,A,j]]){if(!CURVT.includes(S.t)||S.mir)continue;const res=sectorCut(S,Q);if(res){BP.splice(si,1,...res.map((o,n)=>mk(o,n===0?S.id:null)));if(!res.length)nDel++;else nRep++;done=true;break}}
 if(!done&&POLYT.includes(A.t)&&POLYT.includes(B.t)){const dA=diffConvex(W[i].poly,W[j].poly).flatMap(polyToPieces),dB=diffConvex(W[j].poly,W[i].poly).flatMap(polyToPieces);
 const useA=dA.length<dB.length;const tgt=useA?i:j,res=useA?dA:dB,T=BP[tgt];BP.splice(tgt,1,...res.map((o,n)=>mk(o,n===0?T.id:null)));nRep++;done=true}
 if(!done){skip.add(A.id+'-'+B.id);stuck.push([A.id,B.id])}}
@@ -2125,7 +2370,7 @@ function msRender(){const g=$('msgroup');g.replaceChildren();const a=msGet();if(
 a.forEach((it,i)=>{const o=document.createElement('button');o.type='button';o.className='exi';o.setAttribute('role','menuitem');o.dataset.ex='u:'+i;o.append(it.name);const sm=document.createElement('small');sm.textContent=_t('n.pieces',(it.BP||[]).length);o.appendChild(sm);g.appendChild(o)});
 
 const del=$('msdel');del.hidden=!$('msdcf').hidden||!(curPers&&a.some(z=>z.name===curPers));if(!del.hidden)del.title=_t('ms.delT',curPers)}
-function msLoad(i){const it=msGet()[i];if(!it)return;commit();BP=(it.BP||[]).map(o=>({id:bid++,t:o.t,...(o.t==='prof'?{k:String(o.k)}:{}),neg:!!o.neg,x:+o.x||0,y:+o.y||0,rot:+o.rot||0,ai:o.ai|0,d:{...o.d}})).filter(VALT);bsel=null;normB();fitView();renderPanel();bUpdate();$('msname').value=it.name;curPers=it.name;msRender();msSaved={name:it.name,key:geoKey()};msState();msNote(_t('ms.loaded',it.name))}
+function msLoad(i){const it=msGet()[i];if(!it)return;commit();BP=(it.BP||[]).map(o=>({id:bid++,t:o.t,...(o.t==='prof'?{k:String(o.k)}:{}),neg:!!o.neg,x:+o.x||0,y:+o.y||0,rot:+o.rot||0,ai:o.ai|0,...(o.g!=null?{g:+o.g}:{}),...(o.mir?{mir:true}:{}),d:{...o.d}})).filter(VALT);bsel=null;normB();fitView();renderPanel();bUpdate();$('msname').value=it.name;curPers=it.name;msRender();msSaved={name:it.name,key:geoKey()};msState();msNote(_t('ms.loaded',it.name))}
 function msValid(o){return o&&VALT(o)&&o.d&&typeof o.d==='object'&&Object.values(o.d).every(v=>isFinite(+v))}
 const dlP=(()=>{try{return window.claude&&typeof window.claude.use==='function'?window.claude.use('downloads').catch(()=>null):Promise.resolve(null)}catch(_){return Promise.resolve(null)}})();
 async function saveFile(fn,data,mime){const dl=await Promise.race([dlP,new Promise(r=>setTimeout(()=>r(undefined),300))]);
@@ -2133,7 +2378,7 @@ if(dl){try{await dl.save({filename:fn,data});return{ok:true,name:fn}}catch(e){co
 try{const u=URL.createObjectURL(new Blob([data],{type:mime})),a2=document.createElement('a');a2.href=u;a2.download=fn;document.body.appendChild(a2);a2.click();a2.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return{ok:true,name:fn}}catch(_){return{ok:false,msg:_t('dl.fail')}}}
 /* ===== Exportación e importación de secciones en SVG ===== */
 const TAU=2*Math.PI;
-function bpJSON(){return JSON.stringify({app:'ejes-principales-inercia',v:1,BP:BP.map(({t,neg,x,y,rot,ai,d,k})=>({...(t==='prof'?{k}:{}),t,neg:!!neg,x:r6(x),y:r6(y),rot:r6(rot||0),ai:ai||0,d}))})}
+function bpJSON(){return JSON.stringify({app:'ejes-principales-inercia',v:1,BP:BP.map(({t,neg,x,y,rot,ai,d,k,g,mir})=>({...(t==='prof'?{k}:{}),t,neg:!!neg,x:r6(x),y:r6(y),rot:r6(rot||0),ai:ai||0,...(mir?{mir:true}:{}),...(g!=null?{g}:{}),d}))})}
 const xesc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 function buildSVG(){const W=BP.map(world),b=[1e9,1e9,-1e9,-1e9];W.forEach(w=>w.poly.forEach(([x,y])=>{b[0]=Math.min(b[0],x);b[1]=Math.min(b[1],y);b[2]=Math.max(b[2],x);b[3]=Math.max(b[3],y)}));
 const m=5,Wd=b[2]-b[0]+2*m,Hd=b[3]-b[1]+2*m,f=v=>(Math.round(v*1e4)/1e4).toString(),X=x=>f(x-b[0]+m),Y=y=>f(b[3]-y+m),P=q=>X(q[0])+' '+Y(q[1]);
@@ -2192,7 +2437,7 @@ if(Math.abs(pa)>1e-9*Math.max(1,Math.abs(loopArea(L)))){if(pa<0||segsCross(poly)
 return{pcs,approx}};
 let r=build(true);if(r){const A=r.pcs.reduce((t,p)=>t+(p.neg!==hole?-1:1)*world({...p,rot:p.rot}).A,0);if(Math.abs(A-Math.abs(loopArea(L)))>1e-6*Math.abs(loopArea(L)))r=null}
 if(!r)r=build(false);return r}
-function geomToBP(items,meta){const notes=[];if(meta){try{const o=JSON.parse(meta),L=o&&o.BP;if(Array.isArray(L)&&L.length&&L.every(msValid))return{BP:L.map(o2=>({t:o2.t,...(o2.t==='prof'?{k:String(o2.k)}:{}),neg:!!o2.neg,x:+o2.x||0,y:+o2.y||0,rot:+o2.rot||0,ai:o2.ai|0,d:Object.fromEntries(Object.entries(o2.d).map(([k,v])=>[k,+v]))})),notes,exact:true}}catch(_){}}
+function geomToBP(items,meta){const notes=[];if(meta){try{const o=JSON.parse(meta),L=o&&o.BP;if(Array.isArray(L)&&L.length&&L.every(msValid))return{BP:L.map(o2=>({t:o2.t,...(o2.t==='prof'?{k:String(o2.k)}:{}),neg:!!o2.neg,x:+o2.x||0,y:+o2.y||0,rot:+o2.rot||0,ai:o2.ai|0,...(o2.g!=null?{g:+o2.g}:{}),...(o2.mir?{mir:true}:{}),d:Object.fromEntries(Object.entries(o2.d).map(([k,v])=>[k,+v]))})),notes,exact:true}}catch(_){}}
 const HR=/hueco|hole|agujero/i,up=s=>String(s||'').toUpperCase(),isLy=(s,k)=>LYR(k).includes(up(s).trim()),hasP=items.some(it=>isLy(it.layer,'pieces'));
 if(hasP)items=items.filter(it=>isLy(it.layer,'pieces')||isLy(it.layer,'holes'));
 let D=0;items.forEach(it=>it.segs.forEach(s=>[s.a,s.b].forEach(p=>D=Math.max(D,Math.abs(p[0]),Math.abs(p[1])))));const tol=Math.max(1e-4*D,1e-6);
@@ -2276,7 +2521,7 @@ if(BP.length){let X1=-1e9,Y0=1e9;BP.map(world).forEach(w=>w.poly.forEach(([x,y])
 let mnx=1e9,mny=1e9;world(p).poly.forEach(([x,y])=>{mnx=Math.min(mnx,x);mny=Math.min(mny,y)});p.x=r6(tx-mnx);p.y=r6(ty-mny);
 BP.push(p);bsel=p.id;const w=world(p);if(w.poly.some(([x,y])=>bpx(x)<0||bpx(x)>720||bpy(y)<0||bpy(y)>380))fitView();renderPanel();bUpdate()}
 function delPiece(p){commit();BP=BP.filter(q=>q!==p);bsel=null;renderPanel();bUpdate()}
-function loadEx(k){curEx=k;commit();BP=EX[k].map(o=>({id:bid++,t:o.t,...(o.t==='prof'?{k:String(o.k)}:{}),neg:!!o.neg,x:o.x,y:o.y,rot:o.rot||0,d:{...o.d}}));bsel=null;normB();fitView();renderPanel();bUpdate();exGeo=geoKey()}
+function loadEx(k){curEx=k;commit();BP=EX[k].map(o=>({id:bid++,t:o.t,...(o.t==='prof'?{k:String(o.k)}:{}),neg:!!o.neg,x:o.x,y:o.y,rot:o.rot||0,...(o.mir?{mir:true}:{}),d:{...o.d}}));bsel=null;normB();fitView();renderPanel();bUpdate();exGeo=geoKey()}
 function renderTables(pr){const X0=pr.X0,Y0=pr.Y0,xg=pr.xc-X0,yg=pr.yc-Y0,oX=(corner[1]==='R'?pr.X1:X0)-X0,oY=(corner[0]==='T'?pr.Y1:Y0)-Y0,xgO=xg-oX,ygO=yg-oY;
 $('t3h').textContent=_t('t3h',_t('corner.'+corner));
 const pn=i=>(i+1)+' · '+PN(BP[i]),L=a=>a.map(i=>i+1).join(' ∩ ');
@@ -2480,24 +2725,35 @@ bs.addEventListener('pointerup',tpEnd,true);bs.addEventListener('pointercancel',
 bs.addEventListener('pointerdown',e=>{const tg0=e.target.closest('[data-tog]');bs._ws=tg0?isSel(+tg0.dataset.tog):false},true);
 bs.addEventListener('pointerdown',e=>{try{const sl=getSelection();if(sl&&!sl.isCollapsed)sl.removeAllRanges()}catch(_){}if(e.button===1){e.preventDefault();bpan={X:e.clientX,Y:e.clientY,ox:box,oy:boy,r:bs.getBoundingClientRect().width/720};try{bs.setPointerCapture(e.pointerId)}catch(_){}return}const tg=e.target.closest('[data-tog]'),tgId=tg?+tg.dataset.tog:null;if(tg)e.preventDefault();
 const t=tg?bs.querySelector('#bpc [data-id="'+tgId+'"]'):e.target.closest('[data-id]'),w=bWorld(e),add=!tg&&(e.ctrlKey||e.metaKey||e.shiftKey||bmm);bs.focus({preventScroll:true});
-if(t){const id=+t.dataset.id,p=BP.find(q=>q.id===id);if(add&&grpOn()&&bmul.includes(id)){const G=grp();bdrag={p,G,w0:w,x0s:G.map(q=>[q.x,q.y]),d:[0,0],moved:false,pre:snapB(),add:true,untog:id}}
+if(t){const id=+t.dataset.id,p=BP.find(q=>q.id===id);if(!tg&&(e.ctrlKey||e.metaKey)&&e.shiftKey&&gIds(id).length>1){bmul=[];bsub=id;bsel=id;banchor={id,o:[w[0]-p.x,w[1]-p.y]};renderPanel();bdrag={p,w0:w,x0:p.x,y0:p.y,moved:false,pre:snapB()}}
+else if(add&&grpOn()&&bmul.includes(id)){const G=grp();bdrag={p,G,w0:w,x0s:G.map(q=>[q.x,q.y]),d:[0,0],moved:false,pre:snapB(),add:true,untog:id}}
 else if(add){const pre=snapB();togSel(id);if(!isSel(id)){e.preventDefault();return}if(grpOn()){const G=grp();bdrag={p,G,w0:w,x0s:G.map(q=>[q.x,q.y]),d:[0,0],moved:false,pre,add:true}}else{banchor={id,o:[w[0]-p.x,w[1]-p.y]};bdrag={p,w0:w,x0:p.x,y0:p.y,moved:false,pre}}}
 else if(grpOn()&&bmul.includes(id)){const G=grp();bdrag={p,G,w0:w,x0s:G.map(q=>[q.x,q.y]),d:[0,0],moved:false,pre:snapB()}}
+else if(gIds(id).length>1&&bsub!==id){bsel=null;bmul=gIds(id);renderPanel();const G=grp();bdrag={p,G,w0:w,x0s:G.map(q=>[q.x,q.y]),d:[0,0],moved:false,pre:snapB()}}
 else{bmul=[];banchor={id,o:[w[0]-p.x,w[1]-p.y]};if(bsel!==id){bsel=id;renderPanel()}bdrag={p,w0:w,x0:p.x,y0:p.y,moved:false,pre:snapB()}}}
 else if(e.shiftKey||bmm){brub={w0:w,w1:w,base:(e.ctrlKey||e.metaKey||e.shiftKey)?(grpOn()?bmul.slice():bsel!==null?[bsel]:[]):[]}}
 else{if(bsel!==null||bmul.length){bsel=null;bmul=[];renderPanel()}bpan={X:e.clientX,Y:e.clientY,ox:box,oy:boy,r:bs.getBoundingClientRect().width/720}}
 try{bs.setPointerCapture(e.pointerId)}catch(_){}renderB();e.preventDefault()});
+{const cw=$('bsvg').parentElement;const inSv=e=>e.target.closest&&e.target.closest('#bsvg');
+cw.addEventListener('pointerdown',e=>{if(!bpick||!inSv(e)||e.button>0)return;e.stopPropagation();e.preventDefault();const s=pickSnap(bWorld(e),e);
+if(bpick.kind==='piv'){const G=grp();bpick=null;$('bsvg').classList.remove('picking');if(G.length>1){pivSet(G,s.p);bmsg(_t('piv.set'))}renderPanel();renderB();return}
+if(bpick.st===0){bpick.p1=s.p;bpick.st=1;bpick.cur=s.p;bpick.lab=s.l;bmsg(_t('sym.pick2'));renderB()}else{const p1=bpick.p1,p2=s.p;if(Math.hypot(p2[0]-p1[0],p2[1]-p1[1])<1e-6)return;bpick=null;$('bsvg').classList.remove('picking');doSym(p1,[p2[0]-p1[0],p2[1]-p1[1]],symKeep)}},true);
+cw.addEventListener('pointerdown',e=>{if(bpick||e.button>0)return;const ac=e.target.closest&&e.target.closest('[data-ancc]'),p=BP.find(q=>q.id===bsel);if(!ac||!p||grpOn())return;e.stopPropagation();e.preventDefault();const w=bWorld(e);banchor={id:p.id,o:[w[0]-p.x,w[1]-p.y]};bdrag={p,w0:w,x0:p.x,y0:p.y,moved:false,pre:snapB(),anc:+ac.dataset.ancc,sx:e.clientX,sy:e.clientY};try{$('bsvg').setPointerCapture(e.pointerId)}catch(_){}renderB()},true);
+cw.addEventListener('pointerdown',e=>{if(bpick||e.button>0)return;const pv=e.target.closest&&e.target.closest('[data-piv]');if(!pv||!grpOn())return;e.stopPropagation();e.preventDefault();const G=grp(),w=bWorld(e);bdrag={p:G[0],G,w0:w,x0s:G.map(q=>[q.x,q.y]),d:[0,0],moved:false,pre:snapB(),piv:+pv.dataset.piv,sx:e.clientX,sy:e.clientY};try{$('bsvg').setPointerCapture(e.pointerId)}catch(_){}renderB()},true);
+cw.addEventListener('pointermove',e=>{if(!bpick||!inSv(e))return;e.stopPropagation();const s=pickSnap(bWorld(e),e);bpick.cur=s.p;bpick.lab=s.l;renderB()},true);
+cw.addEventListener('pointerup',e=>{if(bpick&&inSv(e))e.stopPropagation()},true);
+document.addEventListener('keydown',e=>{if(bpick&&e.key==='Escape'){e.preventDefault();pickEnd(_t(bpick.kind==='piv'?'piv.cancel':'sym.cancel'))}else if(!bpick&&key==='B'&&(e.key==='m'||e.key==='M')&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&document.activeElement===$('bsvg')&&symSel().length){e.preventDefault();pickStart()}})}
 const inTrash=e=>{const r=$('btrash').getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom};
 bs.addEventListener('pointerdown',e=>{if(bdrag&&bdrag.sx==null){bdrag.sx=e.clientX;bdrag.sy=e.clientY;const tg=e.target.closest('[data-tog]');if(tg&&(e.pointerType!=='touch'||bs._ws))bdrag.tog=+tg.dataset.tog}});
-bs.addEventListener('pointermove',e=>{if(brub){brub.w1=bWorld(e);renderB();return}if(bdrag&&!bdrag.moved&&bdrag.sx!=null&&Math.hypot(e.clientX-bdrag.sx,e.clientY-bdrag.sy)<(e.pointerType==='touch'?8:4))return;if(bdrag){const tr=$('btrash'),ov=inTrash(e);tr.classList.add('act');tr.classList.toggle('over',ov);bdrag.trash=ov;const w=bWorld(e),p=bdrag.p;if(bdrag.G){const dx=w[0]-bdrag.w0[0],dy=w[1]-bdrag.w0[1];bdrag.G.forEach((q,k)=>{q.x=bdrag.x0s[k][0]+dx;q.y=bdrag.x0s[k][1]+dy});snapGroup(bdrag.G);bdrag.d=[bdrag.G[0].x-bdrag.x0s[0][0],bdrag.G[0].y-bdrag.x0s[0][1]]}else{if(bdrag.rot0==null)bdrag.rot0=p.rot;p.rot=bdrag.rot0;p.x=bdrag.x0+w[0]-bdrag.w0[0];p.y=bdrag.y0+w[1]-bdrag.w0[1];alignRot(p);snapPiece(p)}if(!bdrag.moved)commit(bdrag.pre);bdrag.moved=true;if(e.altKey&&!bdrag.copied){const P0=JSON.parse(bdrag.pre).BP;(bdrag.G||[bdrag.p]).forEach(q=>{const o=P0.find(z=>z.id===q.id);if(o)BP.splice(BP.indexOf(q),0,{...o,id:bid++,d:{...o.d}})});bdrag.copied=true;renderPanel()}bSched()}
+bs.addEventListener('pointermove',e=>{if(brub){brub.w1=bWorld(e);renderB();return}if(bdrag&&!bdrag.moved&&bdrag.sx!=null&&Math.hypot(e.clientX-bdrag.sx,e.clientY-bdrag.sy)<(e.pointerType==='touch'?8:4))return;if(bdrag){const tr=$('btrash'),ov=inTrash(e);tr.classList.add('act');tr.classList.toggle('over',ov);bdrag.trash=ov;const w=bWorld(e),p=bdrag.p;if(bdrag.G){const dx=w[0]-bdrag.w0[0],dy=w[1]-bdrag.w0[1];bdrag.G.forEach((q,k)=>{q.x=bdrag.x0s[k][0]+dx;q.y=bdrag.x0s[k][1]+dy});snapGroup(bdrag.G);bdrag.d=[bdrag.G[0].x-bdrag.x0s[0][0],bdrag.G[0].y-bdrag.x0s[0][1]]}else{if(bdrag.rot0==null)bdrag.rot0=p.rot;p.rot=bdrag.rot0;p.x=bdrag.x0+w[0]-bdrag.w0[0];p.y=bdrag.y0+w[1]-bdrag.w0[1];alignRot(p);snapPiece(p)}if(!bdrag.moved)commit(bdrag.pre);bdrag.moved=true;if(e.altKey&&!bdrag.copied){const P0=JSON.parse(bdrag.pre).BP,gm={};(bdrag.G||[bdrag.p]).forEach(q=>{const o=P0.find(z=>z.id===q.id);if(o)BP.splice(BP.indexOf(q),0,{...o,id:bid++,d:{...o.d},...(o.g!=null?{g:o.g in gm?gm[o.g]:(gm[o.g]=gidN++)}:{})})});bdrag.copied=true;renderPanel()}bSched()}
 else if(bpan){box=bpan.ox+(e.clientX-bpan.X)/bpan.r;boy=bpan.oy+(e.clientY-bpan.Y)/bpan.r;renderB()}});
 const bEnd=()=>{if(bdrag&&!bdrag.moved&&bdrag.tog!=null){const p=BP.find(q=>q.id===bdrag.tog);bdrag=null;bsnapPt=null;bpan=null;$('btrash').classList.remove('act','over');if(p&&p.t!=='prof'){commit();p.neg=!p.neg;renderPanel();bUpdate()}return}
 if(brub){const r=brub;brub=null;const x0=Math.min(r.w0[0],r.w1[0]),x1=Math.max(r.w0[0],r.w1[0]),y0=Math.min(r.w0[1],r.w1[1]),y1=Math.max(r.w0[1],r.w1[1]);const ins=BP.filter(q=>{const b=grpBox([q]);return b[0]>=x0&&b[2]<=x1&&b[1]>=y0&&b[3]<=y1}).map(q=>q.id);setSel([...new Set(r.base.concat(ins))]);return}
-$('btrash').classList.remove('act','over');if(bdrag&&bdrag.G){const D=bdrag;bdrag=null;bsnapPt=null;if(D.trash&&D.moved){const G=D.G,n=G.length;$('btb').hidden=true;BP=BP.filter(q=>!G.includes(q));bmul=[];bsel=null;renderPanel();bUpdate();histUI();bmsg(_t('msg.delN',n));bpan=null;return}if(!D.moved&&D.untog!=null){togSel(D.untog)}if(D.moved){bUpdate();syncPos()}else renderB();bpan=null;return}
+$('btrash').classList.remove('act','over');if(bdrag&&bdrag.G){const D=bdrag;bdrag=null;bsnapPt=null;if(D.trash&&D.moved){const G=D.G,n=G.length;$('btb').hidden=true;BP=BP.filter(q=>!G.includes(q));bmul=[];bsel=null;renderPanel();bUpdate();histUI();bmsg(_t('msg.delN',n));bpan=null;return}if(!D.moved&&D.untog!=null){togSel(D.untog)}if(!D.moved&&D.piv!=null){rpv={k:selKey(D.G),m:'i',i:D.piv};renderPanel()}if(D.moved){bUpdate();syncPos()}else renderB();bpan=null;return}
 if(bdrag&&bdrag.trash&&bdrag.moved){const p=bdrag.p,n=BP.indexOf(p)+1;bdrag=null;bsnapPt=null;$('btb').hidden=true;BP=BP.filter(q=>q!==p);bsel=null;renderPanel();bUpdate();histUI();bmsg(_t('msg.del1',n,p.t==='prof'?p.k:BT[p.t].toLowerCase()));bpan=null;return}
-if(bdrag){const m=bdrag.moved;bdrag=null;$('btb').hidden=true;bsnapPt=null;if(m){bUpdate();syncPos()}else renderB()}bpan=null};
+if(bdrag){const m=bdrag.moved,an=bdrag.anc,ap=bdrag.p;bdrag=null;$('btb').hidden=true;bsnapPt=null;if(m){bUpdate();syncPos()}else{if(an!=null&&ap){ap.ai=an;renderPanel()}renderB()}}bpan=null};
 bs.addEventListener('pointerup',bEnd);bs.addEventListener('pointercancel',bEnd);
-bs.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&(e.key==='a'||e.key==='A')){if(BP.length){e.preventDefault();setSel(BP.map(q=>q.id))}return}
+bs.addEventListener('keydown',e=>{if(bpick)return;if((e.ctrlKey||e.metaKey)&&(e.key==='a'||e.key==='A')){if(BP.length){e.preventDefault();setSel(BP.map(q=>q.id))}return}
 if(e.key==='Escape'&&(bsel!==null||bmul.length)){bsel=null;bmul=[];renderPanel();renderB();return}
 if(grpOn()){const G=grp(),st=e.shiftKey?10:1;let h=true;if(e.key.startsWith('Arrow')){const n=Date.now();if(n-lastKeyT>800)commit();lastKeyT=n}
 if(e.key==='ArrowLeft')G.forEach(q=>q.x-=st);else if(e.key==='ArrowRight')G.forEach(q=>q.x+=st);else if(e.key==='ArrowUp')G.forEach(q=>q.y+=st);else if(e.key==='ArrowDown')G.forEach(q=>q.y-=st);
@@ -2510,20 +2766,22 @@ else if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();delPiece(p);re
 else if(e.key==='r'||e.key==='R'){rotTo(p,p.rot+(e.shiftKey?-90:90));renderPanel()}else h=false;
 if(h){e.preventDefault();p.x=r6(p.x);p.y=r6(p.y);bUpdate();syncPos()}});
 $('btb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.ta;
-if(grpOn()){const G=grp();if(a==='del'){delGroup(G);return}if(a==='none'){bmul=[];renderPanel();renderB();return}commit();if(a==='rb90'||a==='rb-90')rotGroup(G,a==='rb90'?90:-90);else if(a==='dup')dupGroup(G);renderPanel();bUpdate();return}
+if(grpOn()){const G=grp();if(a==='del'){delGroup(G);return}if(a==='grp'){if(selG()!=null)unGroup(G);else mkGroup(G);return}if(a==='none'){bmul=[];renderPanel();renderB();return}commit();if(a==='rb90'||a==='rb-90')rotGroup(G,a==='rb90'?90:-90);else if(a==='dup')dupGroup(G);renderPanel();bUpdate();return}
 const p=BP.find(q=>q.id===bsel);if(!p)return;if(a!=='del'&&a!=='none')commit();
 if(a==='rb90'||a==='rb-90')rotTo(p,p.rot+(a==='rb90'?90:-90));
-else if(a==='dup'){const q={...p,id:bid++,d:{...p.d},x:r6(p.x+10),y:r6(p.y-10)};BP.push(q);bsel=q.id}
+else if(a==='dup'){const q={...p,id:bid++,d:{...p.d},x:r6(p.x+10),y:r6(p.y-10)};delete q.g;BP.push(q);bsel=q.id}
 else if(a==='del'){delPiece(p);return}else if(a==='none'){bsel=null;renderPanel();renderB();return}
 renderPanel();bUpdate()});
-$('bpan').addEventListener('click',e=>{const an=e.target.closest('[data-anc]');if(an){const p=BP.find(q=>q.id===bsel);if(p){p.ai=+an.dataset.anc;updDimFig(p);syncPos();renderB()}return}const b=e.target.closest('button');if(!b)return;if(b.id==='brb'){rebuild();return}if(b.id==='padd'){addPiece('prof');return}const p=BP.find(q=>q.id===bsel);
-if(b.dataset.sel){const id=+b.dataset.sel;if(e.ctrlKey||e.metaKey||e.shiftKey||bmm){togSel(id);return}bmul=[];bsel=bsel===id?null:id;renderPanel();renderB();return}
-if(grpOn()){const G=grp();if(b.dataset.gneg!=null){commit();G.forEach(q=>{if(q.t!=='prof')q.neg=b.dataset.gneg==='1'});renderPanel();bUpdate()}else if(b.dataset.grb){commit();rotGroup(G,+b.dataset.grb);renderPanel();bUpdate()}else if(b.dataset.gact==='dup'){commit();dupGroup(G);renderPanel();bUpdate()}else if(b.dataset.gact==='del')delGroup(G);else if(b.dataset.gact==='none'){bmul=[];renderPanel();renderB()}return}if(!p)return;if(b.dataset.neg!=null||b.dataset.rb||b.dataset.act==='dup')commit();
+$('bpan').addEventListener('click',e=>{{const sb=e.target.closest('[data-sym],[data-symp]');if(sb){if(sb.dataset.symp)pickStart();else{const a=symAxis(sb.dataset.sym);if(a)doSym(a.C,a.u,symKeep)}return}}const an=e.target.closest('[data-anc]');if(an){const p=BP.find(q=>q.id===bsel);if(p){p.ai=+an.dataset.anc;updDimFig(p);syncPos();renderB()}return}const b=e.target.closest('button');if(!b)return;if(b.id==='brb'){rebuild();return}if(b.id==='padd'){addPiece('prof');return}const p=BP.find(q=>q.id===bsel);
+if(b.dataset.sel){const id=+b.dataset.sel;if((e.ctrlKey||e.metaKey)&&e.shiftKey&&gIds(id).length>1){bmul=[];bsub=id;bsel=id;renderPanel();renderB();return}if(e.ctrlKey||e.metaKey||e.shiftKey||bmm){togSel(id);return}bmul=[];bsel=bsel===id?null:id;renderPanel();renderB();return}
+if(grpOn()&&(b.dataset.pivp||b.dataset.pivr||b.dataset.grotb)){const G=grp();if(b.dataset.pivp)pickStart('piv');else if(b.dataset.pivr){rpv={k:selKey(G),m:'i',i:8};renderPanel();renderB()}else{const i=$('bpan').querySelector('[data-grot]'),v=parseFloat(String(i.value).replace(',','.'));if(isFinite(v)&&v){commit();rotGroup(G,v);renderPanel();bUpdate()}}return}
+if(grpOn()){const G=grp();if(b.dataset.gneg!=null){commit();G.forEach(q=>{if(q.t!=='prof')q.neg=b.dataset.gneg==='1'});renderPanel();bUpdate()}else if(b.dataset.grb){commit();rotGroup(G,+b.dataset.grb);renderPanel();bUpdate()}else if(b.dataset.gact==='dup'){commit();dupGroup(G);renderPanel();bUpdate()}else if(b.dataset.gact==='del')delGroup(G);else if(b.dataset.gact==='grp')mkGroup(G);else if(b.dataset.gact==='ungrp')unGroup(G);else if(b.dataset.gact==='none'){bmul=[];renderPanel();renderB()}return}if(!p)return;if(b.dataset.neg!=null||b.dataset.rb||b.dataset.act==='dup')commit();
 if(b.dataset.neg!=null){if(p.t!=='prof')p.neg=b.dataset.neg==='1';renderPanel();bUpdate()}
 else if(b.dataset.rb){rotTo(p,p.rot+(+b.dataset.rb));renderPanel();bUpdate()}
-else if(b.dataset.act==='dup'){const q={...p,id:bid++,d:{...p.d},x:r6(p.x+10),y:r6(p.y-10)};BP.push(q);bsel=q.id;renderPanel();bUpdate()}
+else if(b.dataset.act==='dup'){const q={...p,id:bid++,d:{...p.d},x:r6(p.x+10),y:r6(p.y-10)};delete q.g;BP.push(q);bsel=q.id;renderPanel();bUpdate()}
 else if(b.dataset.act==='del')delPiece(p);
 else if(b.dataset.act==='none'){bsel=null;renderPanel();renderB()}});
+window.addEventListener('wheel',e=>{const i=e.target.closest&&e.target.closest('#bpan .fg.f3 input');if(!i)return;e.preventDefault();e.stopPropagation();const v=parseFloat(String(i.value).replace(',','.'))||0,st=e.shiftKey?10:1;i.value=r1(v+(e.deltaY<0?st:-st));if(Date.now()-lastKeyT>800&&document.activeElement!==i)commit();lastKeyT=Date.now();i.dispatchEvent(new Event('input',{bubbles:true}))},{passive:false,capture:true});
 let wlock=null,wT=0;
 window.addEventListener('wheel',e=>{let dim=null;if(wlock&&Date.now()<wlock.until)dim=wlock.dim;else{const i=e.target.closest&&e.target.closest('.dg input');if(i)dim=i.dataset.dim}
 if(!dim)return;const p=BP.find(q=>q.id===bsel),i=document.querySelector('#bpan .dg input[data-dim="'+dim+'"]');if(!p||!i){wlock=null;return}
@@ -2532,7 +2790,11 @@ wlock={dim,until:Date.now()+700};clearTimeout(wT);wT=setTimeout(()=>{wlock=null;
 if(!(p.t==='triE'&&dim==='a')&&nv<=0)return;if(Date.now()-lastKeyT>800)commit();lastKeyT=Date.now();i.value=nv;setDim(p,dim,nv);bUpdate();syncPos();updDimFig(p,true)},{passive:false,capture:true});
 $('bpan').addEventListener('focusout',()=>setTimeout(()=>{const ae=document.activeElement;if(!(ae&&ae.tagName==='INPUT'&&$('bpan').contains(ae))){if(key==='B')bUpdate();syncPos()}},0));
 $('bpan').addEventListener('focusin',e=>{if(e.target.tagName==='INPUT')preIn=snapB()});
+$('bpan').addEventListener('change',e=>{if(e.target.matches&&e.target.matches('[data-symk]')){symKeep=e.target.checked;return}});
+$('bpan').addEventListener('pointerover',e=>{const sb=e.target.closest('[data-sym]');const a=sb?symAxis(sb.dataset.sym):null;if(JSON.stringify(a)!==JSON.stringify(symPrev)){symPrev=a;renderB()}});$('bpan').addEventListener('pointerleave',()=>{if(symPrev){symPrev=null;renderB()}});
 $('bpan').addEventListener('change',e=>{const t=e.target;if(!t.matches||!t.matches('[data-eq]'))return;const p=BP.find(q=>q.id===bsel);if(!p)return;commit();p.eq=t.checked;if(p.eq)setDim(p,'b',p.d.b);renderPanel();bUpdate()});
+$('bpan').addEventListener('input',e=>{const t=e.target;if(grpOn()&&t.matches&&t.matches('[data-gpos],[data-grot]')){const G=grp(),v=parseFloat(String(t.value).replace(',','.'));if(!isFinite(v))return;if(preIn){commit(preIn);preIn=null}
+if(t.dataset.gpos){const C=pivW(G),d=t.dataset.gpos==='x'?[v-C[0],0]:[0,v-C[1]];G.forEach(q=>{q.x=r6(q.x+d[0]);q.y=r6(q.y+d[1])})}else{const da=v-(pivSt(G).ang||0);if(da)rotGroup(G,da)}bUpdate();syncPos();return}});
 $('bpan').addEventListener('input',e=>{const t=e.target,p=BP.find(q=>q.id===bsel);if(!p||t.tagName!=='INPUT'||t.type==='checkbox')return;const v=parseFloat(String(t.value).replace(',','.')),er=$('perr');
 if(!isFinite(v)){er.textContent=_t('in.num');return}
 if(t.dataset.dim){const k=t.dataset.dim;if(!(p.t==='triE'&&k==='a')&&v<=0){er.textContent=_t('in.pos');return}setDim(p,k,v)}
@@ -2578,12 +2840,13 @@ const r=await saveFile(fn,buildSVG(),'image/svg+xml');
 msNote(r.ok?_t('exp.svg',fn):r.msg,!r.ok)}
 $('msimp').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;let ext=(f.name.split('.').pop()||'').toLowerCase(),txt;
 try{txt=await f.text();if(ext==='svg'||(ext!=='json'&&/^\s*</.test(txt))){importGeom(f.name,txt);return}}catch(err){msNote(err&&err.msg?err.msg:_t('imp.geoFail'),true);return}
-try{const o=JSON.parse(txt);if(o&&!Array.isArray(o)&&Array.isArray(o.BP)){if(!o.BP.length||!o.BP.every(msValid))throw 0;commit();BP=o.BP.map(q=>({id:bid++,t:q.t,...(q.t==='prof'?{k:String(q.k)}:{}),neg:!!q.neg,x:+q.x||0,y:+q.y||0,rot:+q.rot||0,ai:q.ai|0,d:Object.fromEntries(Object.entries(q.d).map(([k2,v])=>[k2,+v]))}));bsel=null;bmul=[];normB();fitView();renderPanel();bUpdate();$('msname').value=String(o.name||f.name.replace(/\.json$/i,'')).slice(0,60);curPers=null;msSaved=null;msRender();msState();msNote(_t('imp.secDone',$('msname').value));return}
+try{const o=JSON.parse(txt);if(o&&!Array.isArray(o)&&Array.isArray(o.BP)){if(!o.BP.length||!o.BP.every(msValid))throw 0;commit();BP=o.BP.map(q=>({id:bid++,t:q.t,...(q.t==='prof'?{k:String(q.k)}:{}),neg:!!q.neg,x:+q.x||0,y:+q.y||0,rot:+q.rot||0,ai:q.ai|0,...(q.g!=null?{g:+q.g}:{}),...(q.mir?{mir:true}:{}),d:Object.fromEntries(Object.entries(q.d).map(([k2,v])=>[k2,+v]))}));bsel=null;bmul=[];normB();fitView();renderPanel();bUpdate();$('msname').value=String(o.name||f.name.replace(/\.json$/i,'')).slice(0,60);curPers=null;msSaved=null;msRender();msState();msNote(_t('imp.secDone',$('msname').value));return}
 const L=Array.isArray(o)?o:o.secciones;if(!Array.isArray(L))throw 0;const a=msGet();let n=0;
 L.forEach(it=>{if(!it||typeof it.name!=='string'||!Array.isArray(it.BP)||!it.BP.every(msValid))return;const nb=JSON.stringify(it.BP);if(a.some(z=>z.name===it.name&&JSON.stringify(z.BP)===nb))return;let nm=it.name.slice(0,60),k=2;while(a.some(z=>z.name===nm))nm=it.name.slice(0,54)+' ('+(k++)+')';a.push({name:nm,date:String(it.date||'').slice(0,30),BP:it.BP.map(({t,neg,x,y,rot,ai,d,k})=>({...(t==='prof'?{k}:{}),t,neg:!!neg,x:+x||0,y:+y||0,rot:+rot||0,ai:ai|0,d:Object.fromEntries(Object.entries(d).map(([k2,v])=>[k2,+v]))}))});n++});
 msSet(a);msRender();msNote(n?_t('imp.bk',n):_t('imp.noNew'),false)}catch(_){msNote(_t('imp.fail'),true)}});
 msRender();$('bre').addEventListener('click',redoB);
 document.addEventListener('keydown',e=>{if(key!=='B'||!(e.ctrlKey||e.metaKey))return;const tg=e.target.tagName;if(tg==='INPUT'||tg==='TEXTAREA'||tg==='SELECT')return;const k=e.key.toLowerCase();
+if(k==='g'){e.preventDefault();if(grpOn()){if(e.shiftKey){if(grp().some(q=>q.g!=null))unGroup(grp())}else if(selG()==null)mkGroup(grp())}return}
 if(k==='z'&&!e.shiftKey){e.preventDefault();undoB()}else if(k==='y'||(k==='z'&&e.shiftKey)){e.preventDefault();redoB()}});
 /* ===== Perfiles laminados (datos en perfiles.js) ===== */
 const PERF=typeof PERFILES!=='undefined'?PERFILES:null,PGC={};let profLast='IPE 200';
@@ -2789,7 +3052,7 @@ y+=2;const fw=104,fh=fw*300/320;ensure(fh);doc.image(figS,L+(CW-fw)/2,y,fw,fh);y
 /* tabla de piezas */
 const cols=[[_t('pdf.thN'),9],[_t('pdf.thT'),37],[_t('pdf.thM'),40],[_t('pdf.thX'),28],[_t('pdf.thY'),28],[_t('pdf.thR'),15],[_t('pdf.thS'),17]],fs=8.2,rh=5.6;
 const rows=BP.map((p,i)=>{const w=world(p);let a=[1e9,1e9,-1e9,-1e9];w.poly.forEach(([x,yy])=>{a[0]=Math.min(a[0],x);a[1]=Math.min(a[1],yy);a[2]=Math.max(a[2],x);a[3]=Math.max(a[3],yy)});
-return[String(i+1),PN(p),pieceDims(p),fmtN(a[0]-pr.X0)+' – '+fmtN(a[2]-pr.X0),fmtN(a[1]-pr.Y0)+' – '+fmtN(a[3]-pr.Y0),fmtN(p.rot||0)+'°',p.neg?_t('pdf.hole'):_t('pdf.pos')]});
+return[String(i+1),PN(p),pieceDims(p),fmtN(a[0]-pr.X0)+' – '+fmtN(a[2]-pr.X0),fmtN(a[1]-pr.Y0)+' – '+fmtN(a[3]-pr.Y0),fmtN(p.rot||0)+'°'+(p.mir?' '+_t('pdf.mir'):''),p.neg?_t('pdf.hole'):_t('pdf.pos')]});
 const drawRow=(cells,hdr)=>{const ls=cells.map((c,j)=>richLines(doc,richSegs(xe(c),{k:hdr?'b':'r',c:hdr?C_MUT:C_INK}),fs,cols[j][1]-2.4));const h=Math.max(...ls.map(l=>l.length))*fs*1.3*pt+2.6;ensure(h);
 if(hdr)doc.rect(L,y,CW,h,C_BG);let x=L;ls.forEach((l,j)=>{l.forEach((ln,k)=>drawRich(doc,ln,x+1.2,y+2.2+fs*pt*(1+k*1.3),fs));x+=cols[j][1]});y+=h;doc.line(L,y,L+CW,y,.2,C_LINE)};
 ensure(rh*Math.min(rows.length+1,4));drawRow(cols.map(c=>c[0]),true);rows.forEach(r=>drawRow(r,false));
