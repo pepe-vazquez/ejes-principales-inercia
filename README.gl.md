@@ -89,7 +89,7 @@ A aplicación desenvolveuse en decembro de 2026, cunhas 14 horas de traballo rep
 ## Autoría e créditos
 
 - **Autor:** Pepe Vázquez-Rodríguez, doutor arquitecto, integrado no Grupo de innovación educativa Deseño de Estruturas Arquitectónicas. Profesor titular da área de Estruturas Arquitectónicas da Escola Técnica Superior de Arquitectura, Universidade da Coruña.
-- A aplicación desenvolveuse coa axuda de Claude (Anthropic) como ferramenta de aprendizaxe.
+- A aplicación desenvolveuse con Claude (Anthropic) como principal desenvolvedor e ChatGPT como supervisor do traballo.
 
 ## Licenza
 

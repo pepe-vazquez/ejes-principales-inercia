@@ -89,7 +89,7 @@ The app was developed in December 2026, with about 14 hours of work spread over 
 ## Authorship and credits
 
 - **Author:** Pepe Vázquez-Rodríguez, PhD architect, member of the educational innovation group Design of Architectural Structures. Associate Professor (Profesor titular) in Architectural Structures at the School of Architecture, Universidade da Coruña.
-- The app was developed with the help of Claude (Anthropic) as a learning tool.
+- The app was developed with Claude (Anthropic) as lead developer and ChatGPT as supervisor of the work.
 
 ## Licence
 
